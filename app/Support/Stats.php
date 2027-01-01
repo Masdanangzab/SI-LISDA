@@ -20,7 +20,7 @@ final class Stats
     {
         $now = CarbonImmutable::now();
 
-        return [$from ?? $now->startOfYear()->toDateString(), $to ?? $now->toDateString()];
+        return [$from ?? $now->startOfMonth()->subMonths(11)->toDateString(), $to ?? $now->toDateString()];
     }
 
     public function records(?string $module = null)

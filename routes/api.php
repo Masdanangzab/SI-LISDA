@@ -19,7 +19,7 @@ Route::prefix('v1')->group(function () {
             Route::get('/laporan', [V1::class, 'reports'])->middleware('abilities:laporan:baca');
         });
         Route::middleware(['can:member-portal', 'abilities:laporan:kirim'])->group(function () {
-            Route::post('/laporan', [V1::class, 'submit'])->middleware('throttle:20,1');
+            Route::post('/laporan', [V1::class, 'submit'])->middleware('throttle:20,1,api-laporan');
             Route::get('/laporan-saya', [V1::class, 'myReports']);
         });
     });

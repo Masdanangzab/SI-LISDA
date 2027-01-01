@@ -186,4 +186,26 @@ class SecurityApiTest extends TestCase
         $this->post("/portal/penugasan/$today/hadir")->assertStatus(409);
         $this->assertDatabaseHas('silisda_attendance', ['assignment_id' => $today, 'presence' => 'present']);
     }
+
+    public function test_rate_limits_are_separate_per_feature(): void
+    {
+        $this->actingAs($this->user('admin'));
+        foreach (range(1, 12) as $_) {
+            $this->getJson('/ruang-kendali/data')->assertOk();
+        }
+        $this->get('/rekap/unduh/xlsx?kind=desa&period=bulanan')->assertOk();
+        foreach (range(1, 9) as $_) {
+            $this->get('/rekap/unduh/xlsx?kind=desa&period=bulanan')->assertOk();
+        }
+        $this->get('/rekap/unduh/xlsx?kind=desa&period=bulanan')->assertStatus(429);
+    }
+
+    public function test_operational_pages_read_coordinates_and_status_from_record_columns(): void
+    {
+        $this->region();
+        $r = (object) ['details' => '{"kondisi":"baik"}', 'lat' => '-3.4', 'lon' => '115.6', 'verify_status' => 'menunggu'];
+        $d = \App\Support\DataQuality::details($r);
+        $this->assertSame([], \App\Support\DataQuality::recordFlags('poskamling', $d));
+        $this->assertSame(['pending_complaint'], \App\Support\DataQuality::recordFlags('aduan', $d));
+    }
 }

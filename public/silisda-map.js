@@ -6,6 +6,7 @@ addEventListener('DOMContentLoaded', () => {
   const map = L.map(box).setView([-3.35, 115.55], 9);
   const streets = L.tileLayer(box.dataset.tiles, { maxZoom: 19, attribution: esc(box.dataset.attr) }).addTo(map);
   let tileError = false;
+  let text = '', edge = ''; const note = () => { status.textContent = [text, edge, tileError ? 'Peta dasar tidak dapat dimuat; titik tetap ditampilkan.' : ''].filter(Boolean).join(' '); };
   streets.on('tileerror', () => { if (!tileError) { tileError = true; note(); } });
   const bases = { Jalan: streets };
   if (box.dataset.sat) bases.Satelit = L.tileLayer(box.dataset.sat, { maxZoom: 19, attribution: esc(box.dataset.satAttr) });
@@ -13,7 +14,6 @@ addEventListener('DOMContentLoaded', () => {
   L.control.layers(bases, { Titik: cluster, 'Peta panas laporan': heat, 'Batas desa': bounds }).addTo(map);
   L.control.scale({ imperial: false }).addTo(map);
   const colors = Object.fromEntries([...form.querySelectorAll('[data-color]')].map(c => [c.value, c.dataset.color]));
-  let text = '', edge = ''; const note = () => { status.textContent = [text, edge, tileError ? 'Peta dasar tidak dapat dimuat; titik tetap ditampilkan.' : ''].filter(Boolean).join(' '); };
 
   const load = async () => {
     status.textContent = 'Memuat data…';

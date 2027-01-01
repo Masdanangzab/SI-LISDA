@@ -1,6 +1,13 @@
 <?php
 namespace App\Support;
 final class DataQuality {
+ /** Rincian laporan dengan koordinat dan status dari kolom utama; data lama hanya menyimpannya di dalam rincian. */
+ public static function details(object $r): array {
+  $d=json_decode($r->details,true)?:[];
+  if(isset($r->lat,$r->lon)){$d['lat']=(float)$r->lat;$d['lon']=(float)$r->lon;}
+  if(isset($r->verify_status))$d['verifikasi']=$r->verify_status;
+  return $d;
+ }
  public static function memberFlags(object $member): array {
   $flags=[];
   foreach(['sk_number'=>'missing_sk','appointed_on'=>'missing_appointment','position'=>'missing_position'] as $field=>$flag){if(trim((string)($member->$field??''))==='')$flags[]=$flag;}
