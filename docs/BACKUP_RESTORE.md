@@ -52,3 +52,5 @@ Selesai bila: `center_failed` bernilai 0, satu NIK dapat dibuka admin, jumlah la
 ## Hasil uji
 
 1 Januari 2027, data sintetis, server uji: MySQL 8.4 dan MariaDB 11.4 masing-masing 50 tabel dengan checksum identik, seluruh berkas bukti identik, NIK terbaca dan indeks cocok, `center_failed` 0. Waktu cadangan sampai pulih 11 dan 12 detik untuk data kecil. Waktu pada data sebenarnya **BELUM DIUJI**.
+
+Setelah perubahan kolom waktu di rc.28, ekspor SQL dari MySQL 8.4 dipulihkan ke basis data baru pada rc.29: 54 tabel memiliki checksum identik (tabel sesi dan cache tidak dibandingkan).

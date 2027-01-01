@@ -1,5 +1,14 @@
 # Catatan perubahan
 
+## 3.0.0-rc.29 (1 Januari 2027)
+
+### Ditambahkan
+- `ops/pasang.sh` untuk memasang dan memperbarui aplikasi pada hosting yang terhubung ke GitHub, beserta panduannya.
+
+### Diperbaiki
+- Peta kosong bila saringan tahun dikosongkan. Sekarang semua laporan tampil.
+- Alamat dengan nomor yang terlalu panjang menimbulkan galat 500. Sekarang menjawab 404.
+
 ## 3.0.0-rc.28 (1 Januari 2027)
 
 ### Ditambahkan

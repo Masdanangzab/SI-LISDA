@@ -1,14 +1,14 @@
 # Laporan pengujian
 
-1 Januari 2027, versi 3.0.0-rc.28. PHP 8.3.6, MySQL 8.4.13, MariaDB 11.4.14 (juga 10.6 dan 10.11), SQLite, Chromium. Semua data sintetis. Kontainer uji 4 inti dan 15 GB memori, bukan server produksi.
+1 Januari 2027, versi 3.0.0-rc.29. PHP 8.3.6, MySQL 8.4.13, MariaDB 11.4.14 (juga 10.6 dan 10.11), SQLite, Chromium. Semua data sintetis. Kontainer uji 4 inti dan 15 GB memori, bukan server produksi.
 
 ## Tes otomatis
 
 | Basis data | Tes | Lulus | Dilewati | Gagal | Pemeriksaan |
 |---|---|---|---|---|---|
-| SQLite | 104 | 104 | 0 | 0 | 1.176 |
-| MySQL 8.4.13 | 104 | 103 | 1 | 0 | 1.224 |
-| MariaDB 11.4.14 | 104 | 103 | 1 | 0 | 1.224 |
+| SQLite | 106 | 106 | 0 | 0 | 1.189 |
+| MySQL 8.4.13 | 106 | 105 | 1 | 0 | 1.237 |
+| MariaDB 11.4.14 | 106 | 105 | 1 | 0 | 1.237 |
 
 MariaDB 10.6 dan 10.11, versi yang umum di hosting bersama, juga lulus pada rc.27 dengan 99 tes yang ada saat itu (98 lulus, 1 dilewati).
 
@@ -36,7 +36,22 @@ Diuji dengan PHP 8.3.38 resmi untuk Windows di Wine 9. **Windows 10 atau 11 yang
 
 ## Paket hosting
 
-Dipasang mengikuti [HOSTING](HOSTING.md) di Apache 2.4, PHP 8.3, dan MySQL 8.4 dengan HTTPS. Login admin berhasil dan halaman lain terkunci sampai verifikasi dua langkah aktif. `/.env`, log, `vendor`, dan `composer.json` menjawab 404, juga bila domain keliru diarahkan ke akar proyek. Verifikasi dua langkah admin diuji pada versi sebelumnya dan tidak diulang. Pada rc.27 dan rc.28 yang diulang adalah pemasangan dengan basis data kosong, halaman publik, penutupan berkas sensitif, dan penjadwal. Peningkatan basis data rc.26 ke rc.27 berhasil, dan pembuatan 157 akun Posyandu sekaligus selesai dalam 2,7 detik. Pada rc.26, 60 operator desa sintetis yang masuk serempak lalu membuka empat halaman selesai tanpa galat dalam 8,3 detik (median proses masuk 4,6 detik, daftar laporan 0,7 detik) pada mesin 4 inti. Penyedia hosting yang sebenarnya belum diuji.
+Dipasang mengikuti [HOSTING](HOSTING.md) di Apache 2.4, PHP 8.3, dan MySQL 8.4 dengan HTTPS. Login admin berhasil dan halaman lain terkunci sampai verifikasi dua langkah aktif. `/.env`, log, `vendor`, dan `composer.json` menjawab 404, juga bila domain keliru diarahkan ke akar proyek. Peningkatan basis data rc.26 ke rc.27 berhasil. Pada rc.26, 60 operator desa sintetis yang masuk serempak lalu membuka empat halaman selesai tanpa galat dalam 8,3 detik (median proses masuk 4,6 detik, daftar laporan 0,7 detik) pada mesin 4 inti. Penyedia hosting yang sebenarnya belum diuji.
+
+## Alur hari peluncuran
+
+Pada rc.29, kode diambil dengan `git clone`, dipasang dengan `ops/pasang.sh` ke MySQL kosong memakai akun basis data biasa, lalu dibuka lewat Apache dan HTTPS di Chromium. Semua langkah berikut berhasil:
+
+- admin dibuat, tertahan sampai verifikasi dua langkah aktif, dan diminta kode saat masuk lagi;
+- 157 akun desa dan 157 akun Posyandu dibuat, lalu kata sandi awal wajib diganti;
+- anggota didaftarkan, NIK ganda ditolak, dan anggota mengirim laporan dengan foto dan lokasi;
+- verifikator menerima laporan, titiknya tampil di peta, dan PDF serta Excel terunduh;
+- desa lain tidak dapat membuka laporan dan anggota itu, dan akun Posyandu ditolak di luar menunya;
+- aduan publik diterima dan masuk antrean moderasi.
+
+Uji ini menemukan peta kosong tanpa saringan tanggal, yang sudah diperbaiki dan diberi tes.
+
+`RobustnessTest` mengirim isian rusak ke semua alamat sebagai empat peran; tidak ada galat 500. Pada data contoh, 618 permintaan ke data wilayah lain oleh lima peran semuanya ditolak dengan 403 atau 404.
 
 ## Pemindahan data RC22
 

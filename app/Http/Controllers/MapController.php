@@ -31,7 +31,7 @@ class MapController extends Controller
             ->whereNull('archived_at')->whereNotNull('silisda_records.lat')->whereIn('module', array_keys(config('silisda.modules')))
             ->when($v['status'] ?? null, fn ($q, $s) => $q->where('verify_status', $s), fn ($q) => $q->where('verify_status', '<>', 'ditolak'))
             // Pos dan barang adalah data tetap, sehingga tidak ikut saringan tanggal.
-            ->where(fn ($q) => $q->whereIn('module', ['poskamling', 'sarpras'])->orWhere(fn ($q) => $q->when($v['from'] ?? null, fn ($q, $d) => $q->where('record_date', '>=', $d))->when($v['to'] ?? null, fn ($q, $d) => $q->where('record_date', '<=', $d))))
+            ->when(isset($v['from']) || isset($v['to']), fn ($q) => $q->where(fn ($q) => $q->whereIn('module', ['poskamling', 'sarpras'])->orWhere(fn ($q) => $q->when($v['from'] ?? null, fn ($q, $d) => $q->where('record_date', '>=', $d))->when($v['to'] ?? null, fn ($q, $d) => $q->where('record_date', '<=', $d)))))
             ->orderByDesc('silisda_records.id')->limit($limit + 1)
             ->get(['silisda_records.id', 'report_no', 'title', 'module', 'details', 'silisda_records.lat', 'silisda_records.lon', 'record_date', 'verify_status', 'loc_flag', 'priority', 'villages.name as village']);
         $points = [];

@@ -1,6 +1,6 @@
 # Matriks kesenjangan: proposal terhadap implementasi
 
-Keadaan 1 Januari 2027, versi 3.0.0-rc.28.
+Keadaan 1 Januari 2027, versi 3.0.0-rc.29.
 
 - **Selesai, diuji**: ada di aplikasi dan dijalankan oleh tes otomatis atau uji peramban dengan data sintetis.
 - **Sebagian**: bagian yang kurang disebut di kolom terakhir.

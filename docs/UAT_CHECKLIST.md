@@ -85,6 +85,16 @@ Belum dijalankan. Kerjakan di staging dengan data sintetis. Hasil diisi **Lulus*
 | 32 | Pesan berisi NIK ditolak | | |
 | 33 | Hasil verifikasi diterima pelapor | | |
 
+## Posyandu dan periode
+
+| No | Skenario dan hasil yang diharapkan | Hasil | Penguji dan tanggal |
+|---|---|---|---|
+| 39 | Akun Posyandu hanya membuka menu Posyandu; data desa lain ditolak | | |
+| 40 | Tambah kader, kirim laporan kegiatan dan pengembangan kapasitas beserta bukti | | |
+| 41 | Setelah diperiksa orang lain, angka muncul pada rekap bulanan serta unduhan PDF dan Excel | | |
+| 42 | Pilihan bulan dan tahun menyaring daftar, rekap, dan unduhan | | |
+| 43 | Usulan perubahan data anggota baru berlaku setelah disetujui operator desa | | |
+
 ## Peta (setelah batas resmi aktif)
 
 | No | Skenario dan hasil yang diharapkan | Hasil | Penguji dan tanggal |
