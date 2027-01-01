@@ -32,7 +32,7 @@ Diuji dengan PHP 8.3.38 resmi untuk Windows di Wine 9. **Windows 10 atau 11 yang
 
 ## Paket hosting
 
-Dipasang mengikuti [HOSTING](HOSTING.md) di Apache 2.4, PHP 8.3, dan MySQL 8.4 dengan HTTPS. Login admin berhasil dan halaman lain terkunci sampai verifikasi dua langkah aktif. `/.env`, log, `vendor`, dan `composer.json` menjawab 404, juga bila domain keliru diarahkan ke akar proyek. Uji diulang pada rc.27 dengan basis data kosong; penjadwal juga berjalan. Pada rc.26, 60 operator desa sintetis yang masuk serempak lalu membuka empat halaman selesai tanpa galat dalam 8,3 detik (median proses masuk 4,6 detik, daftar laporan 0,7 detik) pada mesin 4 inti. Penyedia hosting yang sebenarnya belum diuji.
+Dipasang mengikuti [HOSTING](HOSTING.md) di Apache 2.4, PHP 8.3, dan MySQL 8.4 dengan HTTPS. Login admin berhasil dan halaman lain terkunci sampai verifikasi dua langkah aktif. `/.env`, log, `vendor`, dan `composer.json` menjawab 404, juga bila domain keliru diarahkan ke akar proyek. Verifikasi dua langkah admin diuji pada versi sebelumnya dan tidak diulang. Pada rc.27 yang diulang adalah pemasangan dengan basis data kosong, halaman publik, penutupan berkas sensitif, dan penjadwal. Peningkatan basis data rc.26 ke rc.27 berhasil, dan pembuatan 157 akun Posyandu sekaligus selesai dalam 2,7 detik. Pada rc.26, 60 operator desa sintetis yang masuk serempak lalu membuka empat halaman selesai tanpa galat dalam 8,3 detik (median proses masuk 4,6 detik, daftar laporan 0,7 detik) pada mesin 4 inti. Penyedia hosting yang sebenarnya belum diuji.
 
 ## Pemindahan data RC22
 
