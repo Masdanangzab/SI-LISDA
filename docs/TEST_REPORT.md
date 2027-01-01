@@ -26,13 +26,13 @@ Diuji dengan PHP 8.3.38 resmi untuk Windows di Wine 9. **Windows 10 atau 11 yang
 |---|---|
 | Klik dua kali `BUKA-SI-LISDA.bat`, data contoh, di folder bernama `Uji (Dua) & Spasi` | Siap dalam 11 detik |
 | Visual C++ Redistributable belum terpasang | Pesan dan tautan unduhan resmi muncul |
-| 59 halaman pada desktop dan ponsel; laporan dengan foto dan GPS, verifikasi, unduhan PDF dan Excel | Berhasil. Unduhan Excel semula gagal di Windows dan sudah diperbaiki |
+| 70 halaman pada desktop dan ponsel; laporan dengan foto dan GPS, verifikasi, unduhan PDF dan Excel | Berhasil. Unduhan Excel semula gagal di Windows dan sudah diperbaiki |
 | Peluncur pengunduh PHP (cadangan bila folder `php` hilang) | Unduhan dan sidik jari benar; ekstraksi di Windows belum diuji |
 | Folder berisi `.env` server | Ditolak, file tidak diubah |
 
 ## Paket hosting
 
-Dipasang mengikuti [HOSTING](HOSTING.md) di Apache 2.4, PHP 8.3, dan MySQL 8.4 dengan HTTPS. Login admin berhasil dan halaman lain terkunci sampai verifikasi dua langkah aktif. `/.env`, log, `vendor`, dan `composer.json` menjawab 404, juga bila domain keliru diarahkan ke akar proyek. Uji ini dilakukan pada rc.24 dan tidak diulang pada rc.25, yang tidak mengubah konfigurasi server maupun skema basis data. Penyedia hosting yang sebenarnya belum diuji.
+Dipasang mengikuti [HOSTING](HOSTING.md) di Apache 2.4, PHP 8.3, dan MySQL 8.4 dengan HTTPS. Login admin berhasil dan halaman lain terkunci sampai verifikasi dua langkah aktif. `/.env`, log, `vendor`, dan `composer.json` menjawab 404, juga bila domain keliru diarahkan ke akar proyek. Uji diulang pada rc.26 dengan basis data kosong; penjadwal juga berjalan. Sebanyak 60 operator desa sintetis yang masuk serempak lalu membuka empat halaman selesai tanpa galat dalam 8,3 detik (median proses masuk 4,6 detik, daftar laporan 0,7 detik) pada mesin 4 inti. Penyedia hosting yang sebenarnya belum diuji.
 
 ## Pemindahan data RC22
 
