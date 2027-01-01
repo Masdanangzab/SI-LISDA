@@ -1,0 +1,1 @@
+<span class="tag {{ ['terverifikasi'=>'good','menunggu'=>'wait','perbaikan'=>'warn','ditolak'=>'bad','selesai'=>'good','dikoordinasikan'=>'warn','tercatat'=>'wait'][$status] ?? 'wait' }}">{{ (config('laporan.verify') + config('laporan.handling'))[$status] ?? $status }}</span>

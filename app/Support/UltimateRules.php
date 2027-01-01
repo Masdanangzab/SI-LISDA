@@ -10,7 +10,7 @@ final class UltimateRules {
    'sarpras'=>in_array($d['sumber']??'',['bantuan','hibah'],true)?['E1','E2']:['E1'],
    'anggaran'=>['D4'], default=>[]};
  }
- public static function validTransition(string $from,string $to):bool{return in_array($to,match($from){'draft'=>['issued'],'issued'=>['closed','cancelled'],default=>[]},true);}
+ public static function validTransition(string $from,string $to):bool{return in_array($to,match($from){'draft'=>['issued','cancelled'],'issued'=>['closed','cancelled'],default=>[]},true);}
  public static function canReview(int $creator,int $reviewer,string $status):bool{return $creator!==$reviewer&&$status==='pending';}
  public static function ratio(int $n,int $d):?float{return $d>0?round($n/$d*100,2):null;}
  public static function reduction(float $baseline,float $after):?float{return $baseline>0?round(($baseline-$after)/$baseline*100,2):null;}

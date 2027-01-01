@@ -1,4 +1,53 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>@yield('title','SI-LISDA') | Tanah Bumbu</title><link rel="stylesheet" href="{{ asset('silisda.css') }}"><link rel="manifest" href="{{ asset('silisda.webmanifest') }}"><script defer src="{{ asset('silisda-pwa.js') }}"></script></head><body><header><div><h1>SI-LISDA Ultimate</h1><small>Sistem Informasi Satlinmas Satu Data · Kabupaten Tanah Bumbu</small></div>@auth<form method="post" action="{{ route('logout') }}">@csrf<button>Keluar</button></form>@endauth</header>@auth<div class="shell"><nav><h3>Menu utama</h3><a href="{{ route('home') }}">Dashboard</a><a href="{{ route('quality') }}">Kualitas Data &amp; Peringatan</a><a href="{{ route('members') }}">Anggota &amp; KTA</a>@foreach(config('silisda.modules') as $key=>$mod)@if($key!=='kedaruratan')<a href="{{ route('records',$key) }}">{{ $mod['name'] }}</a>@endif
-@endforeach<a href="{{ route('call112') }}">Call Center Darurat 112</a><h3>Peta Satlinmas</h3><a href="{{ route('gis.layer','gangguan') }}">Potensi gangguan</a><a href="{{ route('gis.layer','keaktifan') }}">Keaktifan Satlinmas</a><a href="{{ route('gis.layer','poskamling') }}">Letak Poskamling</a><a href="{{ route('gis') }}">Rekap persebaran anggota</a>@can('view-ipm')<a href="{{ route('silisda.ipm.index') }}">IPM Satlinmas</a>@endcan <h3>SI-LISDA Ultimate</h3><a href="{{ route('ultimate.command') }}">Command Center &amp; Monitoring</a><a href="{{ route('ultimate.iks') }}">Data dasar IKS</a><a href="{{ route('v3.iks') }}">IKS pilot &amp; verifikasi</a><a href="{{ route('v3.alerts') }}">Pusat peringatan terjadwal</a><a href="{{ route('v3.teams') }}">Struktur regu</a>@can('manage-silisda')<a href="{{ route('v3.ai') }}">AI rekomendasi</a>@endcan<a href="{{ route('ultimate.documents') }}">Digital Evidence Center</a><a href="{{ route('ultimate.candidates') }}">Calon bukti IPM</a><a href="{{ route('ultimate.assignments') }}">Penugasan &amp; Absensi</a><a href="{{ route('ultimate.assistant') }}">Asisten berbasis aturan</a>@can('view-ipm')<a href="{{ route('ultimate.innovation') }}">Innovation Performance Center</a>@endcan @can('manage-silisda')<a href="{{ route('ultimate.queue') }}">Moderasi aduan publik</a><h3>Administrasi</h3><a href="{{ route('admin') }}">Wilayah &amp; akun</a>@endcan</nav><main><p class="muted">{{ auth()->user()->name }} · {{ auth()->user()->role }}</p>@else<main class="login">@endauth
-@if(session('ok'))<p class="success">{{ session('ok') }}</p>@endif @if($errors->any())<div class="error" role="alert"><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
-@yield('content')</main>@auth</div>@endauth</body></html>
+@php($nav = auth()->check() ? \App\Support\Navigation::groups() : [])
+@php($current = collect($nav)->map(fn ($g) => ($i = collect($g['items'])->firstWhere('active', true)) ? ['group' => $g['title']] + $i : null)->filter()->first())
+@php($unread = auth()->check() ? \Illuminate\Support\Facades\DB::table('silisda_notifications')->where('user_id', auth()->id())->whereNull('read_at')->count() : 0)
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f3d33">
+<title>@yield('title', $current['label'] ?? 'SI-LISDA') · SI-LISDA Tanah Bumbu</title>
+<script nonce="{{ $cspNonce ?? '' }}">try{const t=localStorage.getItem('silisda-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="{{ asset('silisda.css') }}?v={{ config('silisda.version') }}"><link rel="manifest" href="{{ asset('silisda.webmanifest') }}"><link rel="icon" href="{{ asset('silisda-icon.svg') }}">
+<script defer src="{{ asset('silisda-pwa.js') }}?v={{ config('silisda.version') }}"></script><script defer src="{{ asset('silisda-app.js') }}?v={{ config('silisda.version') }}"></script>
+@stack('head')
+</head>
+<body class="{{ auth()->check() ? 'app' : 'guest' }}">
+<a class="skip" href="#isi">Langsung ke isi</a>
+@auth
+<aside class="side" id="menu" aria-label="Menu utama">
+<a class="brand" href="{{ route('home') }}"><img src="{{ asset('silisda-icon.svg') }}" alt="" width="36" height="36"><span><strong>SI-LISDA</strong><small>Satlinmas Satu Data</small></span></a>
+<nav>@foreach($nav as $g)<details @if(($current['group'] ?? 'Utama') === $g['title'] || $loop->first) open @endif><summary>{{ $g['title'] }}</summary>
+@foreach($g['items'] as $i)<a href="{{ $i['url'] }}" @if($i['active']) class="active" aria-current="page" @endif>@include('partials.icon',['name'=>$i['icon']])<span>{{ $i['label'] }}</span></a>
+@endforeach</details>
+@endforeach</nav>
+</aside>
+<div class="veil" data-menu-close></div>
+<div class="page-wrap">
+<header class="top">
+<button class="ghost menu-btn" type="button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Buka menu">@include('partials.icon',['name'=>'menu'])</button>
+<nav class="crumb" aria-label="Jejak navigasi"><a href="{{ route('home') }}">Beranda</a>@if($current)<span>{{ $current['group'] }}</span><a href="{{ $current['url'] }}">{{ $current['label'] }}</a>@endif
+@hasSection('crumb')<span aria-current="page">@yield('crumb')</span>@endif</nav>
+<span class="net" data-net role="status" hidden></span>
+<button class="ghost" type="button" data-theme-toggle aria-label="Ganti mode gelap atau terang">@include('partials.icon',['name'=>'moon'])</button>
+<a class="ghost bell" href="{{ route('notifications') }}" aria-label="Notifikasi, {{ $unread }} belum dibaca">@include('partials.icon',['name'=>'bell'])@if($unread)<b>{{ $unread > 99 ? '99+' : $unread }}</b>@endif</a>
+<a class="who" href="{{ route('account') }}"><strong>{{ auth()->user()->name }}</strong><small>{{ \App\Support\Scope::LABELS[auth()->user()->role] ?? auth()->user()->role }}</small></a>
+<form method="post" action="{{ route('logout') }}" data-logout>@csrf<button class="ghost" aria-label="Keluar">@include('partials.icon',['name'=>'out'])</button></form>
+</header>
+<main id="isi">
+@else
+<main id="isi" class="login">
+<div class="guest-brand"><img src="{{ asset('silisda-icon.svg') }}" alt="" width="52" height="52"><div><strong>SI-LISDA Ultimate</strong><small>Sistem Informasi Satlinmas Satu Data<br>Kabupaten Tanah Bumbu</small></div></div>
+@endauth
+@if(session('ok'))<p class="success" role="status">{{ session('ok') }}</p>@endif
+@if(session('reveal'))<p class="notice" role="status">{{ session('reveal') }}</p>@endif
+@if($errors->any())<div class="error" role="alert"><strong>Periksa kembali:</strong><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
+@yield('content')
+</main>
+@auth
+<footer class="foot">SI-LISDA Ultimate {{ config('silisda.version') }} · Satpol PP dan Damkar Kabupaten Tanah Bumbu</footer>
+</div>
+@endauth
+<dialog id="confirm"><p></p><form method="dialog"><button value="yes">Ya, lanjutkan</button> <button value="no" class="secondary">Batal</button></form></dialog>
+@stack('scripts')
+</body></html>

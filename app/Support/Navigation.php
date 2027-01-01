@@ -1,0 +1,79 @@
+<?php
+
+namespace App\Support;
+
+use Illuminate\Support\Facades\Gate;
+
+/** Susunan menu sesuai kewenangan; dipakai bilah sisi dan jejak navigasi. */
+final class Navigation
+{
+    /** @return list<array{title:string,items:list<array{label:string,icon:string,url:string,active:bool}>}> */
+    public static function groups(): array
+    {
+        if (Gate::allows('member-portal')) {
+            return self::build(['Portal anggota' => [
+                ['Beranda', 'home', 'portal.home', [], ['portal.home', 'portal.report']], ['Kirim laporan', 'send', 'portal.form'],
+                ['Notifikasi', 'bell', 'notifications'], ['Akun', 'user', 'account'],
+            ]]);
+        }
+
+        $m = fn (string $key, string $label, string $icon) => [$label, $icon, 'records', [$key], ['records:'.$key, 'records.new:'.$key, 'records.edit:'.$key]];
+
+        return self::build([
+            'Utama' => [
+                ['Dashboard', 'home', 'home'], ['Ruang kendali', 'screen', 'screen'], ['Semua laporan', 'inbox', 'reports.index', [], ['reports.*']], ['Peta', 'map', 'gis', [], ['gis', 'gis.*']], ['Notifikasi', 'bell', 'notifications'],
+            ],
+            'Satlinmas' => [
+                ['Data anggota', 'users', 'members', [], ['members', 'members.*'], 'view-members'], ['KTA digital', 'card', 'cards', [], ['cards', 'card'], 'view-members'],
+                ['Organisasi', 'org', 'ops.organization'], ['Struktur regu', 'team', 'v3.teams'], ['Jadwal dan piket', 'calendar', 'ops.schedules'],
+                ['Penugasan dan absensi', 'check', 'ultimate.assignments', [], ['ultimate.assignments', 'ultimate.assignment']],
+            ],
+            'Operasional' => [
+                $m('kegiatan', 'Kegiatan', 'activity'), $m('poskamling', 'Poskamling', 'post'), $m('lapangan', 'Laporan lapangan', 'pin'),
+                ['Daftar Posyandu', 'heart', 'ops.posyandu'], $m('posyandu', 'Dukungan Posyandu', 'heart'),
+                $m('kapasitas', 'Peningkatan kapasitas', 'award'), ['Pemerataan pelatihan', 'chart', 'ops.training'],
+                $m('sarpras', 'Sarana prasarana', 'box'), $m('kebijakan', 'Kebijakan dan evaluasi', 'file'), $m('anggaran', 'Anggaran', 'money'),
+            ],
+            'Aduan dan darurat' => [
+                $m('aduan', 'Aduan gangguan', 'alert'), ['Moderasi aduan publik', 'inbox', 'ultimate.queue', [], [], 'manage-silisda'],
+                ['Register 112', 'phone', 'call112', [], ['call112', 'records:kedaruratan', 'records.new:kedaruratan', 'records.edit:kedaruratan']], ['Peringatan dini', 'bell', 'v3.alerts'], ['Kualitas data', 'check', 'quality'],
+            ],
+            'Evaluasi' => [
+                ['Rekap laporan', 'file', 'recap'], ['Rekap pemantauan', 'chart', 'ultimate.command'], ['IPM Satlinmas', 'award', 'silisda.ipm.index', [], [], 'view-ipm'], ['Calon bukti IPM', 'file', 'ultimate.candidates'],
+                ['Indeks keaktifan', 'chart', 'v3.iks'], ['Data dasar indeks', 'chart', 'ultimate.iks'], ['Bobot indeks', 'settings', 'index.config', [], [], 'view-ipm'],
+                ['Pusat bukti', 'box', 'ultimate.documents', [], [], 'view-evidence'], ['Sasaran kinerja', 'activity', 'performance', [], [], 'view-ipm'], ['Evaluasi inovasi', 'activity', 'ultimate.innovation', [], [], 'view-ipm'], ['Asisten analisis', 'spark', 'ultimate.assistant'],
+            ],
+            'Administrasi' => [
+                ['Wilayah dan akun', 'settings', 'admin', [], ['admin', 'admin.*'], 'manage-silisda'], ['WhatsApp', 'chat', 'whatsapp', [], [], 'manage-silisda'], ['Token API', 'key', 'tokens', [], [], 'manage-silisda'],
+                ['AI rekomendasi', 'spark', 'v3.ai', [], ['v3.ai', 'v3.ai.run'], 'manage-silisda'], ['Log audit', 'shield', 'audit', [], [], 'view-audit'], ['Akun saya', 'user', 'account'],
+            ],
+        ]);
+    }
+
+    private static function build(array $groups): array
+    {
+        $out = [];
+        $module = request()->route('module');
+        $module = is_string($module) ? $module : '';
+        foreach ($groups as $title => $items) {
+            $rows = [];
+            foreach ($items as $i) {
+                [$label, $icon, $route, $params, $match, $ability] = $i + [3 => [], 4 => [], 5 => null];
+                if ($ability && Gate::denies($ability)) {
+                    continue;
+                }
+                $active = false;
+                foreach ($match ?: [$route] as $p) {
+                    [$name, $mod] = explode(':', $p) + [1 => null];
+                    $active = $active || (request()->routeIs($name) && ($mod === null || $mod === $module));
+                }
+                $rows[] = ['label' => $label, 'icon' => $icon, 'url' => route($route, $params), 'active' => $active];
+            }
+            if ($rows) {
+                $out[] = ['title' => $title, 'items' => $rows];
+            }
+        }
+
+        return $out;
+    }
+}

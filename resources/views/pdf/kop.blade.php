@@ -1,0 +1,1 @@
+<div class="kop">PEMERINTAH KABUPATEN TANAH BUMBU<br>SATUAN POLISI PAMONG PRAJA DAN PEMADAM KEBAKARAN<br><strong>{{ $judul }}</strong></div>

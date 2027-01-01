@@ -1,6 +1,6 @@
 @extends('silisda.layout')
 @section('content')
-<h2>Kualitas Data &amp; Peringatan Operasional</h2>
+<h1>Kualitas Data &amp; Peringatan Operasional</h1>
 <p>Ringkasan internal berdasarkan cakupan akun. Tidak menampilkan NIK atau identitas pelapor. Peringatan bukan penetapan wilayah rawan atau penilaian IPM resmi.</p>
 <form method="get" action="{{ route('quality') }}"><label for="month">Bulan laporan kegiatan</label><input id="month" name="month" type="month" value="{{ $month }}"><button>Tampilkan</button></form>
 @php($labels=['members'=>'Anggota aktif terdaftar','missing_sk'=>'Anggota tanpa nomor SK','missing_appointment'=>'Anggota tanpa tanggal pengangkatan','missing_position'=>'Anggota tanpa jabatan','activities'=>'Laporan kegiatan bulan terpilih','no_activity_reports'=>'Wilayah tanpa laporan kegiatan bulan terpilih','pending_complaint'=>'Aduan menunggu verifikasi (semua periode)','damaged_post'=>'Poskamling rusak (semua catatan aktif)','missing_coordinates'=>'Poskamling koordinat tidak valid/kosong'])

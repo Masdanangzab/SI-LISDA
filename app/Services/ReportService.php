@@ -224,7 +224,7 @@ final class ReportService
         $d = $data['details'] ?? [];
         // Poskamling menyimpan koordinat pada rinciannya; kolom utama harus selalu sama dengannya.
         foreach (['lat', 'lon'] as $k) {
-            $data[$k] = $data[$k] ?? ($d[$k] ?? null);
+            $data[$k] = $module === 'poskamling' && isset($d[$k]) ? $d[$k] : ($data[$k] ?? null);
         }
         if (($data['lat'] === null) !== ($data['lon'] === null)) {
             throw ValidationException::withMessages(['lat' => 'Latitude dan longitude harus diisi bersama.']);

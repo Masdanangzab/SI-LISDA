@@ -1,6 +1,6 @@
 @extends('silisda.layout')
 @section('content')
-<h2>Edit desa/kelurahan</h2><p>Kecamatan: {{ $village->district_name }} ({{ $village->district_code }}). ID {{ $village->id }} tetap.</p>
+<h1>Edit desa/kelurahan</h1><p>Kecamatan: {{ $village->district_name }} ({{ $village->district_code }}). ID {{ $village->id }} tetap.</p>
 <form method="post" action="{{ route('admin.village.update',$village->id) }}">@csrf
 <input type="hidden" name="previous_code" value="{{ $village->code }}"><input type="hidden" name="previous_name" value="{{ $village->name }}"><input type="hidden" name="previous_type" value="{{ $village->type }}">
 <label>Kode wilayah</label><input name="code" maxlength="13" required value="{{ old('code',$village->code) }}">

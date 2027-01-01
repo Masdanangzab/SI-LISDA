@@ -1,0 +1,131 @@
+'use strict';
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-menu],[data-menu-close],[data-theme-toggle],[data-print],[data-fullscreen],[data-check-all]');
+    if (!t) return;
+    if (t.matches('[data-menu],[data-menu-close]')) { const open = document.body.classList.toggle('menu-open', t.matches('[data-menu]') ? undefined : false); $('[data-menu]').setAttribute('aria-expanded', open); if (open) $('.side a').focus(); }
+    if (t.matches('[data-theme-toggle]')) { const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; root.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('silisda-theme', root.dataset.theme); } catch {} }
+    if (t.matches('[data-print]')) window.print();
+    if (t.matches('[data-fullscreen]')) document.fullscreenElement ? document.exitFullscreen() : $(t.dataset.fullscreen).requestFullscreen?.();
+    if (t.matches('[data-check-all]')) $$(t.dataset.checkAll).forEach(c => { c.checked = t.checked; });
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('menu-open'); });
+
+  // Konfirmasi dan keadaan memuat pada setiap formulir.
+  const ask = text => new Promise(ok => { const d = $('#confirm'); $('p', d).textContent = text; d.returnValue = 'no'; d.showModal(); d.addEventListener('close', () => ok(d.returnValue === 'yes'), { once: true }); });
+  document.addEventListener('submit', async e => {
+    const f = e.target; if (f.method === 'dialog' || e.defaultPrevented) return;
+    const b = e.submitter, text = b?.dataset.confirm ?? f.dataset.confirm;
+    if (text && !f.dataset.ok) { e.preventDefault(); if (await ask(text)) { f.dataset.ok = '1'; f.requestSubmit(b); delete f.dataset.ok; } return; }
+    if (f.method === 'post' && !f.matches('[data-download]')) setTimeout(() => $$('button', f).forEach(x => { x.disabled = true; x.setAttribute('aria-busy', 'true'); }));
+  });
+  addEventListener('pageshow', () => $$('button[aria-busy]').forEach(b => { b.disabled = false; b.removeAttribute('aria-busy'); }));
+
+  // Lokasi perangkat hanya atas tindakan pengguna.
+  $$('[data-gps]').forEach(b => b.addEventListener('click', () => {
+    const box = b.closest('[data-coords]') ?? b.form, out = $('[data-gps-status]', box);
+    if (!isSecureContext || !navigator.geolocation) { out.textContent = 'Lokasi memerlukan HTTPS dan dukungan perangkat. Isi koordinat secara manual.'; return; }
+    b.disabled = true; out.textContent = 'Meminta izin lokasi…';
+    navigator.geolocation.getCurrentPosition(p => {
+      $('[name=lat]', box).value = p.coords.latitude.toFixed(6); $('[name=lon]', box).value = p.coords.longitude.toFixed(6);
+      out.textContent = `Lokasi terisi, perkiraan akurasi ${Math.round(p.coords.accuracy)} m.`; b.disabled = false;
+    }, () => { out.textContent = 'Lokasi tidak tersedia atau izin ditolak. Isi koordinat secara manual.'; b.disabled = false; }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+  }));
+
+  // Pilihan yang bergantung pada wilayah (anggota, pos, Posyandu).
+  $$('[data-village-filter]').forEach(src => {
+    const apply = () => $$('[data-village]', src.form).forEach(o => { const hide = src.value !== '' && o.dataset.village !== src.value; o.hidden = o.disabled = hide; if (hide) { o.selected = false; } });
+    src.addEventListener('change', apply); apply();
+  });
+
+  // Keterangan grafik untuk penunjuk dan papan ketik.
+  $$('.chart').forEach(c => {
+    const tip = el('div', '', 'tip'); tip.hidden = true; c.append(tip);
+    const show = g => { const a = g.getBoundingClientRect(), b = c.getBoundingClientRect(); tip.textContent = g.dataset.tip; tip.hidden = false; tip.style.left = Math.min(Math.max(a.left - b.left + a.width / 2, 70), b.width - 70) + 'px'; tip.style.top = a.top - b.top + 24 + 'px'; };
+    $$('.col', c).forEach(g => { g.addEventListener('pointerenter', () => show(g)); g.addEventListener('focus', () => show(g)); g.addEventListener('pointerleave', () => { tip.hidden = true; }); g.addEventListener('blur', () => { tip.hidden = true; }); });
+  });
+
+  // Ruang kendali: data disegarkan berkala, selalu sebagai teks.
+  const wall = $('[data-feed]');
+  if (wall) {
+    const row = cells => { const tr = el('tr'); cells.forEach(c => { const td = el('td'); td.append(c); tr.append(td); }); return tr; };
+    const link = r => { const a = el('a', r.report_no); a.href = wall.dataset.report.replace('/0', '/' + r.id); return a; };
+    const tag = (text, cls) => el('span', text, 'tag ' + cls);
+    const fill = (body, rows, none) => body.replaceChildren(...(rows.length ? rows : [(() => { const tr = el('tr'), td = el('td', none); td.colSpan = 5; tr.append(td); return tr; })()]));
+    const load = async () => {
+      try {
+        const r = await fetch(wall.dataset.feed, { headers: { Accept: 'application/json' } }); if (!r.ok) throw new Error(r.status);
+        const d = await r.json();
+        $('[data-metrics]', wall).replaceChildren(...Object.entries(d.metrics).map(([k, v]) => { const c = el('div', undefined, 'card'); c.append(el('small', k), el('div', v.toLocaleString('id-ID'), 'metric')); return c; }));
+        fill($('[data-cases]', wall), d.cases.map(x => row([link(x), x.title, x.village, tag(x.priority ?? '—', x.priority === 'kritis' || x.priority === 'tinggi' ? 'bad' : 'wait'), tag(d.labels.handling[x.handling_status] ?? '—', x.handling_status === 'dikoordinasikan' ? 'warn' : 'wait')])), 'Tidak ada kasus terbuka.');
+        fill($('[data-recent]', wall), d.recent.map(x => row([link(x), x.title, x.village, tag(d.labels.verify[x.verify_status], { terverifikasi: 'good', ditolak: 'bad', perbaikan: 'warn' }[x.verify_status] ?? 'wait')])), 'Belum ada laporan.');
+        $('[data-at]', wall).textContent = 'Diperbarui ' + d.at + ' WITA';
+      } catch { $('[data-at]', wall).textContent = 'Gagal memperbarui data. Mencoba lagi otomatis.'; }
+    };
+    load(); setInterval(() => { if (!document.hidden) load(); }, 30000);
+  }
+
+  // Antrean laporan luring untuk portal anggota.
+  const form = $('[data-offline]'), box = $('[data-queue]'), net = $('[data-net]');
+  let user = $('[data-queue-user]')?.dataset.queueUser;
+  // Halaman luring statis tidak mengenal sesi; nomor akun terakhir pada perangkat ini dipakai menandai antrean.
+  try { if (user) localStorage.setItem('silisda-portal', user); else if (user === '') user = localStorage.getItem('silisda-portal') ?? ''; } catch {}
+  if ($('[data-offline-page]')) { $('[data-offline-page]').hidden = !user; $('[name=client_uuid]').value = crypto.randomUUID(); const t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset()); $('[name=occurred_at]').value = t.toISOString().slice(0, 16); }
+  const db = () => new Promise((ok, no) => { const q = indexedDB.open('silisda', 1); q.onupgradeneeded = () => q.result.createObjectStore('laporan', { keyPath: 'uuid' }); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
+  const tx = async (mode, fn) => { const d = await db(); return new Promise((ok, no) => { const t = d.transaction('laporan', mode), r = fn(t.objectStore('laporan')); t.oncomplete = () => { d.close(); ok(r.result); }; t.onabort = t.onerror = () => { d.close(); no(t.error); }; }); };
+  const mine = async () => (await tx('readonly', s => s.getAll())).filter(x => x.user === user);
+  const online = () => { if (net) { net.hidden = navigator.onLine; net.textContent = 'Luring'; } };
+  addEventListener('online', online); addEventListener('offline', online); online();
+
+  const draw = async () => {
+    if (!box) return; const items = await mine(); box.hidden = !items.length;
+    $('[data-queue-list]', box).replaceChildren(...items.map(x => {
+      const li = el('li', `${x.label} · ${new Date(x.at).toLocaleString('id-ID')} · ${x.error ?? 'menunggu koneksi'} `);
+      if (x.error) { const b = el('button', 'Hapus dari perangkat', 'secondary small'); b.type = 'button'; b.onclick = async () => { await tx('readwrite', s => s.delete(x.uuid)); draw(); }; li.append(b); }
+      return li;
+    }));
+  };
+  let busy = false;
+  const sync = async () => {
+    if (busy || !user || !navigator.onLine || !box?.dataset.csrf) return; busy = true;
+    try {
+      const items = (await mine()).filter(x => !x.error);
+      if (items.length) {
+        // Sesi bisa berganti saat luring; laporan hanya dikirim oleh akun yang membuatnya.
+        const c = await fetch(box.dataset.csrf, { headers: { Accept: 'application/json' } }); if (!c.ok) return;
+        const { token, user: now } = await c.json(); if (String(now) !== user) return;
+        for (const x of items) {
+          const body = new FormData(); x.fields.forEach(([k, v]) => body.append(k, v)); x.files.forEach(f => body.append('attachments[]', f.blob, f.name));
+          const r = await fetch(box.dataset.url, { method: 'POST', body, headers: { Accept: 'application/json', 'X-CSRF-TOKEN': token } });
+          if (r.ok) await tx('readwrite', s => s.delete(x.uuid));
+          else if (r.status === 422 || r.status === 409 || r.status === 413) { const m = await r.json().catch(() => ({})); await tx('readwrite', s => s.put({ ...x, error: 'Ditolak server: ' + (Object.values(m.errors ?? {})[0]?.[0] ?? m.message ?? r.status) })); }
+          else break;
+        }
+        const left = (await mine()).filter(x => !x.error).length; if (!left) $('[data-queue-done]', box).hidden = false;
+      }
+    } catch { /* dicoba lagi saat koneksi kembali */ } finally { busy = false; draw(); }
+  };
+  if (box && window.indexedDB) { draw().then(sync); addEventListener('online', sync); setInterval(sync, 60000); }
+  if (form && window.indexedDB) form.addEventListener('submit', async e => {
+    if (navigator.onLine) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const d = new FormData(form), files = d.getAll('attachments[]').filter(f => f.size);
+    try {
+      await tx('readwrite', s => s.put({ uuid: d.get('client_uuid'), user, at: Date.now(), label: $('[name=category] option:checked', form).textContent, fields: [...d].filter(([k]) => k !== '_token' && k !== 'attachments[]'), files: files.map(f => ({ name: f.name, blob: f.slice(0, f.size, f.type) })) }));
+      form.reset(); $('[name=client_uuid]', form).value = crypto.randomUUID(); await draw(); box.scrollIntoView();
+    } catch { $('[data-offline-error]', form).hidden = false; }
+  }, true);
+  // Antrean di perangkat bersama dihapus saat keluar setelah pengguna diberi tahu.
+  $('[data-logout]')?.addEventListener('submit', async e => {
+    const f = e.target; if (f.dataset.clean || !user || !window.indexedDB) return; e.preventDefault(); e.stopImmediatePropagation();
+    const n = (await mine().catch(() => [])).length;
+    if (n && !await ask(`${n} laporan belum terkirim dan akan dihapus dari perangkat ini. Tetap keluar?`)) return;
+    for (const x of await mine().catch(() => [])) await tx('readwrite', s => s.delete(x.uuid));
+    try { localStorage.removeItem('silisda-portal'); } catch {}
+    f.dataset.clean = '1'; f.submit();
+  }, true);
+})();

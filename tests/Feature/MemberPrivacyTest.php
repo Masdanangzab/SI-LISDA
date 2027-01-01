@@ -18,7 +18,7 @@ class MemberPrivacyTest extends TestCase {
  public function test_nik_encrypted_and_unique_across_villages(): void {
   [$a,$b]=$this->villages();
   $this->actingAs(User::factory()->create(['role'=>'desa','active'=>true,'village_id'=>$a]));
-  $this->post('/anggota/simpan',$this->payload($a))->assertRedirect(route('members'));
+  $this->post('/anggota/simpan',$this->payload($a))->assertRedirect(route('members.show',DB::table('members')->value('id')));
   $row=DB::table('members')->sole();
   $this->assertNotSame($this->payload($a)['nik'],$row->nik);
   $this->assertSame($this->payload($a)['nik'],Crypt::decryptString($row->nik));
@@ -36,13 +36,13 @@ class MemberPrivacyTest extends TestCase {
  public function test_public_qr_only_discloses_status(): void {
   [$a]=$this->villages();
   $this->actingAs(User::factory()->create(['role'=>'desa','active'=>true,'village_id'=>$a]));
-  $this->post('/anggota/simpan',$this->payload($a))->assertRedirect(route('members'));
+  $this->post('/anggota/simpan',$this->payload($a))->assertRedirect(route('members.show',DB::table('members')->value('id')));
   $row=DB::table('members')->sole();
   $this->post('/logout');
   $url='/kta/verifikasi/'.$row->card_token;
-  $this->get($url)->assertOk()->assertSee('Token terdaftar')->assertDontSee('IDENTITAS-SINTETIS')->assertDontSee('0000000000000001')->assertDontSee('ALAMAT-SINTETIS')->assertHeader('X-Robots-Tag','noindex, nofollow');
+  $this->get($url)->assertOk()->assertSee('anggota tercatat aktif')->assertDontSee('IDENTITAS-SINTETIS')->assertDontSee('0000000000000001')->assertDontSee('ALAMAT-SINTETIS')->assertHeader('X-Robots-Tag','noindex, nofollow');
   DB::table('members')->where('id',$row->id)->update(['active'=>false]);
-  $this->get($url)->assertOk()->assertSee('Token tidak berlaku');
-  $this->get('/kta/verifikasi/00000000-0000-4000-8000-000000000000')->assertOk()->assertSee('Token tidak berlaku');
+  $this->get($url)->assertOk()->assertSee('KTA tidak berlaku');
+  $this->get('/kta/verifikasi/00000000-0000-4000-8000-000000000000')->assertOk()->assertSee('KTA tidak dikenal');
  }
 }

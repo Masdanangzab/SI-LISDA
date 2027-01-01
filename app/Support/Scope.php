@@ -34,6 +34,8 @@ final class Scope
         'view-ipm' => ['admin', 'kabupaten', 'verifikator', 'pimpinan', 'auditor'],
         'edit-ipm' => ['admin', 'kabupaten'],
         'verify-ipm' => ['verifikator'],
+        // Bobot indeks diusulkan kabupaten dan disetujui orang lain yang berwenang.
+        'approve-index' => ['admin', 'pimpinan'],
         'member-portal' => ['anggota'],
     ];
 

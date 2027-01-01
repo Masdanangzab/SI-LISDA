@@ -1,0 +1,1 @@
+<section data-queue data-queue-user="{{ auth()->id() }}" data-csrf="{{ route('portal.csrf') }}" data-url="{{ route('portal.store') }}" hidden><h2>Laporan di perangkat ini</h2><p class="muted">Dikirim otomatis saat koneksi internet tersedia.</p><ul data-queue-list></ul></section>

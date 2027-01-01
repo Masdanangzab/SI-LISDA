@@ -68,7 +68,7 @@ class SystemController extends Controller
         $id = DB::table('silisda_index_configs')->insertGetId(['version' => $v['version'], 'weights' => json_encode($weights), 'note' => $v['note'], 'created_by' => auth()->id(), 'created_at' => now(), 'updated_at' => now()]);
         Audit::log('created', 'index_config', $id);
 
-        return back()->with('ok', 'Rancangan bobot disimpan. Administrator lain harus menyetujuinya sebelum dipakai.');
+        return back()->with('ok', 'Rancangan bobot disimpan. Pimpinan atau administrator lain harus menyetujuinya sebelum dipakai.');
     }
 
     public function indexApprove(int $id)
@@ -76,7 +76,7 @@ class SystemController extends Controller
         DB::transaction(function () use ($id) {
             $c = DB::table('silisda_index_configs')->where('id', $id)->lockForUpdate()->first() ?? abort(404);
             abort_unless($c->status === 'draft', 409);
-            abort_if((int) $c->created_by === (int) auth()->id(), 403, 'Bobot harus disetujui oleh administrator lain.');
+            abort_if((int) $c->created_by === (int) auth()->id(), 403, 'Bobot harus disetujui oleh orang lain, bukan pengusulnya.');
             DB::table('silisda_index_configs')->where('status', 'disetujui')->update(['status' => 'diganti', 'updated_at' => now()]);
             DB::table('silisda_index_configs')->where('id', $id)->update(['status' => 'disetujui', 'approved_by' => auth()->id(), 'approved_at' => now(), 'updated_at' => now()]);
             Audit::log('approved', 'index_config', $id);

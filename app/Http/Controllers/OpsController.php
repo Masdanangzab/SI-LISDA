@@ -143,7 +143,7 @@ class OpsController extends Controller
     /** Pemerataan pembinaan: desa dengan anggota yang belum pernah tercatat hadir pada pelatihan terverifikasi. */
     public function training(Request $r)
     {
-        $trained = DB::table('silisda_participants')->join('silisda_records', 'silisda_records.id', '=', 'record_id')->where('module', 'kapasitas')->where('verify_status', 'terverifikasi')->where('presence', 'hadir')->select('member_id')->distinct();
+        $trained = DB::table('silisda_participants')->join('silisda_records', 'silisda_records.id', '=', 'record_id')->where('module', 'kapasitas')->where('verify_status', 'terverifikasi')->where('presence', 'hadir')->select('silisda_participants.member_id')->distinct();
         $rows = DB::table('villages')->whereIn('villages.id', Access::villageIds())->join('districts', 'districts.id', '=', 'villages.district_id')
             ->leftJoin('members', fn ($j) => $j->on('members.village_id', '=', 'villages.id')->where('members.active', true))->leftJoinSub($trained, 't', 't.member_id', '=', 'members.id')
             ->groupBy('villages.id', 'villages.name', 'districts.name')->orderBy('districts.name')->orderBy('villages.name')->get(['villages.name', 'districts.name as district', DB::raw('count(members.id) as members'), DB::raw('count(t.member_id) as trained')]);

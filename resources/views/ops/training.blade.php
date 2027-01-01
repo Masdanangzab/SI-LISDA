@@ -1,0 +1,9 @@
+@extends('silisda.layout')
+@section('title','Pemerataan pelatihan')
+@section('content')
+@php($m = $rows->sum('members'))@php($t = $rows->sum('trained'))
+<div class="head"><div><h1>Pemerataan pelatihan</h1><p class="muted">Anggota aktif yang pernah hadir pada pelatihan terverifikasi, menurut daftar peserta.</p></div><a class="btn secondary" href="{{ route('records','kapasitas') }}">Lihat kegiatan pelatihan</a></div>
+<div class="grid"><div class="card">Anggota terlatih<div class="metric">{{ $t }}</div><small>dari {{ $m }} anggota aktif{{ $m ? ' ('.number_format($t/$m*100,1,',','.').'%)' : '' }}</small></div><div class="card">Desa belum terjangkau<div class="metric">{{ $rows->where('members','>',0)->where('trained',0)->count() }}</div><small>memiliki anggota, belum ada yang terlatih</small></div></div>
+<div class="split"><section><h2>Per desa/kelurahan</h2><div class="table"><table><thead><tr><th>Kecamatan</th><th>Desa/kelurahan</th><th class="num">Anggota aktif</th><th class="num">Terlatih</th><th class="num">Cakupan</th></tr></thead><tbody>@forelse($rows->sortBy(fn($r)=>$r->members ? $r->trained/$r->members : 2) as $r)<tr><td>{{ $r->district }}</td><td>{{ $r->name }}</td><td class="num">{{ $r->members }}</td><td class="num">{{ $r->trained }}</td><td class="num">{{ $r->members ? number_format($r->trained/$r->members*100,0).'%' : '—' }}</td></tr>@empty<tr><td colspan="5">Wilayah belum tersedia.</td></tr>@endforelse</tbody></table></div></section>
+<section><h2>Jenis kegiatan</h2>@php($mx = max(1,...($themes->values()->all() ?: [1])))@forelse($themes->sortDesc() as $k=>$n)<div class="hbar"><span>{{ ucfirst(str_replace('_',' ',$k)) }}</span><span class="t"><i style="width:{{ round($n/$mx*100) }}%"></i></span><b>{{ $n }}</b></div>@empty<p class="muted">Belum ada pelatihan terverifikasi.</p>@endforelse</section></div>
+@endsection

@@ -1,2 +1,13 @@
-const CACHE='silisda-static-v3';const base=new URL('./',self.location.href);const assets=['silisda.css','silisda.webmanifest','silisda-icon.svg','silisda-offline.html','silisda-192.png','silisda-512.png'].map(x=>new URL(x,base).href);
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(assets))));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('silisda-static-')&&k!==CACHE).map(k=>caches.delete(k))))));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;if(assets.includes(e.request.url)){e.respondWith(caches.open(CACHE).then(c=>c.match(e.request).then(r=>r||fetch(e.request))));return;}if(e.request.mode==='navigate'&&new URL(e.request.url).origin===self.location.origin)e.respondWith(fetch(e.request).catch(()=>caches.match(new URL('silisda-offline.html',base).href)));});
+// Hanya berkas statis publik yang disimpan. Halaman, data, dan token tidak pernah masuk cache.
+// Saat luring, silisda-offline.html menyediakan formulir lapor kosong yang antreannya disimpan di perangkat.
+const CACHE = 'silisda-static-v4', base = new URL('./', self.location.href);
+const assets = ['silisda.css', 'silisda-app.js', 'silisda-pwa.js', 'silisda.webmanifest', 'silisda-icon.svg', 'silisda-offline.html', 'silisda-192.png', 'silisda-512.png'].map(x => new URL(x, base).href);
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(assets.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('silisda-static-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== 'GET' || u.origin !== self.location.origin) return;
+  const clean = u.origin + u.pathname;
+  if (assets.includes(clean)) { e.respondWith(fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(clean, c)); } return r; }).catch(() => caches.match(clean))); return; }
+  if (e.request.mode === 'navigate') e.respondWith(fetch(e.request).catch(() => caches.match(new URL('silisda-offline.html', base).href)));
+});

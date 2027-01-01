@@ -14,7 +14,9 @@ class NikMigrationTest extends TestCase
     public function test_migration_rehash_and_failure_are_atomic(): void
     {
         $this->assertSame('testing', app()->environment());
-        $this->assertSame('sqlite', DB::connection()->getDriverName());
+        if (DB::connection()->getDriverName() !== 'sqlite') {
+            $this->markTestSkipped('Migrasi ini menolak basis data server tanpa prosedur persetujuan; diuji pada SQLite.');
+        }
         $this->assertSame(':memory:', DB::connection()->getDatabaseName());
         $migration = require database_path('migrations/2026_12_22_000009_separate_nik_index_key.php');
         $district = DB::table('districts')->insertGetId(['code'=>'TEST-M','name'=>'Uji']);

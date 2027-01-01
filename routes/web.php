@@ -1,21 +1,154 @@
 <?php
+
+use App\Http\Controllers\CardController as Card;
+use App\Http\Controllers\DashboardController as Dash;
+use App\Http\Controllers\MapController as Map;
+use App\Http\Controllers\MemberController as Member;
+use App\Http\Controllers\OpsController as Ops;
+use App\Http\Controllers\PortalController as Portal;
+use App\Http\Controllers\RecapController as Recap;
+use App\Http\Controllers\ReportController as Report;
 use App\Http\Controllers\SessionController as Session;
 use App\Http\Controllers\SilisdaController as S;
+use App\Http\Controllers\SystemController as Sys;
+use App\Http\Controllers\WhatsAppController as Wa;
 use Illuminate\Support\Facades\Route;
-Route::get('/login',fn()=>view('silisda.login'))->middleware('guest')->name('login');
-Route::post('/login',[Session::class,'login'])->middleware(['guest','throttle:5,1']);
-Route::post('/logout',[Session::class,'logout'])->middleware('auth')->name('logout');
-Route::get('/kta/verifikasi/{token}',[S::class,'verify'])->whereUuid('token')->middleware('throttle:30,1')->name('card.verify');
-Route::middleware(['auth','can:use-silisda'])->group(function(){
- Route::get('/anggota/ekspor-xlsx',[S::class,'memberXlsx'])->middleware('throttle:5,1')->name('members.xlsx');
- Route::get('/kegiatan/{id}/pdf',[S::class,'activityPdf'])->whereNumber('id')->middleware('throttle:10,1')->name('activity.pdf');
- Route::get('/',[S::class,'home'])->name('home'); Route::get('/kualitas-data',[S::class,'quality'])->name('quality'); Route::get('/anggota',[S::class,'memberList'])->name('members');Route::get('/anggota/{id}/kta',[S::class,'card'])->whereNumber('id')->name('card');
- Route::get('/modul/{module}',[S::class,'recordList'])->name('records');Route::get('/modul/{module}/ekspor',[S::class,'export'])->name('records.export');Route::get('/gis',[S::class,'gis'])->name('gis');Route::get('/gis/{layer}',[S::class,'mapLayer'])->whereIn('layer',['gangguan','keaktifan','poskamling'])->name('gis.layer');Route::get('/112',[S::class,'callCenter'])->name('call112');Route::get('/gis/geojson',[S::class,'geojson'])->name('gis.export');
- Route::middleware('can:edit-silisda')->group(function(){Route::get('/anggota/tambah',[S::class,'memberForm'])->name('members.new');Route::get('/anggota/{id}/edit',[S::class,'memberForm'])->whereNumber('id')->name('members.edit');Route::post('/anggota/simpan/{id?}',[S::class,'memberSave'])->whereNumber('id')->name('members.save');Route::get('/modul/{module}/tambah',[S::class,'recordForm'])->name('records.new');Route::get('/modul/{module}/{id}/edit',[S::class,'recordForm'])->whereNumber('id')->name('records.edit');Route::post('/modul/{module}/simpan/{id?}',[S::class,'recordSave'])->whereNumber('id')->name('records.save');Route::post('/modul/{module}/{id}/arsip',[S::class,'archive'])->whereNumber('id')->name('records.archive');});
- Route::middleware('can:manage-silisda')->group(function(){Route::get('/admin',[S::class,'admin'])->name('admin');Route::get('/admin/wilayah/{id}/edit',[S::class,'villageEdit'])->whereNumber('id')->name('admin.village.edit');Route::post('/admin/wilayah/{id}/edit',[S::class,'villageUpdate'])->whereNumber('id')->name('admin.village.update');Route::post('/admin/akun',[S::class,'account'])->name('admin.user');Route::post('/admin/akun/{id}/status',[S::class,'toggle'])->whereNumber('id')->name('admin.toggle');});
+
+Route::middleware('guest')->group(function () {
+    Route::get('/login', fn () => view('silisda.login'))->name('login');
+    Route::post('/login', [Session::class, 'login'])->middleware('throttle:login');
+    Route::get('/login/verifikasi', [Session::class, 'mfa'])->name('mfa');
+    Route::post('/login/verifikasi', [Session::class, 'mfaCheck'])->middleware('throttle:5,1')->name('mfa.check');
+});
+Route::get('/kta/verifikasi/{token}', [S::class, 'verify'])->whereUuid('token')->middleware('throttle:30,1')->name('card.verify');
+
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [Session::class, 'logout'])->name('logout');
+    Route::get('/', [Dash::class, 'home'])->name('home');
+    Route::get('/akun', [Session::class, 'account'])->name('account');
+    Route::post('/akun/kata-sandi', [Session::class, 'password'])->middleware('throttle:5,1')->name('account.password');
+    Route::post('/akun/verifikasi-dua-langkah', [Session::class, 'mfaEnable'])->middleware('throttle:5,1')->name('account.mfa');
+    Route::get('/notifikasi', [Sys::class, 'notifications'])->name('notifications');
+    Route::get('/notifikasi/{id}', [Sys::class, 'openNotification'])->whereNumber('id')->name('notifications.open');
+    Route::post('/notifikasi/dibaca', [Sys::class, 'readAll'])->name('notifications.read');
+    Route::get('/anggota/{id}/foto', [Member::class, 'photo'])->whereNumber('id')->name('members.photo');
+});
+
+// Portal anggota: hanya data milik anggota yang sedang masuk.
+Route::middleware(['auth', 'can:member-portal'])->prefix('portal')->name('portal.')->group(function () {
+    Route::get('/', [Portal::class, 'home'])->name('home');
+    Route::get('/lapor', [Portal::class, 'form'])->name('form');
+    Route::post('/lapor', [Portal::class, 'store'])->middleware('throttle:30,1')->name('store');
+    Route::get('/csrf', fn () => response()->json(['token' => csrf_token(), 'user' => auth()->id()]))->name('csrf');
+    Route::get('/laporan/{id}', [Portal::class, 'report'])->whereNumber('id')->name('report');
+    Route::get('/kta', [Portal::class, 'card'])->middleware('throttle:10,1')->name('card');
+    Route::post('/penugasan/{assignment}/hadir', [Portal::class, 'checkin'])->whereNumber('assignment')->name('checkin');
+});
+
+Route::middleware(['auth', 'can:use-silisda'])->group(function () {
+    Route::get('/ruang-kendali', [Dash::class, 'screen'])->name('screen');
+    Route::get('/ruang-kendali/data', [Dash::class, 'feed'])->middleware('throttle:60,1')->name('screen.feed');
+    Route::get('/kualitas-data', [S::class, 'quality'])->name('quality');
+
+    // Laporan semua kanal
+    Route::get('/laporan', [Report::class, 'index'])->name('reports.index');
+    Route::get('/laporan/{id}', [Report::class, 'show'])->whereNumber('id')->name('reports.show');
+    Route::get('/laporan/{id}/pdf', [Report::class, 'pdf'])->whereNumber('id')->middleware('throttle:20,1')->name('reports.pdf');
+    Route::post('/laporan/{id}/verifikasi', [Report::class, 'verify'])->whereNumber('id')->middleware('can:verify-reports')->name('reports.verify');
+    Route::post('/laporan/{id}/pelapor', [Report::class, 'reporter'])->whereNumber('id')->name('reports.reporter');
+    Route::middleware('can:edit-silisda')->group(function () {
+        Route::post('/laporan/{id}/tindak-lanjut', [Report::class, 'followUp'])->whereNumber('id')->name('reports.followup');
+        Route::post('/laporan/{id}/peserta', [Report::class, 'participant'])->whereNumber('id')->name('reports.participant');
+        Route::post('/laporan/{id}/peserta/{participant}/hapus', [Report::class, 'removeParticipant'])->whereNumber(['id', 'participant'])->name('reports.participant.remove');
+        Route::post('/laporan/{id}/peserta/{participant}/sertifikat', [Report::class, 'certificate'])->whereNumber(['id', 'participant'])->name('reports.certificate');
+        Route::post('/laporan/{id}/barang', [Report::class, 'assetMove'])->whereNumber('id')->name('reports.asset');
+    });
+    Route::get('/rekap', [Recap::class, 'index'])->name('recap');
+    Route::get('/rekap/unduh/{format}', [Recap::class, 'export'])->whereIn('format', ['pdf', 'xlsx'])->middleware('throttle:10,1')->name('recap.export');
+
+    // Anggota dan KTA
+    Route::middleware('can:view-members')->group(function () {
+        Route::get('/anggota', [S::class, 'memberList'])->name('members');
+        Route::get('/anggota/ekspor-xlsx', [S::class, 'memberXlsx'])->middleware('throttle:5,1')->name('members.xlsx');
+        Route::get('/anggota/{id}', [Member::class, 'show'])->whereNumber('id')->name('members.show');
+        Route::get('/anggota/{id}/kta', [S::class, 'card'])->whereNumber('id')->name('card');
+        Route::get('/kta', [Card::class, 'index'])->name('cards');
+    });
+    Route::middleware('can:edit-members')->group(function () {
+        Route::get('/anggota/tambah', [S::class, 'memberForm'])->name('members.new');
+        Route::get('/anggota/{id}/edit', [S::class, 'memberForm'])->whereNumber('id')->name('members.edit');
+        Route::post('/anggota/simpan/{id?}', [S::class, 'memberSave'])->whereNumber('id')->name('members.save');
+        Route::post('/anggota/{id}/riwayat', [Member::class, 'event'])->whereNumber('id')->name('members.event');
+        Route::post('/anggota/{id}/akun', [Member::class, 'account'])->whereNumber('id')->name('members.account');
+        Route::get('/anggota/impor', [Member::class, 'importForm'])->name('members.import');
+        Route::get('/anggota/impor/templat', [Member::class, 'importTemplate'])->name('members.template');
+        Route::post('/anggota/{id}/nik', [Member::class, 'revealNik'])->whereNumber('id')->middleware('can:manage-silisda')->name('members.nik');
+        Route::post('/anggota/impor', [Member::class, 'import'])->middleware('throttle:10,1')->name('members.import.run');
+    });
+    Route::middleware('can:issue-cards')->group(function () {
+        Route::post('/kta/terbitkan', [Card::class, 'issue'])->name('cards.issue');
+        Route::post('/kta/{id}/cabut', [Card::class, 'revoke'])->whereNumber('id')->name('cards.revoke');
+        Route::post('/kta/pdf', [Card::class, 'pdf'])->middleware('throttle:20,1')->name('cards.pdf');
+    });
+
+    // Register modul
+    Route::get('/kegiatan/{id}/pdf', [S::class, 'activityPdf'])->whereNumber('id')->middleware('throttle:10,1')->name('activity.pdf');
+    Route::get('/modul/{module}', [S::class, 'recordList'])->name('records');
+    Route::get('/modul/{module}/ekspor', [S::class, 'export'])->name('records.export');
+    Route::get('/112', [S::class, 'callCenter'])->name('call112');
+    Route::middleware('can:edit-silisda')->group(function () {
+        Route::get('/modul/{module}/tambah', [S::class, 'recordForm'])->name('records.new');
+        Route::get('/modul/{module}/{id}/edit', [S::class, 'recordForm'])->whereNumber('id')->name('records.edit');
+        Route::post('/modul/{module}/simpan/{id?}', [S::class, 'recordSave'])->whereNumber('id')->name('records.save');
+        Route::post('/modul/{module}/{id}/arsip', [S::class, 'archive'])->whereNumber('id')->name('records.archive');
+    });
+
+    // Peta
+    Route::get('/gis', [Map::class, 'index'])->name('gis');
+    Route::get('/gis/data', [Map::class, 'data'])->middleware('throttle:60,1')->name('gis.data');
+    Route::get('/gis/batas', [Map::class, 'boundaries'])->name('gis.boundaries');
+    Route::get('/gis/persebaran', [S::class, 'gis'])->name('gis.distribution');
+    Route::get('/gis/geojson', [S::class, 'geojson'])->name('gis.export');
+    Route::get('/gis/{layer}', [S::class, 'mapLayer'])->whereIn('layer', ['gangguan', 'keaktifan', 'poskamling'])->name('gis.layer');
+
+    // Organisasi, jadwal, posyandu, pemerataan pelatihan
+    Route::get('/posyandu', [Ops::class, 'posyandu'])->name('ops.posyandu');
+    Route::get('/jadwal', [Ops::class, 'schedules'])->name('ops.schedules');
+    Route::get('/organisasi', [Ops::class, 'organization'])->name('ops.organization');
+    Route::get('/pemerataan-pelatihan', [Ops::class, 'training'])->name('ops.training');
+    Route::get('/penugasan/{id}/pdf', [Ops::class, 'assignmentLetter'])->whereNumber('id')->middleware('throttle:20,1')->name('ops.assignment.pdf');
+    Route::middleware('can:edit-silisda')->group(function () {
+        Route::post('/posyandu/simpan/{id?}', [Ops::class, 'posyanduSave'])->whereNumber('id')->name('ops.posyandu.save');
+        Route::post('/jadwal', [Ops::class, 'scheduleSave'])->name('ops.schedules.save');
+        Route::post('/jadwal/{id}/hapus', [Ops::class, 'scheduleDelete'])->whereNumber('id')->name('ops.schedules.delete');
+    });
+    Route::middleware('can:edit-members')->group(function () {
+        Route::post('/organisasi/jabatan', [Ops::class, 'positionSave'])->name('ops.position.save');
+        Route::post('/organisasi/jabatan/{id}/akhiri', [Ops::class, 'positionEnd'])->whereNumber('id')->name('ops.position.end');
+    });
+    Route::get('/kinerja', [Sys::class, 'performance'])->middleware('can:view-ipm')->name('performance');
+
+    Route::get('/indeks/bobot', [Sys::class, 'indexConfig'])->middleware('can:view-ipm')->name('index.config');
+    Route::post('/indeks/bobot', [Sys::class, 'indexSave'])->middleware('can:edit-ipm')->name('index.save');
+    Route::post('/indeks/bobot/{id}/setujui', [Sys::class, 'indexApprove'])->whereNumber('id')->middleware('can:approve-index')->name('index.approve');
+
+    Route::get('/admin/audit', [Sys::class, 'audit'])->middleware('can:view-audit')->name('audit');
+    Route::middleware('can:manage-silisda')->group(function () {
+        Route::get('/admin', [S::class, 'admin'])->name('admin');
+        Route::get('/admin/wilayah/{id}/edit', [S::class, 'villageEdit'])->whereNumber('id')->name('admin.village.edit');
+        Route::post('/admin/wilayah/{id}/edit', [S::class, 'villageUpdate'])->whereNumber('id')->name('admin.village.update');
+        Route::post('/admin/wilayah/{id}/status', [Sys::class, 'villageToggle'])->whereNumber('id')->name('admin.village.toggle');
+        Route::post('/admin/akun', [S::class, 'account'])->name('admin.user');
+        Route::post('/admin/akun/{id}/status', [S::class, 'toggle'])->whereNumber('id')->name('admin.toggle');
+        Route::post('/admin/akun/{id}/atur-ulang', [S::class, 'resetAccess'])->whereNumber('id')->name('admin.reset');
+        Route::post('/kinerja/sasaran', [Sys::class, 'targetSave'])->name('performance.target');
+        Route::get('/admin/token', [Sys::class, 'tokens'])->name('tokens');
+        Route::post('/admin/token', [Sys::class, 'tokenCreate'])->name('tokens.create');
+        Route::post('/admin/token/{id}/cabut', [Sys::class, 'tokenRevoke'])->whereNumber('id')->name('tokens.revoke');
+        Route::get('/admin/whatsapp', [Wa::class, 'monitor'])->name('whatsapp');
+        Route::post('/admin/whatsapp/{kind}/{id}/ulangi', [Wa::class, 'retry'])->whereIn('kind', ['pesan', 'foto', 'balasan'])->whereNumber('id')->name('whatsapp.retry');
+    });
 });
 require __DIR__.'/ipm2026.php';
-
 require __DIR__.'/ultimate.php';
-
 require __DIR__.'/v3.php';
