@@ -1,14 +1,16 @@
 # Laporan pengujian
 
-1 Januari 2027, versi 3.0.0-rc.27. PHP 8.3.6, MySQL 8.4.13, MariaDB 11.4.14, SQLite, Chromium. Semua data sintetis. Kontainer uji 4 inti dan 15 GB memori, bukan server produksi.
+1 Januari 2027, versi 3.0.0-rc.27. PHP 8.3.6, MySQL 8.4.13, MariaDB 11.4.14 (juga 10.6 dan 10.11), SQLite, Chromium. Semua data sintetis. Kontainer uji 4 inti dan 15 GB memori, bukan server produksi.
 
 ## Tes otomatis
 
 | Basis data | Tes | Lulus | Dilewati | Gagal | Pemeriksaan |
 |---|---|---|---|---|---|
-| SQLite | 99 | 99 | 0 | 0 | 1.102 |
-| MySQL 8.4.13 | 99 | 98 | 1 | 0 | 1.093 |
-| MariaDB 11.4.14 | 99 | 98 | 1 | 0 | 1.093 |
+| SQLite | 100 | 100 | 0 | 0 | 1.109 |
+| MySQL 8.4.13 | 100 | 99 | 1 | 0 | 1.100 |
+| MariaDB 11.4.14 | 100 | 99 | 1 | 0 | 1.100 |
+
+MariaDB 10.6 dan 10.11, versi yang umum di hosting bersama, juga lulus dengan 99 tes yang ada saat itu (98 lulus, 1 dilewati).
 
 Yang dilewati adalah `NikMigrationTest`, yang hanya dirancang untuk SQLite. Sebagai pembanding, RC22 asli meluluskan 18 dari 26 tes.
 

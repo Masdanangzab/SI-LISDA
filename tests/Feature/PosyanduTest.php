@@ -228,4 +228,17 @@ class PosyanduTest extends TestCase
         $this->post('/admin/akun-wilayah', ['kind' => 'posyandu', 'domain' => 'contoh.go.id'])->assertStatus(409);
         $this->post('/admin/akun', ['name' => 'Kedua', 'email' => 'kedua@contoh.test', 'password' => 'sandi-panjang-uji-1', 'password_confirmation' => 'sandi-panjang-uji-1', 'role' => 'posyandu', 'village_id' => $this->a])->assertSessionHasErrors('role');
     }
+
+    public function test_all_scheduled_tasks_also_run_when_cron_only_fires_every_six_minutes(): void
+    {
+        $events = app(\Illuminate\Console\Scheduling\Schedule::class)->events();
+        $this->assertNotEmpty($events);
+        foreach ($events as $e) {
+            $hits = 0;
+            for ($m = 0; $m < 1440; $m += 6) {
+                $hits += (new \Cron\CronExpression($e->expression))->isDue(now()->startOfDay()->addMinutes($m)) ? 1 : 0;
+            }
+            $this->assertGreaterThan(0, $hits, $e->expression);
+        }
+    }
 }

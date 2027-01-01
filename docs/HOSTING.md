@@ -7,8 +7,8 @@ Persetujuan Diskominfo dan syarat di [PRODUCTION_READINESS](PRODUCTION_READINESS
 ## Yang harus tersedia di hosting
 
 - PHP 8.3 sampai 8.5 dengan ekstensi `curl, dom, fileinfo, gd, intl, mbstring, openssl, pdo_mysql, pdo_sqlite, xml, zip`.
-- MySQL 8.4 atau MariaDB 11.4. Versi lain belum diuji.
-- Menu Terminal atau SSH, cron tiap menit, dan SSL untuk domain.
+- MySQL 8.4, atau MariaDB 10.6, 10.11, atau 11.4. Versi lain belum diuji.
+- Menu Terminal atau SSH, cron tiap menit (paling jarang tiap 6 menit), dan SSL untuk domain.
 
 ## Langkah (cPanel)
 
@@ -37,6 +37,7 @@ Persetujuan Diskominfo dan syarat di [PRODUCTION_READINESS](PRODUCTION_READINESS
    * * * * * cd ~/si-lisda && php artisan schedule:run >/dev/null 2>&1
    * * * * * cd ~/si-lisda && php artisan queue:work --stop-when-empty --max-time=50 >/dev/null 2>&1
    ```
+   Bila penyedia membatasi cron paling cepat tiap 6 menit, misalnya hosting DomaiNesia, ganti `* * * * *` menjadi `*/6 * * * *` pada kedua baris. Semua tugas harian tetap berjalan. Hanya balasan WhatsApp yang dapat tertunda sampai 6 menit, jadi pakai VPS bila WhatsApp akan diaktifkan.
 8. **Batas unggah.** Di MultiPHP INI Editor: `upload_max_filesize=16M`, `post_max_size=85M`, `max_file_uploads=20`, `memory_limit=256M`.
 
 Setelah mengubah `.env`, jalankan lagi `php artisan optimize`.

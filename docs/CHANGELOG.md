@@ -11,6 +11,7 @@
 - Pesan kesalahan isian dalam bahasa Indonesia; sebelumnya sebagian tampil dalam bahasa Inggris.
 
 ### Diubah
+- Tugas terjadwal tetap berjalan pada hosting yang hanya mengizinkan cron tiap 6 menit.
 - Laporan kegiatan kader baru wajib memilih jenis layanan dan paling sedikit satu kader.
 - Jenis laporan *Dukungan Posyandu* di portal dan WhatsApp menjadi *Kegiatan Posyandu 6 SPM*.
 
