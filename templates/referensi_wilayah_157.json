@@ -1,0 +1,690 @@
+{
+  "63.10.01": {
+    "name": "Batu Licin",
+    "villages": [
+      {
+        "name": "Batulicin",
+        "type": "kelurahan"
+      },
+      {
+        "name": "Gunungtinggi",
+        "type": "kelurahan"
+      },
+      {
+        "name": "Segumbang",
+        "type": "desa"
+      },
+      {
+        "name": "Kersik Putih",
+        "type": "desa"
+      },
+      {
+        "name": "Maju Makmur",
+        "type": "desa"
+      },
+      {
+        "name": "Maju Bersama",
+        "type": "desa"
+      },
+      {
+        "name": "Sukamaju",
+        "type": "desa"
+      },
+      {
+        "name": "Polewali Marajae",
+        "type": "desa"
+      },
+      {
+        "name": "Danauindah",
+        "type": "desa"
+      }
+    ]
+  },
+  "63.10.02": {
+    "name": "Kusan Hilir",
+    "villages": [
+      {
+        "name": "Kota Pagatan",
+        "type": "kelurahan"
+      },
+      {
+        "name": "Betung",
+        "type": "desa"
+      },
+      {
+        "name": "Sungai Lembu",
+        "type": "desa"
+      },
+      {
+        "name": "Wiritasi",
+        "type": "desa"
+      },
+      {
+        "name": "Pejala",
+        "type": "desa"
+      },
+      {
+        "name": "Pagaruyung",
+        "type": "desa"
+      },
+      {
+        "name": "Muara Pagatan Tengah",
+        "type": "desa"
+      },
+      {
+        "name": "Kampung Baru",
+        "type": "desa"
+      },
+      {
+        "name": "Pasar Baru",
+        "type": "desa"
+      },
+      {
+        "name": "Batuah",
+        "type": "desa"
+      },
+      {
+        "name": "Baru Gelang",
+        "type": "desa"
+      },
+      {
+        "name": "Pulau Salak",
+        "type": "desa"
+      },
+      {
+        "name": "Mudalang",
+        "type": "desa"
+      },
+      {
+        "name": "Tanette",
+        "type": "desa"
+      },
+      {
+        "name": "Muara Pagatan",
+        "type": "desa"
+      },
+      {
+        "name": "Pulau Satu",
+        "type": "desa"
+      },
+      {
+        "name": "Juku Eja",
+        "type": "desa"
+      },
+      {
+        "name": "Gusunge",
+        "type": "desa"
+      },
+      {
+        "name": "Rantau Panjang Hulu",
+        "type": "desa"
+      },
+      {
+        "name": "Penyolongan",
+        "type": "desa"
+      },
+      {
+        "name": "Beringin",
+        "type": "desa"
+      },
+      {
+        "name": "Rantau Panjang Hilir",
+        "type": "desa"
+      }
+    ]
+  },
+  "63.10.03": {
+    "name": "Sungai Loban",
+    "villages": [
+      {
+        "name": "Sari Mulya",
+        "type": "desa"
+      },
+      {
+        "name": "Sungailoban",
+        "type": "desa"
+      },
+      {
+        "name": "Sebamban Lama",
+        "type": "desa"
+      },
+      {
+        "name": "Sebamban Baru",
+        "type": "desa"
+      },
+      {
+        "name": "Sungaidua Laut",
+        "type": "desa"
+      },
+      {
+        "name": "Marga Mulya",
+        "type": "desa"
+      },
+      {
+        "name": "Sari Utama",
+        "type": "desa"
+      },
+      {
+        "name": "Tri Mulya",
+        "type": "desa"
+      },
+      {
+        "name": "Dwi Marga Utama",
+        "type": "desa"
+      },
+      {
+        "name": "Kerta Buana",
+        "type": "desa"
+      },
+      {
+        "name": "Batu Meranti",
+        "type": "desa"
+      },
+      {
+        "name": "Tri Martani",
+        "type": "desa"
+      },
+      {
+        "name": "Sumber makmur",
+        "type": "desa"
+      },
+      {
+        "name": "Biduri Bersujud",
+        "type": "desa"
+      },
+      {
+        "name": "Sumber Sari",
+        "type": "desa"
+      },
+      {
+        "name": "Wanasari",
+        "type": "desa"
+      },
+      {
+        "name": "Damar Indah",
+        "type": "desa"
+      }
+    ]
+  },
+  "63.10.04": {
+    "name": "Satui",
+    "villages": [
+      {
+        "name": "Setarap",
+        "type": "desa"
+      },
+      {
+        "name": "Satui Timur",
+        "type": "desa"
+      },
+      {
+        "name": "Sungaicuka",
+        "type": "desa"
+      },
+      {
+        "name": "Jombang",
+        "type": "desa"
+      },
+      {
+        "name": "Satui Barat",
+        "type": "desa"
+      },
+      {
+        "name": "Sekapuk",
+        "type": "desa"
+      },
+      {
+        "name": "Sungaidanau",
+        "type": "desa"
+      },
+      {
+        "name": "Wonorejo",
+        "type": "desa"
+      },
+      {
+        "name": "Sumber Makmur",
+        "type": "desa"
+      },
+      {
+        "name": "Tegal Sari",
+        "type": "desa"
+      },
+      {
+        "name": "Sumber Arum",
+        "type": "desa"
+      },
+      {
+        "name": "Sejahtera Mulia",
+        "type": "desa"
+      },
+      {
+        "name": "Al Kautsar",
+        "type": "desa"
+      },
+      {
+        "name": "Makmur Mulia",
+        "type": "desa"
+      },
+      {
+        "name": "Sinar Bulan",
+        "type": "desa"
+      },
+      {
+        "name": "Pandamaran Jaya",
+        "type": "desa"
+      },
+      {
+        "name": "Sido Rejo",
+        "type": "desa"
+      },
+      {
+        "name": "Beruntung Raya",
+        "type": "desa"
+      },
+      {
+        "name": "Barakat Mufakat",
+        "type": "desa"
+      },
+      {
+        "name": "Makmur Jaya",
+        "type": "desa"
+      }
+    ]
+  },
+  "63.10.05": {
+    "name": "Kusan Hulu",
+    "villages": [
+      {
+        "name": "Lasung",
+        "type": "desa"
+      },
+      {
+        "name": "Manuntung",
+        "type": "desa"
+      },
+      {
+        "name": "Anjir Baru",
+        "type": "desa"
+      },
+      {
+        "name": "Binawara",
+        "type": "desa"
+      },
+      {
+        "name": "Pacakan",
+        "type": "desa"
+      },
+      {
+        "name": "Sungai Rukam",
+        "type": "desa"
+      },
+      {
+        "name": "Bakarangan",
+        "type": "desa"
+      },
+      {
+        "name": "Karang Mulya",
+        "type": "desa"
+      },
+      {
+        "name": "Harapan Jaya",
+        "type": "desa"
+      },
+      {
+        "name": "Wonorejo",
+        "type": "desa"
+      },
+      {
+        "name": "Karang Sari",
+        "type": "desa"
+      }
+    ]
+  },
+  "63.10.06": {
+    "name": "Simpang Empat",
+    "villages": [
+      {
+        "name": "Kampung Baru",
+        "type": "kelurahan"
+      },
+      {
+        "name": "Tungkaran Pangeran",
+        "type": "kelurahan"
+      },
+      {
+        "name": "Sari Gadung",
+        "type": "desa"
+      },
+      {
+        "name": "Mekar Sari",
+        "type": "desa"
+      },
+      {
+        "name": "Sungaidua",
+        "type": "desa"
+      },
+      {
+        "name": "Batu Ampar",
+        "type": "desa"
+      },
+      {
+        "name": "Gunungbesar",
+        "type": "desa"
+      },
+      {
+        "name": "Pulau Burung",
+        "type": "desa"
+      },
+      {
+        "name": "Baroqah",
+        "type": "desa"
+      },
+      {
+        "name": "Bersujud",
+        "type": "desa"
+      },
+      {
+        "name": "Sejahtera",
+        "type": "desa"
+      },
+      {
+        "name": "Gunungantasari",
+        "type": "desa"
+      },
+      {
+        "name": "Hidayah Makmur",
+        "type": "desa"
+      },
+      {
+        "name": "Plajau Mulia",
+        "type": "desa"
+      },
+      {
+        "name": "Kupang Berkah Jaya",
+        "type": "desa"
+      }
+    ]
+  },
+  "63.10.07": {
+    "name": "Karang Bintang",
+    "villages": [
+      {
+        "name": "Karang Bintang",
+        "type": "desa"
+      },
+      {
+        "name": "Pandan Sari",
+        "type": "desa"
+      },
+      {
+        "name": "Rejo Winangun",
+        "type": "desa"
+      },
+      {
+        "name": "Selaselilau",
+        "type": "desa"
+      },
+      {
+        "name": "Pematang Ulin",
+        "type": "desa"
+      },
+      {
+        "name": "Batu Licin Irigasi",
+        "type": "desa"
+      },
+      {
+        "name": "Manunggal",
+        "type": "desa"
+      },
+      {
+        "name": "Sumber Wangi",
+        "type": "desa"
+      },
+      {
+        "name": "Madu Retno",
+        "type": "desa"
+      },
+      {
+        "name": "Maju Sejahtera",
+        "type": "desa"
+      },
+      {
+        "name": "Karang Rejo",
+        "type": "desa"
+      },
+      {
+        "name": "Karang Nunggal",
+        "type": "desa"
+      }
+    ]
+  },
+  "63.10.08": {
+    "name": "Mantewe",
+    "villages": [
+      {
+        "name": "Mantewe",
+        "type": "desa"
+      },
+      {
+        "name": "Dukuh Rejo",
+        "type": "desa"
+      },
+      {
+        "name": "Rejosari",
+        "type": "desa"
+      },
+      {
+        "name": "Suka Damai",
+        "type": "desa"
+      },
+      {
+        "name": "Bulu Rejo",
+        "type": "desa"
+      },
+      {
+        "name": "Sido Mulyo",
+        "type": "desa"
+      },
+      {
+        "name": "Sepakat",
+        "type": "desa"
+      },
+      {
+        "name": "Sari Mulya",
+        "type": "desa"
+      },
+      {
+        "name": "Emil Baru",
+        "type": "desa"
+      },
+      {
+        "name": "Mentawakan Mulia",
+        "type": "desa"
+      },
+      {
+        "name": "Maju Mulyo",
+        "type": "desa"
+      },
+      {
+        "name": "Gunungraya",
+        "type": "desa"
+      }
+    ]
+  },
+  "63.10.09": {
+    "name": "Angsana",
+    "villages": [
+      {
+        "name": "Bunati",
+        "type": "desa"
+      },
+      {
+        "name": "Purwodadi",
+        "type": "desa"
+      },
+      {
+        "name": "Sumber Baru",
+        "type": "desa"
+      },
+      {
+        "name": "Karang Indah",
+        "type": "desa"
+      },
+      {
+        "name": "Angsana",
+        "type": "desa"
+      },
+      {
+        "name": "Banjar Sari",
+        "type": "desa"
+      },
+      {
+        "name": "Bayan Sari",
+        "type": "desa"
+      },
+      {
+        "name": "Makmur",
+        "type": "desa"
+      },
+      {
+        "name": "Mekar Jaya",
+        "type": "desa"
+      }
+    ]
+  },
+  "63.10.10": {
+    "name": "Kuranji",
+    "villages": [
+      {
+        "name": "Giri Mulya",
+        "type": "desa"
+      },
+      {
+        "name": "Kuranji",
+        "type": "desa"
+      },
+      {
+        "name": "Waringin Tunggal",
+        "type": "desa"
+      },
+      {
+        "name": "Mustika",
+        "type": "desa"
+      },
+      {
+        "name": "Indra Lokajaya",
+        "type": "desa"
+      },
+      {
+        "name": "Karang Intan",
+        "type": "desa"
+      },
+      {
+        "name": "Ringkit",
+        "type": "desa"
+      }
+    ]
+  },
+  "63.10.11": {
+    "name": "Kusan Tengah",
+    "villages": [
+      {
+        "name": "Saring Sungai Bubu",
+        "type": "desa"
+      },
+      {
+        "name": "Saring Sungai Binjai",
+        "type": "desa"
+      },
+      {
+        "name": "Sepunggur",
+        "type": "desa"
+      },
+      {
+        "name": "Serdangan",
+        "type": "desa"
+      },
+      {
+        "name": "Satiung",
+        "type": "desa"
+      },
+      {
+        "name": "Api-api",
+        "type": "desa"
+      },
+      {
+        "name": "Pakatellu",
+        "type": "desa"
+      },
+      {
+        "name": "Manurung",
+        "type": "desa"
+      },
+      {
+        "name": "Batarang",
+        "type": "desa"
+      },
+      {
+        "name": "Mekar Jaya",
+        "type": "desa"
+      },
+      {
+        "name": "Pulau Tanjung",
+        "type": "desa"
+      },
+      {
+        "name": "UPT Karya Bakti",
+        "type": "desa"
+      },
+      {
+        "name": "Salimuran",
+        "type": "desa"
+      }
+    ]
+  },
+  "63.10.12": {
+    "name": "Teluk Kepayang",
+    "villages": [
+      {
+        "name": "Teluk Kepayang",
+        "type": "desa"
+      },
+      {
+        "name": "Guntung",
+        "type": "desa"
+      },
+      {
+        "name": "Mangkalapi",
+        "type": "desa"
+      },
+      {
+        "name": "Tibarau Panjang",
+        "type": "desa"
+      },
+      {
+        "name": "Darasan Binjai",
+        "type": "desa"
+      },
+      {
+        "name": "Tapus",
+        "type": "desa"
+      },
+      {
+        "name": "Hati'if",
+        "type": "desa"
+      },
+      {
+        "name": "Batu Bulan",
+        "type": "desa"
+      },
+      {
+        "name": "Tamunih",
+        "type": "desa"
+      },
+      {
+        "name": "Dadap Kusan Raya",
+        "type": "desa"
+      }
+    ]
+  }
+}

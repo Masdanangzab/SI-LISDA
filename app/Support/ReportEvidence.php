@@ -1,0 +1,66 @@
+<?php
+namespace App\Support;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
+
+/** Private report attachments, stored in the existing Evidence Center. */
+final class ReportEvidence {
+    public const MAX_FILES = 5;
+    public const MAX_KB = 10240;
+    public const TYPES = ['application/pdf'=>'pdf','image/jpeg'=>'jpg','image/png'=>'png'];
+    public const LINKS = ['record_id','assignment_id','iks_review_id','innovation_metric_id'];
+
+    public static function requiredFor(string $module, array $details): bool {
+        return match ($module) {
+            'aduan' => ($details['verifikasi'] ?? '') === 'terverifikasi',
+            'kedaruratan' => ($details['status'] ?? '') === 'selesai',
+            default => true,
+        };
+    }
+    public static function rules(bool $required = false): array {
+        return ['attachments'=>($required?'required|min:1':'nullable').'|array|max:'.self::MAX_FILES,
+            'attachments.*'=>'required|file|mimes:pdf,jpg,jpeg,png|max:'.self::MAX_KB];
+    }
+    public static function category(string $module): string {
+        return match ($module) {'kegiatan','posyandu'=>'kegiatan','kapasitas'=>'pelatihan','poskamling','sarpras'=>'sarpras','anggaran'=>'anggaran','kebijakan'=>'sop',default=>'lainnya'};
+    }
+    public static function query(string $link, int $id) {
+        if (!in_array($link,self::LINKS,true)) throw new \InvalidArgumentException('Invalid evidence relation');
+        return DB::table('silisda_documents')->where($link,$id);
+    }
+    public static function available(string $link,int $id): bool {
+        $q=self::query($link,$id)->whereIn('status',['pending','accepted']);
+        if($link==='record_id'){ $r=DB::table('silisda_records')->where('id',$id)->first(['village_id','record_date']);if(!$r)return false;$q->where('village_id',$r->village_id)->where('year',(int)substr($r->record_date,0,4)); }
+        foreach ($q->get(['path','sha256','bytes']) as $doc)
+            if (EvidenceIntegrity::stored($doc)) return true;
+        return false;
+    }
+    public static function requireAvailable(string $link,int $id): void {
+        if (!self::available($link,$id)) throw ValidationException::withMessages(['attachments'=>'Lampirkan minimal satu foto atau dokumen pendukung yang tersedia dan tidak ditolak.']);
+    }
+    /** Caller owns database transaction; remove written files if transaction fails. */
+    public static function add(Request $request,string $link,int $id,?int $village,int $year,string $title,string $category,array &$written,?string $indicator=null): void {
+        if (!in_array($link,self::LINKS,true)) throw new \InvalidArgumentException('Invalid evidence relation');
+        foreach ($request->file('attachments',[]) as $file) {
+            $ext=$file->isValid() ? UploadGuard::extension($file->getRealPath()) : null;
+            if (!$ext || !$file->isValid()) throw ValidationException::withMessages(['attachments'=>'Berkas tidak valid. Gunakan PDF/JPG/PNG.']);
+            $hash=hash_file('sha256',$file->getRealPath());
+            if (!$hash) throw new \RuntimeException('Gagal memeriksa integritas lampiran');
+            // Dedup by existing Evidence Center policy (village/year); county-level uploads dedup per report.
+            $duplicates=DB::table('silisda_documents')->where('year',$year)->where('sha256',$hash);
+            if ($village===null) $duplicates->whereNull('village_id')->where($link,$id); else $duplicates->where('village_id',$village);
+            if ($duplicates->exists()) throw ValidationException::withMessages(['attachments'=>'Berkas identik telah tercatat. Gunakan bukti spesifik laporan; jangan unggah duplikat.']);
+            $path='ultimate-evidence/'.Str::uuid().'.'.$ext;
+            $written[]=$path;
+            $saved=Storage::disk('local')->putFileAs('ultimate-evidence',$file,basename($path));
+            if (!$saved) throw new \RuntimeException('Penyimpanan lampiran gagal.');
+            $doc=DB::table('silisda_documents')->insertGetId([$link=>$id,'village_id'=>$village,'year'=>$year,'title'=>Str::limit($title.' — '.basename(str_replace('\\','/',$file->getClientOriginalName())),200,''),'category'=>$category,'indicator'=>$year===2026?$indicator:null,'created_by'=>auth()->id(),'path'=>$path,'sha256'=>$hash,'bytes'=>$file->getSize(),'status'=>'pending','created_at'=>now(),'updated_at'=>now()]);
+            DB::table('silisda_audit')->insert(['user_id'=>auth()->id(),'action'=>'uploaded','resource'=>'evidence_center','resource_id'=>$doc,'created_at'=>now()]);
+        }
+    }
+    public static function cleanup(array $written):void { foreach($written as $path) Storage::disk('local')->delete($path); }
+}

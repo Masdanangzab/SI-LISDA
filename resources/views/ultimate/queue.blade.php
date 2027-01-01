@@ -1,0 +1,4 @@
+@extends('silisda.layout')
+@section('content')
+<h2>Moderasi aduan publik</h2><p>Jangan teruskan identitas pribadi. Ringkas secara nonpribadi sebelum masuk register aduan. Aduan yang diterima masih menunggu verifikasi.</p>@forelse($items as $a)<article class="card"><h3>#{{ $a->id }} · {{ $a->category }}</h3><p>Wilayah ID {{ $a->village_id }} · {{ $a->created_at }}</p><p>{{ $a->description }}</p><form method="post" action="{{ route('ultimate.moderate',$a->id) }}">@csrf<select name="decision"><option value="accepted">Teruskan ke register</option><option value="rejected">Tolak</option></select><label>Ringkasan nonpribadi (wajib jika diteruskan)<textarea name="summary" maxlength="1000"></textarea></label><button>Moderasi</button></form></article>@empty<p>Tidak ada aduan menunggu.</p>@endforelse{{ $items->links() }}
+@endsection

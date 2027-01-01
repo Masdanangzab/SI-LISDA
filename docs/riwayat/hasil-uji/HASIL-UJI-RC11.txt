@@ -1,0 +1,70 @@
+PHP 8.4.24 (cli) (built: Jul 31 2026 05:11:11) (NTS)
+{
+    "php_compatible": true,
+    "missing_extensions": [
+        "curl",
+        "dom",
+        "mbstring",
+        "pdo_mysql",
+        "pdo_sqlite",
+        "xml",
+        "xmlwriter",
+        "zip",
+        "gd",
+        "simplexml",
+        "xmlreader"
+    ],
+    "composer_available": false
+}
+preflight exit=1
+PASS compatible
+PASS old PHP
+PASS unvalidated PHP
+PASS missing driver
+PASS missing composer
+PASS sqlite tests unavailable
+preflight test exit=0
+shell syntax exit=0
+Requires disposable installation and explicit SILISDA_DISPOSABLE_TEST=YES
+guard exit=1
+XML parse PASS
+PHP lint pass=73 fail=0
+overlay/tests/check_evidence_integrity.php exit=0
+PASS missing stream
+8/8 PASS
+overlay/tests/check_export_cleanup.php exit=0
+PASS public directory rejected
+9 checks passed
+overlay/tests/check_ipm2026.php exit=0
+PASS: Kontribusi kelompok C 60,8%
+PASS: Nilai resmi tidak diaktifkan
+overlay/tests/check_ipm_evidence_audit.php exit=0
+PASS oversize
+13/13 PASS
+overlay/tests/check_preflight.php exit=0
+PASS missing composer
+PASS sqlite tests unavailable
+overlay/tests/check_quality.php exit=0
+PASS other module
+10/10 PASS
+overlay/tests/check_report_evidence.php exit=0
+PASS empat relasi eksplisit
+23/23 PASS
+overlay/tests/check_reporting.php exit=0
+PASS reporting 4
+PASS reporting 5
+overlay/tests/check_scope.php exit=0
+PASS scope 12
+12/12 PASS
+overlay/tests/check_security_rc9.php exit=0
+PASS public directory rejected
+11 checks passed
+overlay/tests/check_ultimate.php exit=0
+PASS negative improvement
+17/17 PASS
+overlay/tests/check_v3.php exit=0
+PASS alerts all
+21/21 PASS
+overlay/tests/check_wilayah.php exit=0
+PASS contoh kode Teluk Kepayang
+16/16 PASS

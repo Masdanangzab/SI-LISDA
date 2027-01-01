@@ -1,0 +1,24 @@
+# SI-LISDA Ultimate v3.0.1 RC2 — Bukti Dukung Wajib
+
+Pembaruan tanggal 10 Desember 2026. Baseline v3.0.0 RC1 dipertahankan; ini kandidat rilis, bukan deployment produksi.
+
+## Ketentuan baru
+- Seluruh register kegiatan, Posyandu Trantibumlinmas, peningkatan kapasitas, Poskamling, sarpras, kebijakan, anggaran: minimal satu lampiran foto atau dokumen yang tersedia dan belum ditolak. Data tanpa lampiran tidak dapat disimpan sebagai laporan baru; data lama tidak dihapus dan perlu dilengkapi saat diedit. Lampiran lama tetap tersedia. Bila ada bukti yang ditolak, tambah bukti relevan yang baru. Lampiran merupakan calon bukti, bukan validasi kebenaran isi laporan.
+- Aduan awal dapat disimpan tanpa lampiran; verifikasi aduan mewajibkan bukti. Register kedaruratan awal/koordinasi dapat disimpan tanpa lampiran, status selesai membutuhkan bukti. Jangan menunda panggilan 112 untuk dokumentasi.
+- Penugasan: lampiran diwajibkan sebelum penutupan; draf/pengaktifan tidak wajib. Pengajuan IKS (termasuk revisi) dan pengukuran manfaat inovasi wajib melampirkan bukti. IPM mempertahankan mekanisme bukti per indikator yang sudah tersedia. Master wilayah/pengguna, absensi individual dan data identitas tidak diwajibkan unggah foto/dokumen pada setiap perubahan.
+- Maksimal 5 berkas per unggahan, 10 MiB per berkas, PDF/JPG/JPEG/PNG; dokumen Word dapat dikonversi PDF. Batas ini adalah kebijakan internal, dapat dikaji ulang. Gunakan pengaturan PHP upload_max_filesize minimal 10M, post_max_size setidaknya 55M, dan batas request web server yang sesuai (misalnya 60M). Jangan mengunggah dokumen berisi NIK, foto korban atau informasi sensitif yang tidak perlu. Validasi MIME/ukuran bukan pemindaian malware.
+- Setiap lampiran langsung terkait ID laporan (register/penugasan/IKS/inovasi) di Digital Evidence Center; file privat, hash SHA-256, uploader, waktu, status verifikasi dan audit. Wilayah/tahun register tidak dapat dipindah setelah lampiran terkait; koreksi lintas wilayah perlu prosedur admin terpisah. Lampiran laporan tingkat kabupaten pada Innovation Performance Center hanya bisa dibaca petugas kabupaten yang berwenang. Akses mengikuti role dan wilayah, bukan URL publik. Penyimpanan baru dilakukan dalam transaksi DB dengan pembersihan file ketika transaksi gagal. Pertahankan backup dan prosedur pemulihan file yatim bila terjadi crash.
+- Calon indikator IPM diberikan otomatis bila pemetaan jenis register 2026 menghasilkan tepat satu kode; bila beberapa/tidak ada kandidat, indikator dibiarkan kosong. Dokumen tetap harus diperiksa, tidak otomatis menjadi evidence IPM yang sah. Kategori dan tautan manual dapat diatur lewat alur Evidence Center yang sudah ada (untuk unggahan baru). Duplikat file identik dalam wilayah/tahun ditolak sesuai kebijakan Evidence Center; reuse lintas laporan belum didukung secara langsung. Laporan revisi IKS menambah bukti baru dan riwayat lampiran lama tetap ada.
+- Ekspor CSV menyertakan jumlah lampiran dan ID dokumen, bukan berkas pribadi atau tautan publik. Laporan historis tanpa bukti tetap tampil pada register dan statistik lama; belum berarti sudah diverifikasi. Daftar bukti menunjukkan status menunggu/diterima/ditolak.
+
+## Instalasi/pembaruan
+Instalasi baru: ikuti README. Untuk aplikasi yang telah terpasang, lakukan backup database + storage privat + konfigurasi/kunci terlebih dahulu, uji diff overlay di branch dan staging; jangan jalankan installer pada folder lama. Migration baru `2026_12_10_000006_extend_report_evidence.php` mengubah relasi Evidence Center (village_id nullable khusus bukti inovasi kabupaten, FK eksplisit). Terapkan `php artisan migrate` hanya setelah diuji pada salinan DB, lalu `php artisan test`. Jangan rollback migrasi jika ada lampiran dengan relasi baru tanpa migrasi data yang aman. Tidak ada perubahan server produksi dalam paket ini.
+
+## UAT tambahan
+- Simpan kegiatan tanpa lampiran (tolak), unggah dua file (simpan), ubah tanpa unggah ulang (pertahankan), tipe dan ukuran tidak sesuai (tolak), hash duplikat (tolak), kegagalan transaksi (bersihkan), akses silang wilayah (tolak).
+- Uji aduan dan darurat awal tanpa bukti; verifikasi/penyelesaian wajib bukti, penugasan closed wajib bukti, IKS dan inovasi wajib bukti.
+- Uji data lama, unduh privat, verifikator menerima/menolak, revisi, status dan audit, ekspor metadata. Periksa pembaruan bukti IPM, duplikasi, periode, backup/restore, scanner malware, kuota, retensi dan keamanan.
+- Uji pada Android/iOS dan desktop dengan HTTPS; unggah foto dari kamera/galeri menggunakan file picker OS; batas jaringan dan ukuran foto. Tidak ada upload offline otomatis.
+
+## Status pengujian
+Tes logika mandiri dan lint dicatat di HASIL-UJI.txt. PHPUnit/Blade/Laravel/MySQL, migrasi sebenarnya, browser/mobile dan UAT belum dijalankan karena lingkungan Composer dan driver PDO belum tersedia. Status RC2, bukan produksi. Katalog PDF v3.0 RC1 sebelumnya belum memuat formulir baru ini.

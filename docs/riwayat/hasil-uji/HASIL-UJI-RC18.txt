@@ -1,0 +1,35 @@
+PHP 8.4.24 (cli) (built: Jul 31 2026 05:11:11) (NTS)
+PHP lint: 79 files, 0 failures
+overlay/tests/check_evidence_integrity.php exit=0
+overlay/tests/check_export_cleanup.php exit=0
+overlay/tests/check_ipm2026.php exit=0
+overlay/tests/check_ipm_evidence_audit.php exit=0
+overlay/tests/check_nik_index.php exit=0
+overlay/tests/check_preflight.php exit=0
+overlay/tests/check_quality.php exit=0
+overlay/tests/check_report_evidence.php exit=0
+overlay/tests/check_reporting.php exit=0
+overlay/tests/check_scope.php exit=0
+overlay/tests/check_security_rc9.php exit=0
+overlay/tests/check_ultimate.php exit=0
+overlay/tests/check_v3.php exit=0
+overlay/tests/check_wilayah.php exit=0
+shell syntax exit=0
+PASS: mysql unique index; DML rollback (synthetic probe only).
+FAIL: bukan penolakan indeks unik
+PASS mock: mysql menolak connection
+FAIL: hasil transaksi tidak sesuai
+PASS mock: mysql menolak both
+PASS: mariadb unique index; DML rollback (synthetic probe only).
+FAIL: bukan penolakan indeks unik
+PASS mock: mariadb menolak connection
+FAIL: hasil transaksi tidak sesuai
+PASS mock: mariadb menolak both
+Pilihan: mysql atau mariadb
+PASS mock: engine tidak dikenal ditolak
+RC17 mock exit=0
+BLOCKED: Docker belum tersedia
+mysql exit=1
+BLOCKED: Docker belum tersedia
+mariadb exit=1
+invalid exit=2

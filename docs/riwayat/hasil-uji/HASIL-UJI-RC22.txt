@@ -1,0 +1,20 @@
+PHP 8.4.24 (cli) (built: Jul 31 2026 05:11:11) (NTS)
+PHP lint: 118 / 118 []
+check_evidence_integrity.php exit= 0
+check_export_cleanup.php exit= 0
+check_framework_lock.php exit= 0
+check_ipm2026.php exit= 0
+check_ipm_evidence_audit.php exit= 0
+check_nik_index.php exit= 0
+check_preflight.php exit= 0
+check_quality.php exit= 0
+check_report_evidence.php exit= 0
+check_reporting.php exit= 0
+check_scope.php exit= 0
+check_security_rc9.php exit= 0
+check_ultimate.php exit= 0
+check_v3.php exit= 0
+check_wilayah.php exit= 0
+Shell syntax OK
+Docker belum tersedia
+staging exit=1

@@ -1,0 +1,8 @@
+<?php
+namespace App\Support;
+final class ReleaseRules {
+ public static function bucket(int $n):string{return match(true){$n<0=>'tidak tersedia',$n<10=>'0–9',$n<50=>'10–49',$n<100=>'50–99',$n<500=>'100–499',$n<1000=>'500–999',default=>'1000 atau lebih'};}
+ public static function aiPayload(array $counts,string $topic,string $model):array { $allowed=['members','activities','verified_complaints','posts'];$safe=[];foreach($allowed as $key)if(isset($counts[$key])&&is_int($counts[$key]))$safe[$key]=self::bucket($counts[$key]);if(!in_array($topic,['pembinaan','pelaporan','kualitas_data'],true))throw new \InvalidArgumentException('Topik tidak diizinkan.');return ['model'=>$model,'store'=>false,'max_output_tokens'=>700,'instructions'=>'Anda membantu penyusunan rekomendasi administratif dalam bahasa Indonesia. Gunakan hanya rentang agregat yang tersedia. Jangan menebak angka tepat, data pribadi, risiko individu, nilai IPM resmi atau keputusan penindakan. Tandai keterbatasan dan usulan yang perlu diverifikasi. Maksimum 5 saran.','input'=>json_encode(['topic'=>$topic,'aggregate_count_bands'=>$safe],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE)];}
+ public static function outputText(array $response):?string { $parts=[];foreach($response['output']??[] as $item){if(($item['type']??null)!=='message')continue;foreach($item['content']??[] as $c)if(($c['type']??null)==='output_text'&&is_string($c['text']??null))$parts[]=$c['text'];}return $parts?substr(implode("\n",$parts),0,12000):null;}
+ public static function alerts(int $activities,int $pending,int $damaged,int $missing):array {return array_filter(['no_activity'=>$activities===0?1:0,'pending_complaints'=>max(0,$pending),'damaged_posts'=>max(0,$damaged),'incomplete_members'=>max(0,$missing)]);}
+}
