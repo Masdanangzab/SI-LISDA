@@ -1,6 +1,6 @@
 # Deployment
 
-Untuk hosting cPanel dan domain sendiri, ikuti [HOSTING](HOSTING.md).
+Untuk hosting cPanel, hosting yang terhubung ke GitHub, dan domain sendiri, ikuti [HOSTING](HOSTING.md).
 
 Tidak ada deployment otomatis. Setiap rilis ke produksi memerlukan persetujuan tertulis pemilik proses dan Diskominfo.
 

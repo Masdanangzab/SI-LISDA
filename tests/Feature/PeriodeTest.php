@@ -43,6 +43,17 @@ class PeriodeTest extends TestCase
         $this->assertStringNotContainsString('KABISAT-DUADUA', $csv);
     }
 
+    public function test_map_shows_every_report_without_a_period_and_only_the_chosen_year_with_one(): void
+    {
+        $this->region();
+        $desa = $this->user('desa', $this->a);
+        $this->report($desa, $this->a, ['title' => 'Titik lama', 'record_date' => now()->subYears(3)->toDateString()]);
+        $this->report($desa, $this->a, ['title' => 'Titik kini']);
+        $this->assertCount(2, $this->get('/gis/data')->assertOk()->json('points'));
+        $this->assertCount(2, $this->get('/gis/data?from=&to=&tahun=&bulan=')->assertOk()->json('points'));
+        $this->assertSame(['Titik kini'], array_column($this->get('/gis/data?tahun='.now()->year)->assertOk()->json('points'), 'title'));
+    }
+
     public function test_recaps_follow_the_chosen_month_and_year(): void
     {
         $this->region();
