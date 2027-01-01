@@ -1,58 +1,44 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SI-LISDA Ultimate
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem Informasi Satlinmas Satu Data, Satpol PP dan Damkar Kabupaten Tanah Bumbu.
 
-## About Laravel
+Versi **3.0.0-rc.23**. Status: **Release Candidate (Staging Ready)**, belum untuk produksi. Syarat yang tersisa ada di [PRODUCTION_READINESS](docs/PRODUCTION_READINESS.md).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Laporan dari web, portal anggota, WhatsApp, API, dan aduan masyarakat masuk ke satu tabel yang sama, diperiksa petugas berwenang, lalu dihitung di dashboard, peta, dan rekap. Angka capaian hanya memakai laporan terverifikasi.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Mulai cepat (komputer pengembang)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Perlu PHP 8.3 atau lebih baru, Composer 2, dan MySQL 8.4 atau MariaDB 11.4.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+cp .env.example .env            # isi DB_* dan SILISDA_NIK_INDEX_KEY
+php artisan key:generate
+php artisan migrate --seed      # master wilayah dan instrumen IPM 2026
+php artisan db:seed --class=DemoSeeder   # opsional, data contoh sintetis
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buka http://localhost:8000. Untuk instalasi tanpa data contoh, buat akun pertama dengan `php artisan silisda:admin`. Panduan lengkap Windows, Linux, hosting, dan VPS: [INSTALLATION](docs/INSTALLATION.md).
 
-## Contributing
+## Dokumentasi
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Untuk | Dokumen |
+|---|---|
+| Pengguna | [Panduan pengguna](docs/USER_GUIDE.md), [Panduan administrator](docs/ADMINISTRATOR_GUIDE.md) |
+| Server | [Instalasi](docs/INSTALLATION.md), [Deployment](docs/DEPLOYMENT_GUIDE.md), [Rollback](docs/ROLLBACK_GUIDE.md), [Cadangan dan pemulihan](docs/BACKUP_RESTORE.md) |
+| Pengembang | [Arsitektur](docs/ARCHITECTURE.md), [Skema basis data](docs/DATABASE_SCHEMA.md), [API](docs/API_DOCUMENTATION.md), [WhatsApp](docs/WHATSAPP_INTEGRATION.md), [Peta](docs/GIS_CONFIGURATION.md) |
+| Penilaian | [Matriks kesenjangan](docs/GAP_MATRIX.md), [Laporan pengujian](docs/TEST_REPORT.md), [Kebijakan keamanan](docs/SECURITY_POLICY.md), [Kesiapan produksi](docs/PRODUCTION_READINESS.md), [Checklist UAT](docs/UAT_CHECKLIST.md), [Catatan perubahan](docs/CHANGELOG.md) |
 
-## Code of Conduct
+Dokumen versi RC22 dan sebelumnya disimpan di `docs/riwayat/`.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Batasan yang perlu diketahui
 
-## Security Vulnerabilities
+- Bukan pengganti layanan darurat. Register 112 hanya catatan internal dan tidak tersambung ke Call Center 112.
+- Indeks Keaktifan adalah alat pembinaan internal, bukan skor IPM Kemendagri.
+- WhatsApp, citra satelit, dan AI mati sampai kredensial resmi diisi.
+- Batas desa resmi belum tersedia di repository.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Aturan repository
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Jangan memasukkan `.env`, kunci, token, atau data anggota. Gunakan data sintetis. Cabang: `main`, `develop`, `staging`, `feature/*`, `fix/*`, `release/*`. Perubahan masuk lewat pull request dengan CI lulus. CI tidak melakukan deployment.

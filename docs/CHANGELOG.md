@@ -1,0 +1,33 @@
+# Catatan perubahan
+
+## 3.0.0-rc.23 (1 Januari 2027)
+
+Dasar: RC22 + WA01 + WA02. Seluruh menu RC22 dipertahankan.
+
+### Ditambahkan
+- Aplikasi Laravel lengkap dengan `composer.lock`; tidak lagi berupa overlay dan penginstal.
+- Pelaporan WhatsApp, portal anggota, laporan luring, API v1, notifikasi.
+- Peta interaktif, ruang kendali, rekap PDF dan Excel, sasaran kinerja.
+- Profil anggota, impor Excel, KTA bernomor, organisasi, jadwal, surat tugas, daftar Posyandu, pemerataan pelatihan.
+- Peran verifikator, kepala pelaksana, pimpinan, auditor, dan anggota. Verifikasi dua langkah. Wajib ganti kata sandi awal.
+- Tampilan baru: bilah sisi, mode gelap, jejak navigasi, tampilan ponsel.
+- Data contoh sintetis, 73 tes, GitHub Actions.
+
+### Diperbaiki
+- Galat 500 pada semua halaman setelah login karena direktif Blade menempel.
+- Kueri ambigu pada peta persebaran dan pemerataan pelatihan.
+- Koordinat poskamling yang tersimpan di kolom utama terhitung kosong pada kualitas data dan peta tematik.
+- Status aduan menunggu kini dibaca dari status verifikasi, bukan salinan di rincian.
+- Batas laju antarfitur saling menghabiskan jatah, sehingga unduhan rekap ditolak setelah membuka peta.
+- Usulan bobot indeks tidak pernah dapat disetujui karena hanya ada satu administrator.
+
+### Diubah
+- Kegiatan wajib memiliki koordinat.
+- Mengubah laporan mengembalikannya ke antrean verifikasi.
+- Aduan hanya diverifikasi melalui halaman laporan.
+- Penugasan dapat dibatalkan saat masih draf.
+
+### Keamanan
+- Rute penyimpanan bawaan Laravel dimatikan, EXIF foto dihapus, CSP memakai nonce.
+
+Riwayat sebelumnya: `docs/riwayat/`.
