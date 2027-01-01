@@ -26,7 +26,8 @@ class PageSmokeTest extends TestCase
         $member = (int) User::where('role', 'anggota')->value('member_id');
         $rec = fn (string $m) => (int) DB::table('silisda_records')->where('village_id', $home)->where('module', $m)->value('id');
         $ids = ['members.show' => $member, 'members.edit' => $member, 'members.photo' => $member, 'card' => $member, 'ultimate.assignment' => DB::table('silisda_assignments')->value('id'), 'ops.assignment.pdf' => DB::table('silisda_assignments')->where('status', 'issued')->value('id'),
-            'ultimate.post' => $rec('poskamling'), 'ultimate.download' => DB::table('silisda_documents')->where('village_id', $home)->value('id'), 'admin.village.edit' => $home, 'portal.report' => DB::table('silisda_records')->where('member_id', $member)->value('id'), 'notifications.open' => 0, 'silisda.ipm.download' => 0];
+            'ultimate.post' => $rec('poskamling'), 'ultimate.download' => DB::table('silisda_documents')->where('village_id', $home)->value('id'), 'admin.village.edit' => $home, 'portal.report' => DB::table('silisda_records')->where('member_id', $member)->value('id'), 'notifications.open' => 0, 'silisda.ipm.download' => 0,
+            'cases.show' => $case = DB::table('silisda_cases')->where('village_id', $home)->where('stage', 'sp1')->value('id'), 'articles.edit' => DB::table('silisda_articles')->value('id')];
         // 404 yang memang diharapkan: foto belum diunggah, notifikasi dan bukti IPM tidak ada.
         $missing = ['members.photo', 'notifications.open', 'silisda.ipm.download'];
         $opened = [];
@@ -39,13 +40,15 @@ class PageSmokeTest extends TestCase
                     continue;
                 }
                 $variants = match (true) {
-                    str_starts_with($name, 'silisda.ipm.') && str_contains($route->uri(), '{year}') => [['year' => now()->year] + (str_contains($route->uri(), '{id}') ? ['id' => 0] : [])],
+                    str_starts_with($name, 'silisda.ipm.') && str_contains($route->uri(), '{ipm}') => [['ipm' => DB::table('silisda_ipm_reports')->value('id')] + (str_contains($route->uri(), '{id}') ? ['id' => 0] : [])],
                     str_contains($route->uri(), '{module}') => array_map(fn ($m) => ['module' => $m] + (str_contains($route->uri(), '{id}') ? ['id' => $rec($m)] : []), array_keys(config('silisda.modules'))),
                     str_contains($route->uri(), '{layer}') => [['layer' => 'gangguan'], ['layer' => 'keaktifan'], ['layer' => 'poskamling']],
                     str_contains($route->uri(), '{format}') => [['format' => 'xlsx'], ['format' => 'pdf']],
                     str_starts_with($name, 'reports.') && str_contains($route->uri(), '{id}') => array_map(fn ($m) => ['id' => $rec($m)], $name === 'reports.show' ? array_keys(config('silisda.modules')) : ['kegiatan']),
                     $name === 'activity.pdf' => [['id' => $rec('kegiatan')]],
                     $name === 'recap' => array_map(fn ($k) => ['kind' => $k, 'period' => 'tahunan'], array_keys(RecapController::KINDS)),
+                    $name === 'cases.letter' => [['id' => $case, 'step' => DB::table('silisda_case_steps')->where('case_id', $case)->where('stage', 'sp1')->value('id')]],
+                    $name === 'education.read' => [['slug' => 'siaga-banjir']],
                     str_contains($route->uri(), '{id}') => [['id' => $ids[$name] ?? $this->fail('Contoh ID belum ditentukan: '.$name)]],
                     default => [[]],
                 };

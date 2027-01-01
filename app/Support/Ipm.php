@@ -4,11 +4,18 @@ namespace App\Support;
 final class Ipm
 {
     /** Laporan tahun berjalan bila ada, selain itu tahun terbaru. */
-    public static function currentYear(): ?int
+    /** Penilaian yang berlaku sekarang. Tahun hanya kunci internal dan tidak ditampilkan. */
+    public static function current(): ?object
     {
-        $year = \Illuminate\Support\Facades\DB::table('silisda_ipm_reports')->where('year', '<=', now()->year)->max('year') ?? \Illuminate\Support\Facades\DB::table('silisda_ipm_reports')->max('year');
+        $q = fn () => \Illuminate\Support\Facades\DB::table('silisda_ipm_reports')->orderByDesc('year');
 
-        return $year === null ? null : (int) $year;
+        return $q()->where('year', '<=', now()->year)->first() ?? $q()->first();
+    }
+
+    /** Satu penilaian per tahun berjalan; penilaian baru terbuka setelah tahun berganti. */
+    public static function canOpen(?object $last): bool
+    {
+        return $last === null || (int) $last->year < now()->year;
     }
 
     /** Instrumen yang berlaku pada satu tahun; tahun tanpa laporan memakai instrumen bawaan. */

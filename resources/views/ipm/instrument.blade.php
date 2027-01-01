@@ -1,13 +1,13 @@
 @extends('silisda.layout')
-@section('title','Instrumen IPM '.$year)
-@section('crumb','Bobot dan target '.$year)
+@section('title','Instrumen IPM')
+@section('crumb','Bobot dan target')
 @section('content')
 @php($w = fn ($n) => number_format($n/1000,3,'.',''))
 @php($keys = array_keys($instrument['kelompok']))
 @php($spare = $keys ? chr(min(90, ord(max($keys)) + 1)) : 'A')
-<div class="head"><div><h1>Bobot dan target IPM {{ $year }}</h1><p class="muted">Perubahan hanya berlaku untuk tahun {{ $year }}. Tahun berikutnya menyalin isi tahun terakhir.</p></div><a class="btn secondary" href="{{ route('silisda.ipm.index',$year) }}">Kembali ke IPM</a></div>
-<form method="post" action="{{ route('silisda.ipm.instrument.save',$year) }}" style="background:none;border:0;padding:0;box-shadow:none">@csrf
-<section><div class="row"><div><label for="versi">Nama versi instrumen</label><input id="versi" name="versi" minlength="3" maxlength="30" value="{{ old('versi',$report->instrument_version) }}" required></div><div><label for="target">Target IKP {{ $year }}</label><input id="target" type="number" step="0.01" min="0" max="100" name="target" value="{{ old('target',$target) }}"></div></div><label for="sumber">Dokumen dasar</label><input id="sumber" name="sumber" minlength="5" maxlength="250" value="{{ old('sumber',$instrument['sumber']) }}" required>
+<div class="head"><div><h1>Bobot dan target IPM</h1><p class="muted">Perubahan hanya berlaku untuk penilaian ini. Penilaian berikutnya menyalin isinya.</p></div><a class="btn secondary" href="{{ route('silisda.ipm.index',$report->id) }}">Kembali ke IPM</a></div>
+<form method="post" action="{{ route('silisda.ipm.instrument.save',$report->id) }}" style="background:none;border:0;padding:0;box-shadow:none">@csrf
+<section><div class="row"><div><label for="versi">Nama versi instrumen</label><input id="versi" name="versi" minlength="3" maxlength="30" value="{{ old('versi',$report->instrument_version) }}" required></div><div><label for="target">Target IKP</label><input id="target" type="number" step="0.01" min="0" max="100" name="target" value="{{ old('target',$target) }}"></div></div><label for="sumber">Dokumen dasar</label><input id="sumber" name="sumber" minlength="5" maxlength="250" value="{{ old('sumber',$instrument['sumber']) }}" required>
 <p class="muted">Jumlah bobot subdimensi harus 1,000. Jumlah bobot indikator di tiap subdimensi juga 1,000, dengan selisih pembulatan paling banyak 0,005. Kosongkan uraian untuk menghapus baris.</p></section>
 @foreach($instrument['kelompok'] + [$spare => ['nama'=>'','dimensi'=>'','bobot'=>0,'indikator'=>[]]] as $k=>$g)
 @php($new = $g['nama']==='')
@@ -17,5 +17,5 @@
 @foreach($g['indikator'] + array_fill_keys(array_map(fn ($n) => "baru$n", range(1, $new ? 5 : 2)), [0,'']) as $c=>$i)<tr><td>{{ str_starts_with($c,'baru') ? 'Baru' : $c }}</td><td style="min-width:260px"><textarea name="g[{{ $k }}][i][{{ $c }}][t]" maxlength="400" rows="2" style="min-height:62px" aria-label="Uraian {{ $c }} subdimensi {{ $k }}">{{ old("g.$k.i.$c.t",$i[1]) }}</textarea></td><td style="width:130px"><input type="number" step="0.001" min="0" max="1" name="g[{{ $k }}][i][{{ $c }}][w]" value="{{ old("g.$k.i.$c.w",$i[0]?$w($i[0]):'') }}" aria-label="Bobot {{ $c }} subdimensi {{ $k }}"></td></tr>
 @endforeach</tbody></table></div></details></section>
 @endforeach
-<button>Simpan instrumen {{ $year }}</button></form>
+<button>Simpan instrumen</button></form>
 @endsection

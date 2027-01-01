@@ -1,1 +1,1 @@
-<form class="filters" method="post" action="{{ route('silisda.ipm.open') }}">@csrf<div><label for="open-year">Tahun</label><input id="open-year" type="number" name="year" min="2020" max="{{ now()->year + 1 }}" value="{{ old('year', now()->year) }}" required></div><button>Buka IPM</button></form>
+<form method="post" action="{{ route('silisda.ipm.open') }}">@csrf<button>Mulai penilaian baru</button></form>

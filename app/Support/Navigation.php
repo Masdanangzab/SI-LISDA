@@ -38,13 +38,16 @@ final class Navigation
                 $m('aduan', 'Aduan gangguan', 'alert'), ['Moderasi aduan publik', 'inbox', 'ultimate.queue', [], [], 'manage-silisda'],
                 ['Register 112', 'phone', 'call112', [], ['call112', 'records:kedaruratan', 'records.new:kedaruratan', 'records.edit:kedaruratan']], ['Peringatan dini', 'bell', 'v3.alerts'], ['Kualitas data', 'check', 'quality'],
             ],
+            'Trantibum' => [
+                ['Penertiban Perda', 'shield', 'cases', [], ['cases', 'cases.*']], ['Capaian layanan', 'chart', 'service'], ['Edukasi warga', 'book', 'articles', [], ['articles', 'articles.*'], 'manage-education'],
+            ],
             'Evaluasi' => [
                 ['Rekap laporan', 'file', 'recap'], ['Rekap pemantauan', 'chart', 'ultimate.command'], ['IPM Satlinmas', 'award', 'silisda.ipm.home', [], ['silisda.ipm.*'], 'view-ipm'], ['Calon bukti IPM', 'file', 'ultimate.candidates'],
                 ['Indeks keaktifan', 'chart', 'v3.iks'], ['Data dasar indeks', 'chart', 'ultimate.iks'], ['Bobot indeks', 'settings', 'index.config', [], [], 'view-ipm'],
                 ['Pusat bukti', 'box', 'ultimate.documents', [], [], 'view-evidence'], ['Sasaran kinerja', 'activity', 'performance', [], [], 'view-ipm'], ['Evaluasi inovasi', 'activity', 'ultimate.innovation', [], [], 'view-ipm'], ['Hasil survei', 'chart', 'survey.result', [], [], 'view-ipm'], ['Asisten analisis', 'spark', 'ultimate.assistant'],
             ],
             'Administrasi' => [
-                ['Wilayah dan akun', 'settings', 'admin', [], ['admin', 'admin.*'], 'manage-silisda'], ['WhatsApp', 'chat', 'whatsapp', [], [], 'manage-silisda'], ['Token API', 'key', 'tokens', [], [], 'manage-silisda'],
+                ['Wilayah dan akun', 'settings', 'admin', [], ['admin', 'admin.*'], 'manage-silisda'], ['Kesiapan peluncuran', 'check', 'launch', [], [], 'manage-silisda'], ['WhatsApp', 'chat', 'whatsapp', [], [], 'manage-silisda'], ['Token API', 'key', 'tokens', [], [], 'manage-silisda'],
                 ['AI rekomendasi', 'spark', 'v3.ai', [], ['v3.ai', 'v3.ai.run'], 'manage-silisda'], ['Log audit', 'shield', 'audit', [], [], 'view-audit'], ['Survei kepuasan', 'check', 'survey'], ['Akun saya', 'user', 'account'],
             ],
         ]);

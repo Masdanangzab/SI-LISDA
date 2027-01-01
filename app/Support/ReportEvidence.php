@@ -13,7 +13,7 @@ final class ReportEvidence {
     public const MAX_KB = 10240;
     public const MAX_UPLOAD_KB = 16384; // batas MP4; PDF dan gambar tetap 10 MB lewat UploadGuard
     public const TYPES = ['application/pdf'=>'pdf','image/jpeg'=>'jpg','image/png'=>'png'];
-    public const LINKS = ['record_id','assignment_id','iks_review_id','innovation_metric_id'];
+    public const LINKS = ['record_id','assignment_id','iks_review_id','innovation_metric_id','case_id'];
 
     public static function requiredFor(string $module, array $details): bool {
         return match ($module) {

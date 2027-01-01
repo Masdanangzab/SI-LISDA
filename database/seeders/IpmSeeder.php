@@ -6,7 +6,7 @@ use App\Support\Ipm;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
-/** Membuka IPM tahun berjalan dengan instrumen bawaan. Tahun berikutnya dibuka dari menu IPM. */
+/** Membuka penilaian IPM pertama dengan instrumen bawaan. Penilaian berikutnya dibuka dari menu IPM. */
 class IpmSeeder extends Seeder
 {
     public function run(): void

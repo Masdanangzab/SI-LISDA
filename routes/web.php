@@ -3,6 +3,8 @@
 use App\Http\Controllers\EvaluationController as Evaluation;
 use App\Http\Controllers\CardController as Card;
 use App\Http\Controllers\DashboardController as Dash;
+use App\Http\Controllers\EducationController as Edu;
+use App\Http\Controllers\LaunchController as Launch;
 use App\Http\Controllers\MapController as Map;
 use App\Http\Controllers\MemberController as Member;
 use App\Http\Controllers\OpsController as Ops;
@@ -12,6 +14,7 @@ use App\Http\Controllers\ReportController as Report;
 use App\Http\Controllers\SessionController as Session;
 use App\Http\Controllers\SilisdaController as S;
 use App\Http\Controllers\SystemController as Sys;
+use App\Http\Controllers\TrantibController as Trantib;
 use App\Http\Controllers\WhatsAppController as Wa;
 use Illuminate\Support\Facades\Route;
 
@@ -21,11 +24,14 @@ Route::middleware('guest')->group(function () {
     Route::get('/login/verifikasi', [Session::class, 'mfa'])->name('mfa');
     Route::post('/login/verifikasi', [Session::class, 'mfaCheck'])->middleware('throttle:5,1,web-login-verifikasi')->name('mfa.check');
 });
+// Halaman depan: tamu melihat layanan publik, petugas langsung ke dashboard.
+Route::get('/', [Dash::class, 'front'])->name('home');
+Route::get('/edukasi', [Edu::class, 'index'])->name('education');
+Route::get('/edukasi/{slug}', [Edu::class, 'read'])->where('slug', '[a-z0-9-]+')->name('education.read');
 Route::get('/kta/verifikasi/{token}', [S::class, 'verify'])->whereUuid('token')->middleware('throttle:30,1,web-kta-verifikasi')->name('card.verify');
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [Session::class, 'logout'])->name('logout');
-    Route::get('/', [Dash::class, 'home'])->name('home');
     Route::get('/akun', [Session::class, 'account'])->name('account');
     Route::post('/akun/kata-sandi', [Session::class, 'password'])->middleware('throttle:5,1,web-akun-kata-sandi')->name('account.password');
     Route::post('/akun/verifikasi-dua-langkah', [Session::class, 'mfaEnable'])->middleware('throttle:5,1,web-akun-verifikasi-dua-langkah')->name('account.mfa');
@@ -95,6 +101,26 @@ Route::middleware(['auth', 'can:use-silisda'])->group(function () {
         Route::post('/kta/pdf', [Card::class, 'pdf'])->middleware('throttle:20,1,web-kta-pdf')->name('cards.pdf');
     });
 
+    // Penertiban Perda dan capaian layanan Trantibum
+    Route::get('/penertiban', [Trantib::class, 'index'])->name('cases');
+    Route::get('/penertiban/{id}', [Trantib::class, 'show'])->whereNumber('id')->name('cases.show');
+    Route::get('/capaian-layanan', [Trantib::class, 'service'])->name('service');
+    Route::middleware('can:edit-cases')->group(function () {
+        Route::get('/penertiban/tambah', [Trantib::class, 'form'])->name('cases.new');
+        Route::post('/penertiban', [Trantib::class, 'store'])->name('cases.store');
+    });
+    Route::middleware('can:handle-cases')->group(function () {
+        Route::post('/penertiban/{id}/tahap', [Trantib::class, 'advance'])->whereNumber('id')->name('cases.advance');
+        Route::post('/penertiban/{id}/selesai', [Trantib::class, 'close'])->whereNumber('id')->name('cases.close');
+        Route::get('/penertiban/{id}/surat/{step}', [Trantib::class, 'letter'])->whereNumber(['id', 'step'])->middleware('throttle:20,1,web-penertiban-surat')->name('cases.letter');
+    });
+    Route::middleware('can:manage-education')->prefix('materi-edukasi')->group(function () {
+        Route::get('/', [Edu::class, 'manage'])->name('articles');
+        Route::get('/tambah', [Edu::class, 'form'])->name('articles.new');
+        Route::get('/{id}/edit', [Edu::class, 'form'])->whereNumber('id')->name('articles.edit');
+        Route::post('/simpan/{id?}', [Edu::class, 'save'])->whereNumber('id')->name('articles.save');
+    });
+
     // Register modul
     Route::get('/kegiatan/{id}/pdf', [S::class, 'activityPdf'])->whereNumber('id')->middleware('throttle:10,1,web-kegiatan-pdf')->name('activity.pdf');
     Route::get('/modul/{module}', [S::class, 'recordList'])->name('records');
@@ -144,6 +170,9 @@ Route::middleware(['auth', 'can:use-silisda'])->group(function () {
         Route::get('/admin/wilayah/{id}/edit', [S::class, 'villageEdit'])->whereNumber('id')->name('admin.village.edit');
         Route::post('/admin/wilayah/{id}/edit', [S::class, 'villageUpdate'])->whereNumber('id')->name('admin.village.update');
         Route::post('/admin/wilayah/{id}/status', [Sys::class, 'villageToggle'])->whereNumber('id')->name('admin.village.toggle');
+        Route::get('/admin/kesiapan', [Launch::class, 'readiness'])->name('launch');
+        Route::get('/admin/akun-wilayah', [Launch::class, 'accounts'])->name('admin.bulk');
+        Route::post('/admin/akun-wilayah', [Launch::class, 'createAccounts'])->middleware('throttle:10,1,web-akun-wilayah')->name('admin.bulk.create');
         Route::post('/admin/akun', [S::class, 'account'])->name('admin.user');
         Route::post('/admin/akun/{id}/status', [S::class, 'toggle'])->whereNumber('id')->name('admin.toggle');
         Route::post('/admin/akun/{id}/atur-ulang', [S::class, 'resetAccess'])->whereNumber('id')->name('admin.reset');

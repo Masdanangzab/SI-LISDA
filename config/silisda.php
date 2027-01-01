@@ -2,8 +2,7 @@
 return [
   // Peran yang wajib verifikasi dua langkah, mis. SILISDA_MFA_ROLES=admin,kabupaten (wajib diisi untuk produksi).
  'mfa_roles'=>array_values(array_filter(array_map('trim',explode(',',(string)env('SILISDA_MFA_ROLES','')))) ),
- 'version'=>'3.0.0-rc.25',
- 'motto'=>'Tanah Bumbu BerAKSI',
+ 'version'=>'3.0.0-rc.26',
  'credit'=>'Dev App - Masdan',
  'nik_index_key'=>env('SILISDA_NIK_INDEX_KEY'),
  'maps_key'=>env('GOOGLE_MAPS_BROWSER_KEY'),

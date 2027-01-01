@@ -1,0 +1,1 @@
+@if($c->outcome)<span class="tag {{ ['patuh'=>'good','ditertibkan'=>'info','ppns'=>'warn'][$c->outcome] ?? '' }}">{{ config('trantib.outcomes')[$c->outcome] }}</span>@elseif($c->due_on && $c->due_on < now()->toDateString())<span class="tag bad">Lewat tenggat</span>@else<span class="tag wait">Berjalan</span>@endif

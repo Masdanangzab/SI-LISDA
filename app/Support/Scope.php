@@ -36,6 +36,10 @@ final class Scope
         'verify-ipm' => ['verifikator'],
         // Bobot indeks diusulkan kabupaten dan disetujui orang lain yang berwenang.
         'approve-index' => ['admin', 'pimpinan'],
+        // Temuan boleh dicatat petugas wilayah; surat peringatan dan penertiban hanya oleh kabupaten.
+        'edit-cases' => ['admin', 'kabupaten', 'kecamatan', 'desa', 'kepala_pelaksana'],
+        'handle-cases' => ['admin', 'kabupaten'],
+        'manage-education' => ['admin', 'kabupaten'],
         'member-portal' => ['anggota'],
     ];
 

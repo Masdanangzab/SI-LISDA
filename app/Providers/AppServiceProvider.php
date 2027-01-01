@@ -32,7 +32,7 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('login', fn (Request $r) => [
             Limit::perMinute(5)->by('ip:'.$r->ip().'|'.strtolower((string) $r->input('email'))),
-            Limit::perMinute(30)->by('ip:'.$r->ip()),
+            Limit::perMinute(100)->by('ip:'.$r->ip()), // satu kantor atau operator seluler sering berbagi satu alamat IP,
         ]);
         RateLimiter::for('whatsapp', fn (Request $r) => Limit::perMinute((int) config('whatsapp.rate_per_minute'))->by('wa:'.$r->ip()));
         RateLimiter::for('api', fn (Request $r) => Limit::perMinute(60)->by('api:'.($r->user()?->id ?? $r->ip())));

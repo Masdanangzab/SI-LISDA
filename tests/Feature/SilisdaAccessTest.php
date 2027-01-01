@@ -15,5 +15,5 @@ class SilisdaAccessTest extends TestCase {
   $this->get('/modul/kegiatan/'.$record.'/edit')->assertNotFound();$this->get('/kegiatan/'.$record.'/pdf')->assertNotFound();$this->post('/modul/kegiatan/'.$record.'/arsip')->assertNotFound();$this->get('/ipm/'.now()->year)->assertForbidden();$this->get('/admin')->assertForbidden();
  }
  public function test_inactive_user_denied():void{$u=User::factory()->create(['role'=>'kabupaten','active'=>false]);$this->actingAs($u)->get('/')->assertForbidden();$this->get('/ipm/'.now()->year)->assertForbidden();}
- public function test_ipm_master_visible_and_read_only_reviewer():void{$this->seed(\Database\Seeders\IpmSeeder::class);$u=User::factory()->create(['role'=>'verifikator','active'=>true]);$this->actingAs($u)->get('/ipm/'.now()->year)->assertOk()->assertSee('A1')->assertSee('E2');$this->post('/ipm/'.now()->year.'/answer/A1',['answer'=>'ada'])->assertForbidden();}
+ public function test_ipm_master_visible_and_read_only_reviewer():void{$this->seed(\Database\Seeders\IpmSeeder::class);$u=User::factory()->create(['role'=>'verifikator','active'=>true]);$this->actingAs($u)->get('/ipm/'.($id=DB::table('silisda_ipm_reports')->value('id')))->assertOk()->assertSee('A1')->assertSee('E2');$this->post('/ipm/'.$id.'/answer/A1',['answer'=>'ada'])->assertForbidden();}
 }

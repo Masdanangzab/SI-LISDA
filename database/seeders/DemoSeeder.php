@@ -2,12 +2,16 @@
 
 namespace Database\Seeders;
 
+use App\Http\Controllers\EvaluationController;
+use App\Http\Controllers\TrantibController;
+use App\Http\Controllers\V3Controller;
 use App\Models\User;
 use App\Services\ReportService;
 use App\Support\Members;
-use App\Support\ReportEvidence;
+use App\Support\Scope;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -39,7 +43,7 @@ class DemoSeeder extends Seeder
 
         $users = [];
         foreach (self::ACCOUNTS as $role) {
-            $users[$role] = User::create(['name' => 'Contoh '.\App\Support\Scope::LABELS[$role], 'email' => $role.'@contoh.test', 'password' => $password, 'role' => $role, 'active' => true,
+            $users[$role] = User::create(['name' => 'Contoh '.Scope::LABELS[$role], 'email' => $role.'@contoh.test', 'password' => $password, 'role' => $role, 'active' => true,
                 'district_id' => $role === 'kecamatan' ? $district->id : null, 'village_id' => in_array($role, ['desa', 'kepala_pelaksana'], true) ? $home->id : null]);
         }
         Auth::login($users['kabupaten']);
@@ -114,7 +118,7 @@ class DemoSeeder extends Seeder
             DB::table('silisda_cards')->insert(['member_id' => $m, 'card_no' => sprintf('KTA-%d-%05d', now()->year, $i + 1), 'token' => (string) Str::uuid(), 'issued_on' => now()->toDateString(), 'valid_until' => now()->addDays($i ? 1800 : 40)->toDateString(), 'issued_by' => $users['kabupaten']->id, 'created_at' => now(), 'updated_at' => now()]);
         }
         DB::table('silisda_sequences')->insert(['name' => 'card:'.now()->year, 'value' => 6]);
-        foreach (\App\Http\Controllers\V3Controller::TEAMS as $kind => $label) {
+        foreach (V3Controller::TEAMS as $kind => $label) {
             $team = DB::table('silisda_teams')->insertGetId(['village_id' => $home->id, 'kind' => $kind, 'label' => $label, 'created_at' => now(), 'updated_at' => now()]);
             foreach (array_splice($members[$home->id], 0, 2) as $i => $m) {
                 DB::table('silisda_team_members')->insert(['team_id' => $team, 'member_id' => $m, 'position' => $i ? 'anggota' : 'kepala_regu', 'created_at' => now(), 'updated_at' => now()]);
@@ -127,6 +131,25 @@ class DemoSeeder extends Seeder
             $a = DB::table('silisda_assignments')->insertGetId(['village_id' => $home->id, 'title' => $title, 'duty_date' => now()->addDays($days)->toDateString(), 'start_time' => '08:00', 'end_time' => '14:00', 'location' => 'Lokasi contoh', 'instruction' => 'Arahan contoh.', 'spt_no' => 'SPT/CONTOH/'.$days, 'status' => $status, 'created_by' => $users['kabupaten']->id, 'created_at' => now(), 'updated_at' => now()]);
             DB::table('silisda_attendance')->insert(['assignment_id' => $a, 'member_id' => $member->member_id, 'presence' => 'planned', 'recorded_by' => $users['kabupaten']->id, 'created_at' => now(), 'updated_at' => now()]);
         }
+        // Penertiban contoh: satu temuan, satu lewat tenggat, satu selesai.
+        $village = fn (int $i) => $villages[$i % count($villages)];
+        foreach ([['temuan', 1, null], ['sp1', 24, null], ['pernyataan', 3, null], ['penertiban', 40, 'ditertibkan'], ['sp1', 60, 'patuh']] as $i => [$stage, $ago, $outcome]) {
+            $on = now()->subDays($ago);
+            $case = DB::table('silisda_cases')->insertGetId(['case_no' => sprintf('TTB-%d-%06d', $on->year, $i + 1), 'village_id' => $i === 1 ? $home->id : $village($i)->id, 'category' => ['pkl', 'reklame', 'kebersihan', 'bangunan', 'hewan'][$i], 'regulation' => 'Perda contoh, pasal contoh', 'subject_type' => 'perorangan',
+                'subject' => Crypt::encryptString('Pihak Contoh '.($i + 1)), 'location' => 'Lokasi contoh '.($i + 1), ...array_intersect_key($this->point(), ['lat' => 1, 'lon' => 1]), 'description' => 'Uraian temuan contoh untuk pelatihan.', 'found_on' => $on->toDateString(), 'stage' => $stage, 'outcome' => $outcome,
+                'closed_on' => $outcome ? $on->copy()->addDays(20)->toDateString() : null, 'served' => $outcome ? mt_rand(5, 60) : null, 'created_by' => $users['kabupaten']->id, 'created_at' => $on, 'updated_at' => $on]);
+            $due = null;
+            foreach (array_keys(config('trantib.stages')) as $n => $s) {
+                $step = $on->copy()->addDays($n * 2);
+                $due = TrantibController::due($s, $step->toDateString());
+                DB::table('silisda_case_steps')->insert(['case_id' => $case, 'stage' => $s, 'step_on' => $step->toDateString(), 'due_on' => $due, 'letter_no' => $due ? 'CONTOH/'.$n : null, 'note' => 'Tahap contoh.', 'user_id' => $users['kabupaten']->id, 'created_at' => $step]);
+                if ($s === $stage) {
+                    break;
+                }
+            }
+            DB::table('silisda_cases')->where('id', $case)->update(['due_on' => $outcome ? null : $due]);
+        }
+        DB::table('silisda_articles')->update(['published_at' => now(), 'updated_by' => $users['kabupaten']->id]);
         foreach (['activities' => 200, 'training' => 20, 'active' => 250] as $k => $t) {
             DB::table('silisda_targets')->insert(['year' => now()->year, 'metric' => $k, 'target' => $t, 'basis' => 'Sasaran contoh, bukan target resmi', 'created_by' => $users['admin']->id, 'created_at' => now(), 'updated_at' => now()]);
         }
@@ -135,7 +158,7 @@ class DemoSeeder extends Seeder
             DB::table('silisda_asset_moves')->insert(['record_id' => $asset->id, 'kind' => 'mutasi', 'quantity' => 2, 'moved_on' => now()->subDays(3)->toDateString(), 'to_village_id' => $home->id, 'note' => 'Mutasi contoh', 'created_by' => $users['kabupaten']->id, 'created_at' => now(), 'updated_at' => now()]);
         }
         foreach ($users as $u) {
-            DB::table('silisda_surveys')->insert(['user_id' => $u->id, 'period' => \App\Http\Controllers\EvaluationController::period(), 'role' => $u->role, 'ease' => mt_rand(3, 5), 'speed' => mt_rand(3, 5), 'clarity' => mt_rand(2, 5), 'benefit' => mt_rand(3, 5), 'comment' => null, 'created_at' => now(), 'updated_at' => now()]);
+            DB::table('silisda_surveys')->insert(['user_id' => $u->id, 'period' => EvaluationController::period(), 'role' => $u->role, 'ease' => mt_rand(3, 5), 'speed' => mt_rand(3, 5), 'clarity' => mt_rand(2, 5), 'benefit' => mt_rand(3, 5), 'comment' => null, 'created_at' => now(), 'updated_at' => now()]);
         }
         Auth::logout();
         $this->command?->call('silisda:refresh-alerts');

@@ -3,11 +3,11 @@
 use App\Http\Controllers\IpmController as Ipm;
 use Illuminate\Support\Facades\Route;
 
-// Dimuat dari routes/web.php. Setiap tahun punya laporan, instrumen, dan bukti sendiri.
+// Dimuat dari routes/web.php. Setiap penilaian punya jawaban, instrumen, dan bukti sendiri.
 Route::prefix('ipm')->name('silisda.ipm.')->middleware(['auth', 'can:view-ipm'])->group(function () {
     Route::get('/', [Ipm::class, 'home'])->name('home');
-    Route::post('/buka-tahun', [Ipm::class, 'open'])->middleware('can:edit-ipm')->name('open');
-    Route::prefix('{year}')->where(['year' => '20[0-9]{2}'])->group(function () {
+    Route::post('/baru', [Ipm::class, 'open'])->middleware('can:edit-ipm')->name('open');
+    Route::prefix('{ipm}')->whereNumber('ipm')->group(function () {
         Route::get('/', [Ipm::class, 'index'])->name('index');
         Route::get('/export', [Ipm::class, 'export'])->name('export');
         Route::get('/evidence/{id}', [Ipm::class, 'download'])->whereNumber('id')->name('download');

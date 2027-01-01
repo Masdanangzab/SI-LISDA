@@ -1,0 +1,1 @@
+<img class="scene" src="{{ asset('silisda-hero-900.webp') }}" srcset="{{ asset('silisda-hero-900.webp') }} 900w, {{ asset('silisda-hero.webp') }} 1447w" sizes="{{ $sizes ?? '(max-width:700px) 100vw, 55vw' }}" width="1447" height="1087" alt="Ilustrasi petugas Posyandu, Satpol PP, Damkar, Satlinmas, dan perangkat desa memberi edukasi Trantibumlinmas kepada warga">

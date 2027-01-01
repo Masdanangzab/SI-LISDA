@@ -1,6 +1,6 @@
 <?php
 return [
-    // Instrumen bawaan. Tiap tahun menyimpan salinannya sendiri dan dapat diubah dari menu IPM.
+    // Instrumen bawaan. Tiap penilaian menyimpan salinannya sendiri dan dapat diubah dari menu IPM.
     'versi' => 'Kemendagri v1.0',
     'sumber' => 'Pemutakhiran dan Pengisian IPM Satlinmas, Kemendagri, hlm. 18–19',
     'formula_tervalidasi' => false,

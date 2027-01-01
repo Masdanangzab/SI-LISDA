@@ -16,8 +16,9 @@
  ['alert','Kasus terbuka',$s['open_cases'],$fmt($s['emergencies']).' kejadian darurat pada periode ini',route('records','aduan')],
 ]) as [$ic,$l,$n,$t,$u])<{{ $u?'a':'div' }} class="card stat" @if($u) href="{{ $u }}" @endif><span class="pic">@include('partials.icon',['name'=>$ic])</span><span>{{ $l }}</span><div class="metric">{{ $fmt($n) }}</div><small>{{ $t }}</small></{{ $u?'a':'div' }}>
 @endforeach
+<a class="card stat" href="{{ route('cases',['state'=>'berjalan']) }}"><span class="pic">@include('partials.icon',['name'=>'shield'])</span><span>Penertiban berjalan</span><div class="metric">{{ $fmt($cases[0]) }}</div><small>{{ $fmt($cases[1]) }} lewat tenggat</small></a>
 @if($iks)<a class="card stat" href="{{ route('v3.iks',['month'=>$iks['period']]) }}"><span class="pic">@include('partials.icon',['name'=>'chart'])</span><span>Indeks keaktifan</span><div class="metric">{{ number_format($iks['avg'],1,',','.') }}</div><small>Uji coba, rata-rata {{ $iks['n'] }} desa</small></a>@endif
-@if($ipm)<a class="card stat" href="{{ route('silisda.ipm.index',$ipm->year) }}"><span class="pic">@include('partials.icon',['name'=>'shield'])</span><span>IPM {{ $ipm->year }}</span><div class="metric">{{ $ipm->filled }}/{{ $ipm->total }}</div><small>indikator terisi</small></a>@endif
+@if($ipm)<a class="card stat" href="{{ route('silisda.ipm.index',$ipm->id) }}"><span class="pic">@include('partials.icon',['name'=>'award'])</span><span>IPM Satlinmas</span><div class="metric">{{ $ipm->filled }}/{{ $ipm->total }}</div><small>indikator terisi</small></a>@endif
 </div>
 <div class="split">
 <section><h2>Kegiatan per bulan</h2>@include('partials.chart-monthly')</section>

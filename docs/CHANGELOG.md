@@ -1,5 +1,23 @@
 # Catatan perubahan
 
+## 3.0.0-rc.26 (1 Januari 2027)
+
+### Ditambahkan
+- Halaman depan publik di `/` dengan gambar petugas, layanan, dan materi edukasi. Petugas yang sudah masuk langsung ke dashboard.
+- *Trantibum > Penertiban Perda*: temuan, surat pernyataan, tiga surat peringatan, dan penertiban berurutan dengan tenggat menurut lampiran Permendagri 16 Tahun 2023, draf surat PDF, bukti, serta tanda lewat tenggat.
+- *Trantibum > Capaian layanan*: laporan ditangani dan selesai, waktu tanggap dan selesai, hasil penertiban, dan warga terlayani per kecamatan.
+- *Trantibum > Edukasi warga*: materi publik dengan draf dan penerbitan. Enam draf awal disertakan.
+- *Administrasi > Wilayah dan akun > Akun wilayah sekaligus*: akun operator untuk semua desa, kelurahan, dan kecamatan dalam satu langkah.
+- *Administrasi > Kesiapan peluncuran*: pemeriksaan langsung atas pengaturan server.
+
+### Diubah
+- IPM tidak lagi menampilkan tahun. Alamat menjadi `/ipm/{nomor penilaian}`; penilaian lama ada pada *Perbandingan penilaian*.
+- Slogan dihapus dari semua halaman, PDF, dan berkas aplikasi.
+- Batas percobaan masuk per alamat IP menjadi 100 per menit karena satu kantor sering berbagi alamat. Batas 5 per menit untuk tiap email tetap berlaku.
+
+### Dihapus
+- `silisda-hero.svg`, digantikan gambar dari pengguna yang latarnya sudah dihapus.
+
 ## 3.0.0-rc.25 (1 Januari 2027)
 
 ### Diubah

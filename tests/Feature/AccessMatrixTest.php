@@ -93,7 +93,7 @@ class AccessMatrixTest extends TestCase
 
     public function test_guest_is_sent_to_login(): void
     {
-        foreach (['/', '/laporan', '/portal', '/gis/data', '/admin'] as $url) {
+        foreach (['/laporan', '/portal', '/gis/data', '/admin'] as $url) {
             $this->get($url)->assertRedirect('/login');
         }
         $this->getJson('/gis/data')->assertUnauthorized();

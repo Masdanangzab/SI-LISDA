@@ -29,6 +29,8 @@ Di beranda juga ada tugas hari ini dengan tombol *Catat hadir*, KTA, riwayat kea
 - *Operasional* untuk mencatat kegiatan, poskamling, sarana, dan dukungan Posyandu. Setiap catatan perlu bukti.
 - Mengubah laporan yang sudah diperiksa mengembalikannya ke antrean verifikasi.
 
+- *Trantibum > Penertiban Perda > Catat temuan* untuk pelanggaran Perda atau Perkada. Kabupaten melanjutkan surat peringatan dan penertiban.
+
 ## Petugas pemeriksa
 
 1. Buka *Utama > Semua laporan*, saring status *Menunggu verifikasi*.
@@ -42,10 +44,11 @@ Anda tidak dapat memeriksa laporan yang Anda buat sendiri. Aduan dan kejadian da
 - *Dashboard*: ringkasan, tren 12 bulan, dan laporan tertunda.
 - *Ruang kendali*: layar penuh untuk pemantauan, diperbarui otomatis.
 - *Evaluasi > Rekap laporan*: harian sampai tahunan, unduh PDF atau Excel.
+- *Trantibum > Capaian layanan*: waktu tanggap, laporan selesai, dan hasil penertiban.
 - *Evaluasi > Sasaran kinerja*: capaian terhadap sasaran dan desa prioritas pembinaan.
 
 Nol berarti belum ada laporan, bukan bukti bahwa tidak ada kegiatan.
 
 ## Masyarakat
 
-Bila layanan dibuka, *Sampaikan aduan masyarakat* ada di halaman login. Simpan kode pelacakan; kode hanya ditampilkan sekali.
+Bila layanan dibuka, *Sampaikan aduan masyarakat* ada di halaman depan. Simpan kode pelacakan; kode hanya ditampilkan sekali.

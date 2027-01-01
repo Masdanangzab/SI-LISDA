@@ -1,6 +1,6 @@
 # Skema Basis Data
 
-Dibuat otomatis dari basis data MySQL 8.4 hasil `php artisan migrate` (51 tabel, 79 relasi). Buat ulang dengan `ops/schema-doc.py` setelah migrasi baru.
+Dibuat otomatis dari basis data MySQL 8.4 hasil `php artisan migrate` (54 tabel, 86 relasi). Buat ulang dengan `ops/schema-doc.py` setelah migrasi baru.
 
 ## Diagram relasi inti
 
@@ -53,6 +53,7 @@ erDiagram
 |---|---|---|
 | `members` | `village_id` | `villages.id` |
 | `silisda_alerts` | `village_id` | `villages.id` |
+| `silisda_articles` | `updated_by` | `users.id` |
 | `silisda_asset_moves` | `created_by` | `users.id` |
 | `silisda_asset_moves` | `member_id` | `members.id` |
 | `silisda_asset_moves` | `record_id` | `silisda_records.id` |
@@ -67,7 +68,13 @@ erDiagram
 | `silisda_cards` | `issued_by` | `users.id` |
 | `silisda_cards` | `member_id` | `members.id` |
 | `silisda_cards` | `revoked_by` | `users.id` |
+| `silisda_case_steps` | `case_id` | `silisda_cases.id` |
+| `silisda_case_steps` | `user_id` | `users.id` |
+| `silisda_cases` | `created_by` | `users.id` |
+| `silisda_cases` | `record_id` | `silisda_records.id` |
+| `silisda_cases` | `village_id` | `villages.id` |
 | `silisda_documents` | `assignment_id` | `silisda_assignments.id` |
+| `silisda_documents` | `case_id` | `silisda_cases.id` |
 | `silisda_documents` | `created_by` | `users.id` |
 | `silisda_documents` | `iks_review_id` | `silisda_iks_reviews.id` |
 | `silisda_documents` | `innovation_metric_id` | `silisda_innovation_metrics.id` |
@@ -286,6 +293,21 @@ Anggota. NIK, alamat, dan nomor HP terenkripsi; `nik_hash` dan `phone_hash` adal
 | `created_at` | timestamp | ya |  |
 | `updated_at` | timestamp | ya |  |
 
+### `silisda_articles`
+
+| Kolom | Tipe | Boleh kosong | Kunci |
+|---|---|---|---|
+| `id` | bigint unsigned | tidak | PRI |
+| `slug` | varchar(120) | tidak | UNI |
+| `title` | varchar(150) | tidak |  |
+| `category` | varchar(40) | tidak |  |
+| `summary` | varchar(250) | tidak |  |
+| `body` | text | tidak |  |
+| `published_at` | timestamp | ya | MUL |
+| `updated_by` | bigint unsigned | ya | MUL |
+| `created_at` | timestamp | ya |  |
+| `updated_at` | timestamp | ya |  |
+
 ### `silisda_asset_moves`
 
 Distribusi, mutasi, pemeliharaan, dan kebutuhan sarana.
@@ -374,6 +396,46 @@ KTA bernomor dengan token QR acak, masa berlaku, dan pencabutan.
 | `created_at` | timestamp | ya |  |
 | `updated_at` | timestamp | ya |  |
 
+### `silisda_case_steps`
+
+| Kolom | Tipe | Boleh kosong | Kunci |
+|---|---|---|---|
+| `id` | bigint unsigned | tidak | PRI |
+| `case_id` | bigint unsigned | tidak | MUL |
+| `stage` | varchar(20) | tidak |  |
+| `step_on` | date | tidak |  |
+| `due_on` | date | ya |  |
+| `letter_no` | varchar(120) | ya |  |
+| `note` | varchar(1000) | tidak |  |
+| `user_id` | bigint unsigned | tidak | MUL |
+| `created_at` | timestamp | tidak |  |
+
+### `silisda_cases`
+
+| Kolom | Tipe | Boleh kosong | Kunci |
+|---|---|---|---|
+| `id` | bigint unsigned | tidak | PRI |
+| `case_no` | varchar(30) | ya | UNI |
+| `village_id` | bigint unsigned | tidak | MUL |
+| `record_id` | bigint unsigned | ya | MUL |
+| `category` | varchar(40) | tidak |  |
+| `regulation` | varchar(250) | tidak |  |
+| `subject_type` | varchar(20) | tidak |  |
+| `subject` | text | ya |  |
+| `location` | varchar(250) | tidak |  |
+| `lat` | decimal(10,7) | ya |  |
+| `lon` | decimal(10,7) | ya |  |
+| `description` | text | tidak |  |
+| `found_on` | date | tidak | MUL |
+| `stage` | varchar(20) | tidak | MUL |
+| `due_on` | date | ya | MUL |
+| `outcome` | varchar(20) | ya |  |
+| `closed_on` | date | ya |  |
+| `served` | int unsigned | ya |  |
+| `created_by` | bigint unsigned | tidak | MUL |
+| `created_at` | timestamp | ya |  |
+| `updated_at` | timestamp | ya |  |
+
 ### `silisda_documents`
 
 Pusat bukti: berkas privat, SHA-256, status pemeriksaan, pemusnahan.
@@ -406,6 +468,7 @@ Pusat bukti: berkas privat, SHA-256, status pemeriksaan, pemusnahan.
 | `lon` | decimal(10,7) | ya |  |
 | `purged_at` | datetime | ya |  |
 | `purge_reason` | varchar(300) | ya |  |
+| `case_id` | bigint unsigned | ya | MUL |
 
 ### `silisda_followups`
 

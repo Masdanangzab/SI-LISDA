@@ -1,14 +1,14 @@
 # Laporan pengujian
 
-1 Januari 2027, versi 3.0.0-rc.25. PHP 8.3.6, MySQL 8.4.13, MariaDB 11.4.14, SQLite, Chromium. Semua data sintetis. Kontainer uji 4 inti dan 15 GB memori, bukan server produksi.
+1 Januari 2027, versi 3.0.0-rc.26. PHP 8.3.6, MySQL 8.4.13, MariaDB 11.4.14, SQLite, Chromium. Semua data sintetis. Kontainer uji 4 inti dan 15 GB memori, bukan server produksi.
 
 ## Tes otomatis
 
 | Basis data | Tes | Lulus | Dilewati | Gagal | Pemeriksaan |
 |---|---|---|---|---|---|
-| SQLite | 81 | 81 | 0 | 0 | 796 |
-| MySQL 8.4.13 | 81 | 80 | 1 | 0 | 787 |
-| MariaDB 11.4.14 | 81 | 80 | 1 | 0 | 787 |
+| SQLite | 88 | 88 | 0 | 0 | 894 |
+| MySQL 8.4.13 | 88 | 87 | 1 | 0 | 885 |
+| MariaDB 11.4.14 | 88 | 87 | 1 | 0 | 885 |
 
 Yang dilewati adalah `NikMigrationTest`, yang hanya dirancang untuk SQLite. Sebagai pembanding, RC22 asli meluluskan 18 dari 26 tes.
 
@@ -42,12 +42,14 @@ Dipasang mengikuti [HOSTING](HOSTING.md) di Apache 2.4, PHP 8.3, dan MySQL 8.4 d
 
 | Uji | Hasil |
 |---|---|
-| 59 halaman pada desktop 1440, tablet 820, ponsel 375, dan mode gelap | Tidak ada galat JavaScript, luapan mendatar, isian tanpa label, atau ID ganda |
+| 70 halaman pada desktop 1440, tablet 820, ponsel 375, dan mode gelap | Tidak ada galat JavaScript, luapan mendatar, isian tanpa label, atau ID ganda |
 | Laporan saat luring, dari formulir dan halaman luring | Masing-masing tepat satu laporan di server setelah daring |
 | Isi cache peramban | Hanya berkas statis |
 | PDF rekap, laporan, surat tugas, dan KTA | Terbentuk dan diperiksa secara visual |
 
-`IpmYearTest` menguji IPM pada tahun 2031 dan 2032, penyalinan instrumen, dan perubahan bobot yang hanya berlaku untuk satu tahun.
+`IpmYearTest` memastikan tahun tidak tampil pada halaman IPM dan ekspornya, penilaian baru menyalin instrumen, dan perubahan bobot hanya berlaku untuk satu penilaian. `TrantibTest` menguji urutan tahap, tenggat, pembatasan wilayah, dan kerahasiaan nama pihak. `LaunchTest` menguji halaman depan, akun sekaligus, dan pemeriksaan kesiapan.
+
+Membuat 156 akun desa beserta berkas Excel-nya selesai dalam 2,7 detik.
 
 Tangkapan layar: [tangkapan-layar](tangkapan-layar/README.md).
 

@@ -1,0 +1,5 @@
+@extends('silisda.layout')
+@section('content')
+<div class="head"><div><h1>Edukasi warga</h1><p class="muted">Materi yang diterbitkan tampil di halaman depan tanpa masuk.</p></div><div><a class="btn secondary" href="{{ route('education') }}">Lihat halaman publik</a> <a class="btn" href="{{ route('articles.new') }}">Tulis materi</a></div></div>
+<section>@if($items->isEmpty())@include('partials.empty',['icon'=>'book','title'=>'Belum ada materi'])@else<div class="table"><table class="stack"><thead class="heads"><tr><th>Judul</th><th>Topik</th><th>Diterbitkan</th><th>Status</th></tr></thead><tbody>@foreach($items as $a)<tr><td><a href="{{ route('articles.edit',$a->id) }}">{{ $a->title }}</a></td><td data-label="Topik">{{ config('trantib.topics')[$a->category] ?? $a->category }}</td><td data-label="Diterbitkan">{{ \App\Support\Tgl::d($a->published_at) }}</td><td data-label="Status"><span class="tag {{ $a->published_at?'good':'' }}">{{ $a->published_at?'Terbit':'Draf' }}</span></td></tr>@endforeach</tbody></table></div>{{ $items->links() }}@endif</section>
+@endsection

@@ -240,6 +240,50 @@ Diambil 1 Januari 2027 dari aplikasi yang berjalan dengan MySQL dan data sinteti
 
 ![59-instrumen-ipm](desktop/59-instrumen-ipm.webp)
 
+### 60-penertiban
+
+![60-penertiban](desktop/60-penertiban.webp)
+
+### 61-penertiban-rinci
+
+![61-penertiban-rinci](desktop/61-penertiban-rinci.webp)
+
+### 62-penertiban-tambah
+
+![62-penertiban-tambah](desktop/62-penertiban-tambah.webp)
+
+### 63-capaian
+
+![63-capaian](desktop/63-capaian.webp)
+
+### 64-materi
+
+![64-materi](desktop/64-materi.webp)
+
+### 65-materi-tulis
+
+![65-materi-tulis](desktop/65-materi-tulis.webp)
+
+### 66-akun-wilayah
+
+![66-akun-wilayah](desktop/66-akun-wilayah.webp)
+
+### 67-kesiapan
+
+![67-kesiapan](desktop/67-kesiapan.webp)
+
+### 70-depan
+
+![70-depan](desktop/70-depan.webp)
+
+### 71-edukasi
+
+![71-edukasi](desktop/71-edukasi.webp)
+
+### 72-materi
+
+![72-materi](desktop/72-materi.webp)
+
 ## Ponsel
 
 ### 01-dashboard
@@ -485,4 +529,48 @@ Diambil 1 Januari 2027 dari aplikasi yang berjalan dengan MySQL dan data sinteti
 ### 59-instrumen-ipm
 
 ![59-instrumen-ipm](ponsel/59-instrumen-ipm.webp)
+
+### 60-penertiban
+
+![60-penertiban](ponsel/60-penertiban.webp)
+
+### 61-penertiban-rinci
+
+![61-penertiban-rinci](ponsel/61-penertiban-rinci.webp)
+
+### 62-penertiban-tambah
+
+![62-penertiban-tambah](ponsel/62-penertiban-tambah.webp)
+
+### 63-capaian
+
+![63-capaian](ponsel/63-capaian.webp)
+
+### 64-materi
+
+![64-materi](ponsel/64-materi.webp)
+
+### 65-materi-tulis
+
+![65-materi-tulis](ponsel/65-materi-tulis.webp)
+
+### 66-akun-wilayah
+
+![66-akun-wilayah](ponsel/66-akun-wilayah.webp)
+
+### 67-kesiapan
+
+![67-kesiapan](ponsel/67-kesiapan.webp)
+
+### 70-depan
+
+![70-depan](ponsel/70-depan.webp)
+
+### 71-edukasi
+
+![71-edukasi](ponsel/71-edukasi.webp)
+
+### 72-materi
+
+![72-materi](ponsel/72-materi.webp)
 

@@ -4,7 +4,7 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="@yield('robots','noindex,nofollow')">
 <meta name="theme-color" content="#0b74b8">
 <title>@yield('title', $current['label'] ?? 'SI-LISDA') · SI-LISDA Tanah Bumbu</title>
 <script nonce="{{ $cspNonce ?? '' }}">try{const t=localStorage.getItem('silisda-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -21,7 +21,6 @@
 @foreach($g['items'] as $i)<a href="{{ $i['url'] }}" @if($i['active']) class="active" aria-current="page" @endif>@include('partials.icon',['name'=>$i['icon']])<span>{{ $i['label'] }}</span></a>
 @endforeach</details>
 @endforeach</nav>
-<p class="motto"><b>{{ config('silisda.motto') }}</b>Satu data untuk pelindungan masyarakat.</p>
 </aside>
 <div class="veil" data-menu-close></div>
 <div class="page-wrap">
@@ -37,9 +36,9 @@
 </header>
 <main id="isi">
 @else
-<div class="hero"><h2>{{ config('silisda.motto') }}</h2><p>Laporan, anggota, dan kegiatan Linmas di 12 kecamatan dalam satu data.</p></div>
+<div class="hero"><h2>Layanan Trantibum dan Linmas Tanah Bumbu</h2><p>Laporan, anggota, dan kegiatan Linmas dalam satu data.</p>@include('partials.hero-image')</div>
 <main id="isi" class="login">
-<div class="guest-brand"><img src="{{ asset('silisda-logo.svg') }}" alt="SI-LISDA, Sistem Informasi Linmas Satu Data" width="290" height="68"></div>
+<div class="guest-brand"><a href="{{ route('home') }}"><img src="{{ asset('silisda-logo.svg') }}" alt="SI-LISDA, Sistem Informasi Linmas Satu Data" width="290" height="68"></a></div>
 @endauth
 @if(session('ok'))<p class="success" role="status">{{ session('ok') }}</p>@endif
 @if(session('reveal'))<p class="notice" role="status">{{ session('reveal') }}</p>@endif
@@ -48,7 +47,7 @@
 @guest<p class="credit">Satpol PP dan Damkar Kabupaten Tanah Bumbu<br><b>{{ config('silisda.credit') }}</b></p>@endguest
 </main>
 @auth
-<footer class="foot"><span>SI-LISDA, Sistem Informasi Linmas Satu Data. Versi {{ config('silisda.version') }}</span><span>{{ config('silisda.motto') }} · <b>{{ config('silisda.credit') }}</b></span></footer>
+<footer class="foot"><span>SI-LISDA, Sistem Informasi Linmas Satu Data. Versi {{ config('silisda.version') }}</span><span><b>{{ config('silisda.credit') }}</b></span></footer>
 </div>
 <nav class="tabs no-print" aria-label="Menu cepat">@foreach(\App\Support\Navigation::tabs() as $t)<a href="{{ $t['url'] }}" @if($t['active']) aria-current="page" @endif>@include('partials.icon',['name'=>$t['icon']])<span>{{ $t['label'] }}</span></a>@endforeach<button type="button" data-menu aria-controls="menu">@include('partials.icon',['name'=>'menu'])<span>Menu</span></button></nav>
 @endauth

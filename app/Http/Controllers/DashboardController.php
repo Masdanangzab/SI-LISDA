@@ -12,6 +12,16 @@ use Illuminate\Support\Facades\Gate;
 
 class DashboardController extends Controller
 {
+    /** Tamu melihat layanan publik; akun yang masuk melewati pemeriksaan yang sama seperti halaman petugas. */
+    public function front(Request $r)
+    {
+        if ($r->user()) {
+            return $this->home($r);
+        }
+
+        return view('publik.home', ['articles' => EducationController::published()->orderByDesc('published_at')->limit(3)->get(), 'villages' => DB::table('villages')->where('active', true)->count(), 'districts' => DB::table('districts')->count()]);
+    }
+
     public function home(Request $r)
     {
         if (Gate::allows('member-portal')) {
@@ -26,6 +36,7 @@ class DashboardController extends Controller
 
         return view('dashboard', [
             's' => $stats->summary(), 'monthly' => $stats->monthly(), 'regions' => $stats->regions($byDistrict), 'byDistrict' => $byDistrict, 'filter' => $filter,
+            'cases' => [(clone $open = Access::scoped('silisda_cases')->whereNull('outcome'))->count(), $open->where('due_on', '<', now()->toDateString())->count()],
             'ipm' => Gate::allows('view-ipm') ? $this->ipm() : null,
             'iks' => $scores->isNotEmpty() ? ['avg' => round($scores->avg(), 1), 'n' => $scores->count(), 'period' => substr($latest, 0, 7)] : null,
             'recent' => $stats->records()->join('villages', 'villages.id', '=', 'silisda_records.village_id')->orderByDesc('silisda_records.id')->limit(8)->get(['silisda_records.id', 'report_no', 'title', 'verify_status', 'source', 'villages.name as village_name', 'silisda_records.created_at']),
@@ -69,8 +80,8 @@ class DashboardController extends Controller
 
     private function ipm(): ?object
     {
-        $r = DB::table('silisda_ipm_reports')->where('year', Ipm::currentYear())->first(['id', 'year', 'instrument_snapshot']);
+        $r = Ipm::current();
 
-        return $r ? (object) ['year' => $r->year, 'total' => count(Ipm::indicators(json_decode($r->instrument_snapshot, true))), 'filled' => DB::table('silisda_ipm_answers')->where('report_id', $r->id)->count()] : null;
+        return $r ? (object) ['id' => $r->id, 'total' => count(Ipm::indicators(json_decode($r->instrument_snapshot, true))), 'filled' => DB::table('silisda_ipm_answers')->where('report_id', $r->id)->count()] : null;
     }
 }

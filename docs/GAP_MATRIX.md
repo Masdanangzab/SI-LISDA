@@ -1,6 +1,6 @@
 # Matriks kesenjangan: proposal terhadap implementasi
 
-Keadaan 1 Januari 2027, versi 3.0.0-rc.25.
+Keadaan 1 Januari 2027, versi 3.0.0-rc.26.
 
 - **Selesai, diuji**: ada di aplikasi dan dijalankan oleh tes otomatis atau uji peramban dengan data sintetis.
 - **Sebagian**: bagian yang kurang disebut di kolom terakhir.
@@ -15,7 +15,7 @@ Semua modul masih memerlukan UAT oleh pengguna sebenarnya.
 | 3 | Kegiatan | Register web | Laporan dari semua kanal, peserta, bukti, revisi | Selesai, diuji | |
 | 4 | Poskamling | Register, GeoJSON | Koordinat, peta, kondisi, jadwal ronda, laporan kondisi terkait | Selesai, diuji | |
 | 5 | Dukungan Posyandu | Register | Daftar Posyandu dan dukungan enam bidang SPM | Selesai, diuji | Rubrik layanan resmi |
-| 6 | IPM Satlinmas | 28 indikator | Laporan terpisah per tahun dengan bobot dan target yang dapat diubah; calon bukti dari laporan; perkiraan menurut rumus dan bobot paparan Kemendagri | Sebagian | Skala Likert (k) dan rubrik resmi; pengesahan nilai |
+| 6 | IPM Satlinmas | 28 indikator | Penilaian tanpa label tahun dengan arsip, bobot dan target yang dapat diubah; calon bukti dari laporan; perkiraan menurut rumus dan bobot paparan Kemendagri | Sebagian | Skala Likert (k) dan rubrik resmi; pengesahan nilai |
 | 7 | Peningkatan kapasitas | Register | Peserta, sertifikat, peta pemerataan pelatihan | Selesai, diuji | |
 | 8 | Sarana prasarana | Register | Kategori, kondisi, laporan kerusakan terkait, distribusi, mutasi antardesa, persediaan per desa | Selesai, diuji | |
 | 9 | Organisasi dan regu | Regu dasar | Struktur, pejabat, riwayat jabatan, regu | Selesai, diuji | |
@@ -30,6 +30,15 @@ Semua modul masih memerlukan UAT oleh pengguna sebenarnya.
 | 18 | PWA | Cache statis | Laporan luring dengan foto, sinkronisasi otomatis, tanpa duplikasi | Selesai, diuji | Uji pada ponsel sungguhan |
 | 19 | AI pendukung | Opsional | Dipertahankan; hanya agregat; asisten berbasis aturan | Terhambat | Uji penyedia: perlu kunci, biaya, dan persetujuan |
 | 20 | Pelaporan dan inovasi | CSV | PDF dan Excel, harian sampai tahunan, sasaran kinerja, survei kepuasan internal per triwulan | Selesai, diuji | |
+
+## Tambahan di luar proposal
+
+| Fitur | Status | Yang belum |
+|---|---|---|
+| Halaman depan publik dan edukasi warga | Selesai, diuji | Pemeriksaan isi materi oleh dinas |
+| Penertiban Perda dan Perkada | Selesai, diuji | Penyesuaian dengan Perda dan SOP Tanah Bumbu; hari libur nasional |
+| Capaian layanan Trantibum | Selesai, diuji | Rumus SPM resmi |
+| Akun wilayah sekaligus dan kesiapan peluncuran | Selesai, diuji | |
 
 ## Smart Reporting (proposal 4.1 sampai 4.3)
 
