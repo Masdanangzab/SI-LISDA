@@ -11,7 +11,7 @@ use Illuminate\Validation\Rule;
 
 class MapController extends Controller
 {
-    public const LAYERS = ['kegiatan' => 'Kegiatan', 'patroli' => 'Patroli dan ronda', 'pengamanan' => 'Pengamanan', 'kedaruratan' => 'Kejadian darurat', 'aduan' => 'Potensi gangguan', 'poskamling' => 'Poskamling', 'posyandu' => 'Posyandu', 'kapasitas_kader' => 'Kapasitas kader Posyandu', 'kapasitas' => 'Peningkatan kapasitas', 'sarpras' => 'Sarana prasarana', 'lapangan' => 'Laporan lapangan'];
+    public const LAYERS = ['kegiatan' => 'Kegiatan', 'patroli' => 'Patroli dan ronda', 'pengamanan' => 'Pengamanan', 'kedaruratan' => 'Kejadian darurat', 'aduan' => 'Potensi gangguan', 'poskamling' => 'Poskamling', 'posyandu' => 'Posyandu', 'kapasitas_kader' => 'Kapasitas kader Posyandu', 'kapasitas' => 'Peningkatan kapasitas', 'sarpras' => 'Sarana prasarana', 'lapangan' => 'Laporan lapangan', 'pemilu' => 'Pemilu dan pemilihan', 'rentan' => 'Kelompok rentan'];
 
     public function index()
     {

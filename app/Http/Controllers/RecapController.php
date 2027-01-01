@@ -19,7 +19,7 @@ class RecapController extends Controller
 {
     public const PERIODS = ['harian' => 'Harian', 'mingguan' => 'Mingguan', 'bulanan' => 'Bulanan', 'triwulanan' => 'Triwulanan', 'semester' => 'Semester', 'tahunan' => 'Tahunan'];
 
-    public const KINDS = ['desa' => 'Per desa/kelurahan', 'kecamatan' => 'Per kecamatan', 'jenis' => 'Per jenis kegiatan', 'anggota' => 'Per anggota', 'kapasitas' => 'Peningkatan kapasitas', 'sarpras' => 'Sarana prasarana', 'iks' => 'Indeks Keaktifan (pilot)', 'ipm' => 'Kesiapan bukti IPM'];
+    public const KINDS = ['desa' => 'Per desa/kelurahan', 'kecamatan' => 'Per kecamatan', 'jenis' => 'Per jenis kegiatan', 'anggota' => 'Per anggota', 'kapasitas' => 'Peningkatan kapasitas', 'sarpras' => 'Sarana prasarana', 'rentan' => 'Kelompok rentan', 'iks' => 'Indeks Keaktifan (pilot)', 'ipm' => 'Kesiapan bukti IPM'];
 
     public function index(Request $r)
     {
@@ -74,7 +74,7 @@ class RecapController extends Controller
 
         [$head, $rows] = match ($kind) {
             'desa', 'kecamatan' => $this->areas($kind, $ids, $inPeriod),
-            'jenis' => [['Jenis', 'Modul', 'Terverifikasi', 'Menunggu', 'Perlu perbaikan', 'Ditolak', 'Personel (terverifikasi)'], $inPeriod()->whereIn('module', ['kegiatan', 'posyandu', 'kapasitas_kader', 'aduan', 'kedaruratan', 'lapangan'])
+            'jenis' => [['Jenis', 'Modul', 'Terverifikasi', 'Menunggu', 'Perlu perbaikan', 'Ditolak', 'Personel (terverifikasi)'], $inPeriod()->whereIn('module', ['kegiatan', 'posyandu', 'kapasitas_kader', 'aduan', 'kedaruratan', 'lapangan', 'pemilu'])
                 ->groupBy('module', 'details->jenis')->orderBy('module')->get(['details->jenis as jenis', 'module', ...self::statuses(), DB::raw("sum(case when verify_status='terverifikasi' then coalesce(personnel,0) else 0 end) as p")])
                 ->map(fn ($a) => [self::label($a->jenis ?? 'belum diisi'), config('silisda.modules')[$a->module]['name'], (int) $a->ok, (int) $a->wait, (int) $a->fix, (int) $a->no, (int) $a->p])->all()],
             'anggota' => [['Nomor registrasi', 'Nama', 'Desa/kelurahan', 'Laporan terverifikasi', 'Kegiatan diikuti', 'Pelatihan diikuti', 'Tugas hadir'], $this->people($ids, $from, $to)],
@@ -82,6 +82,7 @@ class RecapController extends Controller
                 ->groupBy('silisda_records.id', 'report_no', 'title', 'details->jenis', 'record_date', 'villages.name', 'verify_status')->orderBy('record_date')->get(['report_no', 'title', 'details->jenis as jenis', 'record_date', 'villages.name as village', 'verify_status', DB::raw('count(silisda_participants.id) as n'), DB::raw("sum(case when presence='hadir' then 1 else 0 end) as h")])
                 ->map(fn ($a) => [$a->report_no, $a->title, self::label($a->jenis), substr((string) $a->record_date, 0, 10), $a->village, (int) $a->n, (int) $a->h, config('laporan.verify')[$a->verify_status]])->all()],
             'sarpras' => [['Nomor', 'Barang', 'Kategori', 'Desa/kelurahan', 'Jumlah', 'Kondisi', 'Dibagikan', 'Dipelihara', 'Kebutuhan'], $this->assets($base)],
+            'rentan' => [['Desa/kelurahan', 'Kecamatan', 'Lanjut usia', 'Penyandang disabilitas', 'Ibu hamil', 'Balita', 'Lainnya', 'Tanggal data'], $this->vulnerable($base, $areas, $to)],
             'iks' => [['Desa/kelurahan', 'Kecamatan', 'Periode', 'Rubrik', 'Skor pilot'], DB::table('silisda_iks_reviews')->join('villages', 'villages.id', '=', 'village_id')->join('districts', 'districts.id', '=', 'district_id')->whereIn('village_id', $ids)->where('status', 'accepted')->whereBetween('period', [$from, $to])->orderBy('villages.name')->get(['villages.name', 'districts.name as district', 'period', 'rubric', 'measures'])
                 ->map(fn ($a) => [$a->name, $a->district, substr($a->period, 0, 7), $a->rubric, IksRubric::score(json_decode($a->measures, true) ?? [], IksRubric::weightsFor($a->rubric))])->all()],
             'ipm' => [['Kode', 'Indikator', 'Jawaban', 'Bukti aktif'], $this->ipm((int) substr($from, 0, 4))],
@@ -126,6 +127,19 @@ class RecapController extends Controller
 
         return DB::table('members')->join('villages', 'villages.id', '=', 'members.village_id')->whereIn('villages.id', $ids)->where('members.active', true)->orderBy('villages.name')->orderBy('members.name')->limit(Reporting::LIMIT + 1)->get(['members.id', 'reg_no', 'members.name', 'villages.name as village'])
             ->map(fn ($m) => [$m->reg_no ?? '—', $m->name, $m->village, (int) ($reports[$m->id] ?? 0), (int) ($act[$m->id] ?? 0), (int) ($train[$m->id] ?? 0), (int) ($duty[$m->id] ?? 0)])->all();
+    }
+
+    /** Data terverifikasi terakhir tiap desa sampai akhir periode; desa tanpa data tetap tampil. */
+    private function vulnerable(callable $base, $areas, string $to): array
+    {
+        $last = $base()->where('module', 'rentan')->where('verify_status', 'terverifikasi')->where('record_date', '<=', $to)->orderBy('record_date')->orderBy('id')->get(['village_id', 'record_date', 'details'])->keyBy('village_id');
+
+        return $areas->sortBy('name')->map(function ($a) use ($last) {
+            $x = $last[$a->id] ?? null;
+            $d = $x ? json_decode($x->details, true) : [];
+
+            return [$a->name, $a->district_name, ...array_map(fn ($k) => $x ? (int) ($d[$k] ?? 0) : '—', ['lansia', 'disabilitas', 'ibu_hamil', 'balita', 'lainnya']), $x ? substr((string) $x->record_date, 0, 10) : 'Belum ada'];
+        })->values()->all();
     }
 
     private function assets(callable $base): array

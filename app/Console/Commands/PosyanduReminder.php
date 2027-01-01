@@ -26,7 +26,7 @@ class PosyanduReminder extends Command
             ->whereNotIn('village_id', DB::table('silisda_records')->where('module', 'posyandu')->whereNull('archived_at')->where('verify_status', '<>', 'ditolak')->whereBetween('record_date', [$month->toDateString(), $month->endOfMonth()->toDateString()])->select('village_id'))
             ->whereNotIn('id', DB::table('silisda_notifications')->where('title', $title)->select('user_id'))->pluck('id');
         foreach ($users->chunk(200) as $part) {
-            DB::table('silisda_notifications')->insert($part->map(fn ($u) => ['user_id' => $u, 'level' => $late ? 'penting' : 'info', 'title' => $title, 'created_at' => now()])->values()->all());
+            DB::table('silisda_notifications')->insert($part->map(fn ($u) => ['user_id' => $u, 'level' => $late ? 'penting' : 'info', 'title' => $title, 'link' => 'posyandu/rekap?month='.$month->format('Y-m'), 'created_at' => now()])->values()->all());
         }
         $this->info($users->count().' pengingat dikirim.');
 

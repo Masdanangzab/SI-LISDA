@@ -1,6 +1,6 @@
 # Skema Basis Data
 
-Dibuat otomatis dari basis data MySQL 8.4 hasil `php artisan migrate` (54 tabel, 86 relasi). Buat ulang dengan `ops/schema-doc.py` setelah migrasi baru.
+Dibuat otomatis dari basis data MySQL 8.4 hasil `php artisan migrate` (57 tabel, 92 relasi). Buat ulang dengan `ops/schema-doc.py` setelah migrasi baru.
 
 ## Diagram relasi inti
 
@@ -65,6 +65,8 @@ erDiagram
 | `silisda_attendance` | `member_id` | `members.id` |
 | `silisda_attendance` | `recorded_by` | `users.id` |
 | `silisda_audit` | `user_id` | `users.id` |
+| `silisda_cadres` | `posyandu_id` | `silisda_posyandu.id` |
+| `silisda_cadres` | `village_id` | `villages.id` |
 | `silisda_cards` | `issued_by` | `users.id` |
 | `silisda_cards` | `member_id` | `members.id` |
 | `silisda_cards` | `revoked_by` | `users.id` |
@@ -104,8 +106,12 @@ erDiagram
 | `silisda_positions` | `member_id` | `members.id` |
 | `silisda_positions` | `village_id` | `villages.id` |
 | `silisda_posyandu` | `village_id` | `villages.id` |
+| `silisda_profile_requests` | `decided_by` | `users.id` |
+| `silisda_profile_requests` | `member_id` | `members.id` |
 | `silisda_public_reports` | `record_id` | `silisda_records.id` |
 | `silisda_public_reports` | `village_id` | `villages.id` |
+| `silisda_record_cadres` | `cadre_id` | `silisda_cadres.id` |
+| `silisda_record_cadres` | `record_id` | `silisda_records.id` |
 | `silisda_record_links` | `record_id` | `silisda_records.id` |
 | `silisda_record_revisions` | `member_id` | `members.id` |
 | `silisda_record_revisions` | `record_id` | `silisda_records.id` |
@@ -376,6 +382,24 @@ Jejak audit tindakan dan akses data sensitif.
 | `resource_id` | bigint unsigned | ya |  |
 | `created_at` | timestamp | tidak |  |
 
+### `silisda_cadres`
+
+Kader Posyandu per desa; nomor telepon terenkripsi, tanpa NIK.
+
+| Kolom | Tipe | Boleh kosong | Kunci |
+|---|---|---|---|
+| `id` | bigint unsigned | tidak | PRI |
+| `village_id` | bigint unsigned | tidak | MUL |
+| `posyandu_id` | bigint unsigned | ya | MUL |
+| `name` | varchar(150) | tidak |  |
+| `gender` | varchar(1) | tidak |  |
+| `phone` | text | ya |  |
+| `sk_number` | varchar(150) | ya |  |
+| `since` | date | ya |  |
+| `active` | tinyint(1) | tidak |  |
+| `created_at` | timestamp | ya |  |
+| `updated_at` | timestamp | ya |  |
+
 ### `silisda_cards`
 
 KTA bernomor dengan token QR acak, masa berlaku, dan pencabutan.
@@ -622,6 +646,7 @@ Riwayat keanggotaan dan penempatan.
 | `title` | varchar(200) | tidak |  |
 | `read_at` | datetime | ya |  |
 | `created_at` | datetime | tidak |  |
+| `link` | varchar(200) | ya |  |
 
 ### `silisda_participants`
 
@@ -673,6 +698,22 @@ Daftar Posyandu.
 | `created_at` | timestamp | ya |  |
 | `updated_at` | timestamp | ya |  |
 
+### `silisda_profile_requests`
+
+Usulan perubahan data dari anggota; isi terenkripsi dan dikosongkan setelah diperiksa.
+
+| Kolom | Tipe | Boleh kosong | Kunci |
+|---|---|---|---|
+| `id` | bigint unsigned | tidak | PRI |
+| `member_id` | bigint unsigned | tidak | MUL |
+| `payload` | text | ya |  |
+| `status` | varchar(12) | tidak | MUL |
+| `note` | varchar(300) | ya |  |
+| `decided_by` | bigint unsigned | ya | MUL |
+| `decided_at` | datetime | ya |  |
+| `created_at` | timestamp | ya |  |
+| `updated_at` | timestamp | ya |  |
+
 ### `silisda_public_reports`
 
 Aduan masyarakat sebelum moderasi, terenkripsi.
@@ -695,6 +736,17 @@ Aduan masyarakat sebelum moderasi, terenkripsi.
 | `photo_path` | varchar(255) | ya |  |
 | `photo_sha256` | char(64) | ya |  |
 | `photo_bytes` | bigint unsigned | ya |  |
+
+### `silisda_record_cadres`
+
+Kader pada laporan kegiatan dan pengembangan kapasitas.
+
+| Kolom | Tipe | Boleh kosong | Kunci |
+|---|---|---|---|
+| `id` | bigint unsigned | tidak | PRI |
+| `record_id` | bigint unsigned | tidak | MUL |
+| `cadre_id` | bigint unsigned | tidak | MUL |
+| `created_at` | timestamp | ya |  |
 
 ### `silisda_record_links`
 

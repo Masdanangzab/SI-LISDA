@@ -14,7 +14,7 @@ final class Navigation
     {
         if (Gate::allows('member-portal')) {
             return self::build(['Portal anggota' => [
-                ['Beranda', 'home', 'portal.home', [], ['portal.home', 'portal.report']], ['Kirim laporan', 'send', 'portal.form'],
+                ['Beranda', 'home', 'portal.home', [], ['portal.home', 'portal.report']], ['Kirim laporan', 'send', 'portal.form'], ['Data saya', 'users', 'portal.profile'],
                 ['Notifikasi', 'bell', 'notifications'], ['Survei kepuasan', 'check', 'survey'], ['Akun', 'user', 'account'],
             ]]);
         }
@@ -34,12 +34,13 @@ final class Navigation
                 ['Dashboard', 'home', 'home'], ['Ruang kendali', 'screen', 'screen'], ['Semua laporan', 'inbox', 'reports.index', [], ['reports.*']], ['Peta', 'map', 'gis', [], ['gis', 'gis.*']], ['Notifikasi', 'bell', 'notifications'],
             ],
             'Satlinmas' => [
-                ['Data anggota', 'users', 'members', [], ['members', 'members.*'], 'view-members'], ['KTA digital', 'card', 'cards', [], ['cards', 'card'], 'view-members'],
+                ['Data anggota', 'users', 'members', [], ['members', 'members.show', 'members.new', 'members.edit', 'members.import'], 'view-members'], ['Usulan perubahan data', 'inbox', 'members.requests', [], [], 'edit-members'], ['KTA digital', 'card', 'cards', [], ['cards', 'card'], 'view-members'],
                 ['Organisasi', 'org', 'ops.organization'], ['Struktur regu', 'team', 'v3.teams'], ['Jadwal dan piket', 'calendar', 'ops.schedules'],
                 ['Penugasan dan absensi', 'check', 'ultimate.assignments', [], ['ultimate.assignments', 'ultimate.assignment']],
             ],
             'Operasional' => [
                 $m('kegiatan', 'Kegiatan', 'activity'), $m('poskamling', 'Poskamling', 'post'), $m('lapangan', 'Laporan lapangan', 'pin'),
+                $m('pemilu', 'Pemilu, Pilkada, Pilkades', 'inbox'), $m('rentan', 'Kelompok rentan', 'users'),
                 $m('kapasitas', 'Peningkatan kapasitas', 'award'), ['Pemerataan pelatihan', 'chart', 'ops.training'],
                 $m('sarpras', 'Sarana prasarana', 'box'), ['Persediaan sarana', 'chart', 'ops.stock'], $m('kebijakan', 'Kebijakan dan evaluasi', 'file'), $m('anggaran', 'Anggaran', 'money'),
             ],

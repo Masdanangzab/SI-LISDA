@@ -65,6 +65,7 @@ class DemoSeeder extends Seeder
         $member = new User(['name' => DB::table('members')->where('id', $members[$home->id][0])->value('name'), 'email' => 'anggota@contoh.test', 'password' => $password, 'role' => 'anggota', 'active' => true]);
         $member->forceFill(['member_id' => $members[$home->id][0]])->save();
 
+        DB::table('silisda_profile_requests')->insert(['member_id' => $member->member_id, 'payload' => Crypt::encryptString(json_encode(['address' => 'Alamat contoh baru', 'occupation' => 'Petani contoh'])), 'status' => 'menunggu', 'created_at' => now(), 'updated_at' => now()]);
         $service = app(ReportService::class);
         $make = function (string $module, object $v, string $title, array $details, array $extra = []) use ($service, $users) {
             $date = $extra['record_date'] ?? now()->subDays(mt_rand(0, 330))->toDateString();
@@ -105,7 +106,9 @@ class DemoSeeder extends Seeder
                 $id = $make('posyandu', $v, $title.' '.($i + 1), ['jenis' => $jenis, 'bidang' => 'trantibumlinmas', 'layanan' => 'Kegiatan contoh oleh kader', 'jumlah' => mt_rand(10, 60)], ['posyandu_id' => $pos, 'record_date' => now()->subDays($k * 25 + $i % 5)->toDateString()]);
                 DB::table('silisda_record_cadres')->insert(array_map(fn ($c) => ['record_id' => $id, 'cadre_id' => $c, 'created_at' => now()], array_slice($cadres, 0, 2)));
             }
+            $make('rentan', $v, 'Data kelompok rentan contoh '.($i + 1), ['lansia' => mt_rand(20, 90), 'disabilitas' => mt_rand(2, 15), 'ibu_hamil' => mt_rand(3, 20), 'balita' => mt_rand(30, 120), 'lainnya' => 0, 'sumber' => 'Pendataan contoh']);
             if ($i % 3 === 0) {
+                $make('pemilu', $v, 'Pengamanan TPS contoh '.($i + 1), ['pemilihan' => 'pilkades', 'tahap' => 'pemungutan_suara', 'jenis' => 'pengamanan_TPS', 'tps' => 4, 'petugas' => 8, 'uraian' => 'Pengamanan contoh berjalan tertib.']);
                 $id = $make('kapasitas_kader', $v, 'Pelatihan kader contoh '.($i + 1), ['jenis' => 'pelatihan', 'materi' => 'Kesiapsiagaan bencana', 'penyelenggara' => 'Penyelenggara contoh', 'hasil' => 'Kader mengikuti materi.'], ['record_date' => now()->subDays($i)->toDateString()]);
                 DB::table('silisda_record_cadres')->insert(array_map(fn ($c) => ['record_id' => $id, 'cadre_id' => $c, 'created_at' => now()], $cadres));
             }

@@ -54,7 +54,7 @@ Bila muncul "Alamat tidak dikenali", nilai `APP_URL` tidak sama dengan alamat ya
 
 1. Masuk sebagai admin, aktifkan verifikasi dua langkah, lalu buka *Administrasi > Kesiapan peluncuran*. Selesaikan semua yang bertanda **Wajib**.
 2. Buat paling sedikit satu akun kabupaten dan satu verifikator di *Wilayah dan akun*.
-3. Buat akun kecamatan dan desa di *Akun wilayah sekaligus*, lalu bagikan satu per satu.
+3. Buat akun kecamatan, desa, dan Posyandu di *Akun wilayah sekaligus*, lalu bagikan satu per satu.
 4. Periksa dan terbitkan materi di *Trantibum > Edukasi warga* agar halaman depan berisi.
 5. Coba satu laporan dari ponsel operator desa sampai diverifikasi orang lain.
 6. Buat cadangan pertama menurut [BACKUP_RESTORE](BACKUP_RESTORE.md).

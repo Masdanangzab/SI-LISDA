@@ -1,18 +1,18 @@
 # Laporan pengujian
 
-1 Januari 2027, versi 3.0.0-rc.26. PHP 8.3.6, MySQL 8.4.13, MariaDB 11.4.14, SQLite, Chromium. Semua data sintetis. Kontainer uji 4 inti dan 15 GB memori, bukan server produksi.
+1 Januari 2027, versi 3.0.0-rc.27. PHP 8.3.6, MySQL 8.4.13, MariaDB 11.4.14, SQLite, Chromium. Semua data sintetis. Kontainer uji 4 inti dan 15 GB memori, bukan server produksi.
 
 ## Tes otomatis
 
 | Basis data | Tes | Lulus | Dilewati | Gagal | Pemeriksaan |
 |---|---|---|---|---|---|
-| SQLite | 88 | 88 | 0 | 0 | 894 |
-| MySQL 8.4.13 | 88 | 87 | 1 | 0 | 885 |
-| MariaDB 11.4.14 | 88 | 87 | 1 | 0 | 885 |
+| SQLite | 99 | 99 | 0 | 0 | 1.102 |
+| MySQL 8.4.13 | 99 | 98 | 1 | 0 | 1.093 |
+| MariaDB 11.4.14 | 99 | 98 | 1 | 0 | 1.093 |
 
 Yang dilewati adalah `NikMigrationTest`, yang hanya dirancang untuk SQLite. Sebagai pembanding, RC22 asli meluluskan 18 dari 26 tes.
 
-`PageSmokeTest` membuka setiap halaman GET untuk 9 peran dan menolak galat 500 serta direktif Blade yang bocor. Sebanyak 17 skrip `tests/check_*.php` dan 7 tes `ops/test_backup.py` lulus. `composer audit` tidak menemukan kerentanan.
+`PageSmokeTest` membuka setiap halaman GET untuk 10 peran dan menolak galat 500 serta direktif Blade yang bocor. Sebanyak 17 skrip `tests/check_*.php` dan 7 tes `ops/test_backup.py` lulus. `composer audit` tidak menemukan kerentanan.
 
 Ulangi: `vendor/bin/phpunit`, dengan variabel `DB_*` untuk MySQL atau MariaDB.
 
@@ -26,13 +26,13 @@ Diuji dengan PHP 8.3.38 resmi untuk Windows di Wine 9. **Windows 10 atau 11 yang
 |---|---|
 | Klik dua kali `BUKA-SI-LISDA.bat`, data contoh, di folder bernama `Uji (Dua) & Spasi` | Siap dalam 11 detik |
 | Visual C++ Redistributable belum terpasang | Pesan dan tautan unduhan resmi muncul |
-| 70 halaman pada desktop dan ponsel; laporan dengan foto dan GPS, verifikasi, unduhan PDF dan Excel | Berhasil. Unduhan Excel semula gagal di Windows dan sudah diperbaiki |
+| 83 halaman pada desktop dan ponsel; laporan dengan foto dan GPS, verifikasi, unduhan PDF dan Excel | Berhasil. Unduhan Excel semula gagal di Windows dan sudah diperbaiki |
 | Peluncur pengunduh PHP (cadangan bila folder `php` hilang) | Unduhan dan sidik jari benar; ekstraksi di Windows belum diuji |
 | Folder berisi `.env` server | Ditolak, file tidak diubah |
 
 ## Paket hosting
 
-Dipasang mengikuti [HOSTING](HOSTING.md) di Apache 2.4, PHP 8.3, dan MySQL 8.4 dengan HTTPS. Login admin berhasil dan halaman lain terkunci sampai verifikasi dua langkah aktif. `/.env`, log, `vendor`, dan `composer.json` menjawab 404, juga bila domain keliru diarahkan ke akar proyek. Uji diulang pada rc.26 dengan basis data kosong; penjadwal juga berjalan. Sebanyak 60 operator desa sintetis yang masuk serempak lalu membuka empat halaman selesai tanpa galat dalam 8,3 detik (median proses masuk 4,6 detik, daftar laporan 0,7 detik) pada mesin 4 inti. Penyedia hosting yang sebenarnya belum diuji.
+Dipasang mengikuti [HOSTING](HOSTING.md) di Apache 2.4, PHP 8.3, dan MySQL 8.4 dengan HTTPS. Login admin berhasil dan halaman lain terkunci sampai verifikasi dua langkah aktif. `/.env`, log, `vendor`, dan `composer.json` menjawab 404, juga bila domain keliru diarahkan ke akar proyek. Uji diulang pada rc.27 dengan basis data kosong; penjadwal juga berjalan. Pada rc.26, 60 operator desa sintetis yang masuk serempak lalu membuka empat halaman selesai tanpa galat dalam 8,3 detik (median proses masuk 4,6 detik, daftar laporan 0,7 detik) pada mesin 4 inti. Penyedia hosting yang sebenarnya belum diuji.
 
 ## Pemindahan data RC22
 
@@ -42,12 +42,14 @@ Dipasang mengikuti [HOSTING](HOSTING.md) di Apache 2.4, PHP 8.3, dan MySQL 8.4 d
 
 | Uji | Hasil |
 |---|---|
-| 70 halaman pada desktop 1440, tablet 820, ponsel 375, dan mode gelap | Tidak ada galat JavaScript, luapan mendatar, isian tanpa label, atau ID ganda |
+| 83 halaman pada desktop 1440, tablet 820, ponsel 375, dan mode gelap | Tidak ada galat JavaScript, luapan mendatar, isian tanpa label, atau ID ganda |
 | Laporan saat luring, dari formulir dan halaman luring | Masing-masing tepat satu laporan di server setelah daring |
 | Isi cache peramban | Hanya berkas statis |
 | PDF rekap, laporan, surat tugas, dan KTA | Terbentuk dan diperiksa secara visual |
 
 `IpmYearTest` memastikan tahun tidak tampil pada halaman IPM dan ekspornya, penilaian baru menyalin instrumen, dan perubahan bobot hanya berlaku untuk satu penilaian. `TrantibTest` menguji urutan tahap, tenggat, pembatasan wilayah, dan kerahasiaan nama pihak. `LaunchTest` menguji halaman depan, akun sekaligus, dan pemeriksaan kesiapan.
+
+`PosyanduTest` menguji kader, batas desa, hitungan rekap bulanan, impor, pengingat, dan akun khusus Posyandu. `SimLinmasTest` menguji usulan perubahan data, kelompok rentan, dan laporan pemilihan.
 
 Membuat 156 akun desa beserta berkas Excel-nya selesai dalam 2,7 detik.
 

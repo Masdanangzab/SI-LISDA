@@ -88,9 +88,9 @@ Diambil 1 Januari 2027 dari aplikasi yang berjalan dengan MySQL dan data sinteti
 
 ![21-posyandu](desktop/21-posyandu.webp)
 
-### 22-dukungan-posyandu
+### 22-laporan-kader
 
-![22-dukungan-posyandu](desktop/22-dukungan-posyandu.webp)
+![22-laporan-kader](desktop/22-laporan-kader.webp)
 
 ### 23-kapasitas
 
@@ -284,6 +284,58 @@ Diambil 1 Januari 2027 dari aplikasi yang berjalan dengan MySQL dan data sinteti
 
 ![72-materi](desktop/72-materi.webp)
 
+### 80-laporan-kader-tambah
+
+![80-laporan-kader-tambah](desktop/80-laporan-kader-tambah.webp)
+
+### 81-kapasitas-kader
+
+![81-kapasitas-kader](desktop/81-kapasitas-kader.webp)
+
+### 82-kapasitas-kader-tambah
+
+![82-kapasitas-kader-tambah](desktop/82-kapasitas-kader-tambah.webp)
+
+### 83-kader
+
+![83-kader](desktop/83-kader.webp)
+
+### 84-rekap-posyandu
+
+![84-rekap-posyandu](desktop/84-rekap-posyandu.webp)
+
+### 85-kader-impor
+
+![85-kader-impor](desktop/85-kader-impor.webp)
+
+### 86-usulan-data
+
+![86-usulan-data](desktop/86-usulan-data.webp)
+
+### 87-pemilu
+
+![87-pemilu](desktop/87-pemilu.webp)
+
+### 88-rentan-tambah
+
+![88-rentan-tambah](desktop/88-rentan-tambah.webp)
+
+### 89-rekap-rentan
+
+![89-rekap-rentan](desktop/89-rekap-rentan.webp)
+
+### 90-data-saya
+
+![90-data-saya](desktop/90-data-saya.webp)
+
+### 91-akun-posyandu
+
+![91-akun-posyandu](desktop/91-akun-posyandu.webp)
+
+### 92-akun-posyandu-lapor
+
+![92-akun-posyandu-lapor](desktop/92-akun-posyandu-lapor.webp)
+
 ## Ponsel
 
 ### 01-dashboard
@@ -370,9 +422,9 @@ Diambil 1 Januari 2027 dari aplikasi yang berjalan dengan MySQL dan data sinteti
 
 ![21-posyandu](ponsel/21-posyandu.webp)
 
-### 22-dukungan-posyandu
+### 22-laporan-kader
 
-![22-dukungan-posyandu](ponsel/22-dukungan-posyandu.webp)
+![22-laporan-kader](ponsel/22-laporan-kader.webp)
 
 ### 23-kapasitas
 
@@ -573,4 +625,56 @@ Diambil 1 Januari 2027 dari aplikasi yang berjalan dengan MySQL dan data sinteti
 ### 72-materi
 
 ![72-materi](ponsel/72-materi.webp)
+
+### 80-laporan-kader-tambah
+
+![80-laporan-kader-tambah](ponsel/80-laporan-kader-tambah.webp)
+
+### 81-kapasitas-kader
+
+![81-kapasitas-kader](ponsel/81-kapasitas-kader.webp)
+
+### 82-kapasitas-kader-tambah
+
+![82-kapasitas-kader-tambah](ponsel/82-kapasitas-kader-tambah.webp)
+
+### 83-kader
+
+![83-kader](ponsel/83-kader.webp)
+
+### 84-rekap-posyandu
+
+![84-rekap-posyandu](ponsel/84-rekap-posyandu.webp)
+
+### 85-kader-impor
+
+![85-kader-impor](ponsel/85-kader-impor.webp)
+
+### 86-usulan-data
+
+![86-usulan-data](ponsel/86-usulan-data.webp)
+
+### 87-pemilu
+
+![87-pemilu](ponsel/87-pemilu.webp)
+
+### 88-rentan-tambah
+
+![88-rentan-tambah](ponsel/88-rentan-tambah.webp)
+
+### 89-rekap-rentan
+
+![89-rekap-rentan](ponsel/89-rekap-rentan.webp)
+
+### 90-data-saya
+
+![90-data-saya](ponsel/90-data-saya.webp)
+
+### 91-akun-posyandu
+
+![91-akun-posyandu](ponsel/91-akun-posyandu.webp)
+
+### 92-akun-posyandu-lapor
+
+![92-akun-posyandu-lapor](ponsel/92-akun-posyandu-lapor.webp)
 

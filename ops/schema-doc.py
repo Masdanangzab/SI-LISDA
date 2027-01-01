@@ -15,7 +15,7 @@ NOTE = {
  'silisda_surveys': 'Survei kepuasan internal; satu jawaban per akun per triwulan.', 'silisda_asset_moves': 'Distribusi, mutasi, pemeliharaan, dan kebutuhan sarana.', 'silisda_cards': 'KTA bernomor dengan token QR acak, masa berlaku, dan pencabutan.', 'silisda_documents': 'Pusat bukti: berkas privat, SHA-256, status pemeriksaan, pemusnahan.',
  'silisda_audit': 'Jejak audit tindakan dan akses data sensitif.', 'silisda_wa_messages': 'Kotak masuk webhook; kunci unik mencegah pemrosesan ganda.', 'silisda_wa_sessions': 'Draf percakapan WhatsApp, isi terenkripsi.',
  'silisda_wa_media': 'Foto WhatsApp dan status unduhannya.', 'silisda_wa_outbox': 'Balasan keluar dengan kunci dedupe.', 'silisda_public_reports': 'Aduan masyarakat sebelum moderasi, terenkripsi.',
- 'districts': 'Kecamatan.', 'villages': 'Desa/kelurahan beserta kode wilayah.', 'silisda_posyandu': 'Daftar Posyandu.', 'silisda_index_configs': 'Usulan dan persetujuan bobot indeks keaktifan.'}
+ 'districts': 'Kecamatan.', 'villages': 'Desa/kelurahan beserta kode wilayah.', 'silisda_posyandu': 'Daftar Posyandu.', 'silisda_cadres': 'Kader Posyandu per desa; nomor telepon terenkripsi, tanpa NIK.', 'silisda_record_cadres': 'Kader pada laporan kegiatan dan pengembangan kapasitas.', 'silisda_profile_requests': 'Usulan perubahan data dari anggota; isi terenkripsi dan dikosongkan setelah diperiksa.', 'silisda_index_configs': 'Usulan dan persetujuan bobot indeks keaktifan.'}
 tot = len(T)
 o = ['# Skema Basis Data\n', f'Dibuat otomatis dari basis data MySQL 8.4 hasil `php artisan migrate` ({tot} tabel, {len(F)} relasi). Buat ulang dengan `ops/schema-doc.py` setelah migrasi baru.\n',
      '## Diagram relasi inti\n', '```mermaid', 'erDiagram']

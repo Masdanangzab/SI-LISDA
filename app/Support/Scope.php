@@ -50,7 +50,7 @@ final class Scope
     ];
 
     /** Kepala pelaksana hanya mengubah data operasional, bukan kebijakan, anggaran, atau inventaris. */
-    public const KEPALA_MODULES = ['kegiatan', 'poskamling', 'posyandu', 'aduan', 'kedaruratan', 'lapangan'];
+    public const KEPALA_MODULES = ['kegiatan', 'poskamling', 'posyandu', 'aduan', 'kedaruratan', 'lapangan', 'pemilu', 'rentan'];
 
     /** Peran yang hanya boleh menjangkau modul Posyandu. */
     public static function reaches(string $role, string $module): bool

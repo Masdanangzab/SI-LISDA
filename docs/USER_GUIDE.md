@@ -17,7 +17,7 @@ Buka alamat aplikasi, isi email dan kata sandi. Pada login pertama Anda diminta 
 
 **Status laporan:** *Menunggu verifikasi*, *Terverifikasi*, *Perlu perbaikan* (buka laporan, baca catatan, perbaiki, kirim ulang), atau *Ditolak*.
 
-Di beranda juga ada tugas hari ini dengan tombol *Catat hadir*, KTA, riwayat keanggotaan, dan sertifikat.
+Di beranda juga ada tugas hari ini dengan tombol *Catat hadir*, KTA, riwayat keanggotaan, dan sertifikat. Nomor WhatsApp, alamat, pendidikan, atau pekerjaan berubah? Tekan *Ubah data saya*; data berganti setelah disetujui operator desa.
 
 **Memasang di ponsel:** Chrome Android, menu, *Tambahkan ke layar utama*. Safari iPhone, *Bagikan*, *Tambah ke Layar Utama*.
 
@@ -26,10 +26,19 @@ Di beranda juga ada tugas hari ini dengan tombol *Catat hadir*, KTA, riwayat kea
 ## Operator desa/kelurahan
 
 - *Satlinmas > Data anggota* untuk menambah anggota atau mengimpor Excel. Unduh templat, unggah untuk diperiksa, perbaiki baris yang ditolak, lalu simpan. Tidak ada data tersimpan selama masih ada baris salah.
-- *Operasional* untuk mencatat kegiatan, poskamling, sarana, dan dukungan Posyandu. Setiap catatan perlu bukti.
+- *Operasional* untuk mencatat kegiatan, poskamling, sarana, kelompok rentan, dan pengamanan pemilihan. Setiap catatan perlu bukti.
 - Mengubah laporan yang sudah diperiksa mengembalikannya ke antrean verifikasi.
-
+- *Satlinmas > Usulan perubahan data* untuk menyetujui data yang diubah anggota dari portalnya.
 - *Trantibum > Penertiban Perda > Catat temuan* untuk pelanggaran Perda atau Perkada. Kabupaten melanjutkan surat peringatan dan penertiban.
+
+## Operator Posyandu desa/kelurahan
+
+Akun Posyandu hanya membuka menu *Posyandu 6 SPM Bidang Trantibumlinmas*.
+
+1. *Data kader*: daftarkan kader desa. *Daftar Posyandu*: daftarkan Posyandunya.
+2. *Laporan kegiatan kader > Tambah catatan*: pilih jenis layanan, kader yang bertugas, jumlah penerima layanan, dan lampirkan bukti.
+3. *Pengembangan kapasitas kader > Tambah catatan*: isi materi, penyelenggara, dan kader yang hadir.
+4. *Rekap bulanan*: pilih bulan, lalu unduh PDF atau Excel. Laporan baru dihitung setelah diverifikasi.
 
 ## Petugas pemeriksa
 

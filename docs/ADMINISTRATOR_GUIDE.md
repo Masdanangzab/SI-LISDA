@@ -2,7 +2,7 @@
 
 ## Akun
 
-*Administrasi > Wilayah dan akun*. Pilih peran dan wilayah; kecamatan untuk admin kecamatan, desa untuk admin desa dan kepala pelaksana. Akun anggota dibuat dari profil anggota.
+*Administrasi > Wilayah dan akun*. Pilih peran dan wilayah; kecamatan untuk admin kecamatan, desa untuk admin desa, kepala pelaksana, dan operator Posyandu. Akun anggota dibuat dari profil anggota.
 
 - Pegawai pindah atau berhenti: nonaktifkan akun, jangan dihapus. Token API ikut berhenti.
 - Lupa kata sandi atau ponsel MFA hilang: *Atur ulang akses*. Pastikan identitas pemohon dahulu. Pengguna wajib mengganti kata sandi saat masuk.
@@ -10,7 +10,7 @@
 
 ### Akun semua wilayah sekaligus
 
-*Wilayah dan akun > Akun wilayah sekaligus* membuat satu akun untuk setiap kecamatan atau desa yang belum memilikinya, lalu mengunduh daftarnya. Kata sandi awal hanya ada pada berkas itu. Bagikan tiap baris kepada operatornya saja, lalu hapus berkasnya. Jangan mengirim seluruh berkas ke grup. Setiap operator wajib mengganti kata sandi saat pertama masuk.
+*Wilayah dan akun > Akun wilayah sekaligus* membuat satu akun untuk setiap kecamatan atau desa, atau satu akun Posyandu untuk setiap desa, bagi wilayah yang belum memilikinya, lalu mengunduh daftarnya. Kata sandi awal hanya ada pada berkas itu. Bagikan tiap baris kepada operatornya saja, lalu hapus berkasnya. Jangan mengirim seluruh berkas ke grup. Setiap operator wajib mengganti kata sandi saat pertama masuk.
 
 ## Wilayah
 
@@ -36,6 +36,15 @@ Aktif bila `SILISDA_PUBLIC_INTAKE=true`. Di *Moderasi aduan publik*, baca aduan,
 ## Penertiban Perda
 
 Petugas desa dan kecamatan mencatat temuan. Admin dan kabupaten melanjutkan tahap satu per satu, mengunduh draf surat, dan menutup kasus. Tahap tidak dapat dilompati dan kasus yang ditutup tidak dapat dibuka kembali. Tenggat diusulkan menurut Permendagri 16 Tahun 2023 dan dapat diubah; hari libur nasional belum dihitung. Nama pihak terenkripsi dan hanya terlihat oleh petugas pelaksana.
+
+## Posyandu 6 SPM Bidang Trantibumlinmas
+
+1. Buat akun Posyandu di *Akun wilayah sekaligus*. Satu desa satu akun; akun ini hanya membuka menu Posyandu.
+2. Daftarkan kader di *Data kader*, satu per satu atau lewat *Impor Excel*. NIK tidak diminta.
+3. Laporan yang dikirim akun Posyandu diperiksa oleh operator desa, kecamatan, kabupaten, atau verifikator.
+4. *Rekap bulanan* hanya menghitung laporan terverifikasi. Satu pelatihan yang diikuti kader beberapa desa dihitung pada setiap desa itu, tetapi sekali pada jumlah kabupaten.
+
+Pengingat bulanan memerlukan cron server.
 
 ## Edukasi warga
 

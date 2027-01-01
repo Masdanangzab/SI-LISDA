@@ -10,6 +10,7 @@ use App\Http\Controllers\MemberController as Member;
 use App\Http\Controllers\OpsController as Ops;
 use App\Http\Controllers\PortalController as Portal;
 use App\Http\Controllers\PosyanduController as Posyandu;
+use App\Http\Controllers\ProfileRequestController as Profile;
 use App\Http\Controllers\RecapController as Recap;
 use App\Http\Controllers\ReportController as Report;
 use App\Http\Controllers\SessionController as Session;
@@ -49,6 +50,8 @@ Route::middleware(['auth', 'can:member-portal'])->prefix('portal')->name('portal
     Route::get('/', [Portal::class, 'home'])->name('home');
     Route::get('/lapor', [Portal::class, 'form'])->name('form');
     Route::post('/lapor', [Portal::class, 'store'])->middleware('throttle:30,1,web-lapor')->name('store');
+    Route::get('/data-saya', [Profile::class, 'form'])->name('profile');
+    Route::post('/data-saya', [Profile::class, 'store'])->middleware('throttle:10,1,web-data-saya')->name('profile.save');
     Route::get('/csrf', fn () => response()->json(['token' => csrf_token(), 'user' => auth()->id()]))->name('csrf');
     Route::get('/laporan/{id}', [Portal::class, 'report'])->whereNumber('id')->name('report');
     Route::get('/kta', [Portal::class, 'card'])->middleware('throttle:10,1,web-kta')->name('card');
@@ -109,6 +112,8 @@ Route::middleware(['auth', 'can:use-silisda'])->group(function () {
         Route::get('/kta', [Card::class, 'index'])->name('cards');
     });
     Route::middleware('can:edit-members')->group(function () {
+        Route::get('/anggota/usulan', [Profile::class, 'index'])->name('members.requests');
+        Route::post('/anggota/usulan/{id}', [Profile::class, 'decide'])->whereNumber('id')->name('members.requests.decide');
         Route::get('/anggota/tambah', [S::class, 'memberForm'])->name('members.new');
         Route::get('/anggota/{id}/edit', [S::class, 'memberForm'])->whereNumber('id')->name('members.edit');
         Route::post('/anggota/simpan/{id?}', [S::class, 'memberSave'])->whereNumber('id')->name('members.save');

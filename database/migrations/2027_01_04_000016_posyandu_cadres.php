@@ -28,10 +28,25 @@ return new class extends Migration
             $t->timestamp('created_at')->nullable();
             $t->unique(['record_id', 'cadre_id']);
         });
+        Schema::create('silisda_profile_requests', function (Blueprint $t) {
+            $t->id();
+            $t->foreignId('member_id')->constrained('members')->cascadeOnDelete();
+            $t->text('payload')->nullable(); // terenkripsi, dikosongkan setelah diperiksa
+            $t->string('status', 12)->default('menunggu')->index();
+            $t->string('note', 300)->nullable();
+            $t->foreignId('decided_by')->nullable()->constrained('users')->nullOnDelete();
+            $t->dateTime('decided_at')->nullable();
+            $t->timestamps();
+        });
+        Schema::table('silisda_notifications', function (Blueprint $t) {
+            $t->string('link', 200)->nullable();
+        });
     }
 
     public function down(): void
     {
+        Schema::table('silisda_notifications', fn (Blueprint $t) => $t->dropColumn('link'));
+        Schema::dropIfExists('silisda_profile_requests');
         Schema::dropIfExists('silisda_record_cadres');
         Schema::dropIfExists('silisda_cadres');
     }

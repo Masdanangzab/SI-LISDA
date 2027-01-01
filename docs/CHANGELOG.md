@@ -1,5 +1,19 @@
 # Catatan perubahan
 
+## 3.0.0-rc.27 (1 Januari 2027)
+
+### Ditambahkan
+- Menu *Posyandu 6 SPM Bidang Trantibumlinmas*, menggantikan *Dukungan Posyandu*: laporan kegiatan kader, pengembangan kapasitas kader, rekap bulanan (PDF dan Excel empat lembar), data kader, dan daftar Posyandu. Catatan lama tetap ada.
+- Impor kader dari Excel dan pengingat otomatis: mulai tanggal 25 untuk bulan berjalan, tanggal 3 sampai 7 untuk bulan lalu.
+- Peran *Operator Posyandu Desa/Kelurahan*: satu akun tiap desa, hanya membuka menu Posyandu. Dibuat lewat *Akun wilayah sekaligus*.
+- *Data saya* pada portal anggota: usulan perubahan nomor WhatsApp, alamat, pendidikan, dan pekerjaan, berlaku setelah disetujui operator (*Satlinmas > Usulan perubahan data*).
+- *Operasional > Kelompok rentan* (jumlah per desa, tanpa nama) dengan rekapnya, dan *Pemilu, Pilkada, Pilkades*.
+- Pesan kesalahan isian dalam bahasa Indonesia; sebelumnya sebagian tampil dalam bahasa Inggris.
+
+### Diubah
+- Laporan kegiatan kader baru wajib memilih jenis layanan dan paling sedikit satu kader.
+- Jenis laporan *Dukungan Posyandu* di portal dan WhatsApp menjadi *Kegiatan Posyandu 6 SPM*.
+
 ## 3.0.0-rc.26 (1 Januari 2027)
 
 ### Ditambahkan

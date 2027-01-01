@@ -1,6 +1,6 @@
 # Matriks kesenjangan: proposal terhadap implementasi
 
-Keadaan 1 Januari 2027, versi 3.0.0-rc.26.
+Keadaan 1 Januari 2027, versi 3.0.0-rc.27.
 
 - **Selesai, diuji**: ada di aplikasi dan dijalankan oleh tes otomatis atau uji peramban dengan data sintetis.
 - **Sebagian**: bagian yang kurang disebut di kolom terakhir.
@@ -14,7 +14,7 @@ Semua modul masih memerlukan UAT oleh pengguna sebenarnya.
 | 2 | Anggota dan KTA | Data dasar, kartu draf | Foto, riwayat, mutasi, impor dan ekspor Excel, KTA bernomor, cetak, pencabutan, QR status | Sebagian | Desain dan pengesahan KTA resmi |
 | 3 | Kegiatan | Register web | Laporan dari semua kanal, peserta, bukti, revisi | Selesai, diuji | |
 | 4 | Poskamling | Register, GeoJSON | Koordinat, peta, kondisi, jadwal ronda, laporan kondisi terkait | Selesai, diuji | |
-| 5 | Dukungan Posyandu | Register | Daftar Posyandu dan dukungan enam bidang SPM | Selesai, diuji | Rubrik layanan resmi |
+| 5 | Posyandu 6 SPM Bidang Trantibumlinmas | Register | Kader per desa, laporan kegiatan, pengembangan kapasitas, rekap bulanan, impor, pengingat, akun khusus tiap desa | Selesai, diuji | Format laporan resmi dinas |
 | 6 | IPM Satlinmas | 28 indikator | Penilaian tanpa label tahun dengan arsip, bobot dan target yang dapat diubah; calon bukti dari laporan; perkiraan menurut rumus dan bobot paparan Kemendagri | Sebagian | Skala Likert (k) dan rubrik resmi; pengesahan nilai |
 | 7 | Peningkatan kapasitas | Register | Peserta, sertifikat, peta pemerataan pelatihan | Selesai, diuji | |
 | 8 | Sarana prasarana | Register | Kategori, kondisi, laporan kerusakan terkait, distribusi, mutasi antardesa, persediaan per desa | Selesai, diuji | |
@@ -39,6 +39,7 @@ Semua modul masih memerlukan UAT oleh pengguna sebenarnya.
 | Penertiban Perda dan Perkada | Selesai, diuji | Penyesuaian dengan Perda dan SOP Tanah Bumbu; hari libur nasional |
 | Capaian layanan Trantibum | Selesai, diuji | Rumus SPM resmi |
 | Akun wilayah sekaligus dan kesiapan peluncuran | Selesai, diuji | |
+| Diadopsi dari SIM Linmas Kemendagri: kelompok rentan, laporan pemilihan, pembaruan data mandiri | Selesai, diuji | Modul belajar dengan penilaian: perlu bahan resmi. Tidak tersambung ke SIM Linmas: perlu izin Kemendagri |
 
 ## Smart Reporting (proposal 4.1 sampai 4.3)
 

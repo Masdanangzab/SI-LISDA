@@ -39,6 +39,7 @@ Laporkan langsung kepada administrator aplikasi atau tim keamanan Diskominfo, bu
 | Mengisi IPM / memverifikasi IPM | Admin dan kabupaten / verifikator |
 | Menyetujui bobot indeks | Admin, pimpinan |
 | Portal anggota | Anggota, hanya data miliknya |
+| Menu Posyandu saja | Operator Posyandu, hanya desanya |
 
 Kecamatan hanya menjangkau desanya; desa dan kepala pelaksana hanya wilayahnya sendiri.
 
