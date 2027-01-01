@@ -88,7 +88,7 @@ class DemoSeeder extends Seeder
         foreach ($villages->take(14) as $i => $v) {
             $id = $make('kapasitas', $v, 'Pelatihan contoh '.($i + 1), ['jenis' => ['pelatihan', 'bimtek', 'simulasi_bencana', 'pertolongan_pertama'][$i % 4], 'peserta' => 12, 'penyelenggara' => 'Penyelenggara contoh', 'hasil' => 'Peserta mengikuti materi.']);
             foreach (array_slice($members[$v->id], 0, 4) as $m) {
-                DB::table('silisda_participants')->insert(['record_id' => $id, 'member_id' => $m, 'presence' => 'hadir', 'competency' => 'Kompetensi contoh', 'created_at' => now(), 'updated_at' => now()]);
+                DB::table('silisda_participants')->insert(['record_id' => $id, 'member_id' => $m, 'presence' => 'hadir', 'competency' => 'Kompetensi contoh', 'score_before' => $s = mt_rand(40, 70), 'score_after' => $s + mt_rand(5, 25), 'created_at' => now(), 'updated_at' => now()]);
             }
             $make('sarpras', $v, 'Barang contoh '.($i + 1), ['kategori' => ['rompi', 'senter', 'helm', 'alat_komunikasi'][$i % 4], 'jenis' => 'Perlengkapan contoh', 'jumlah' => mt_rand(4, 30), 'kondisi' => ['baik', 'baik', 'rusak_ringan'][$i % 3], 'sumber' => 'pengadaan']);
             DB::table('silisda_posyandu')->insert(['village_id' => $v->id, 'name' => 'Posyandu Contoh '.($i + 1), 'address' => 'Alamat contoh', ...array_intersect_key($this->point(), ['lat' => 1, 'lon' => 1]), 'active' => true, 'created_at' => now(), 'updated_at' => now()]);
@@ -129,6 +129,13 @@ class DemoSeeder extends Seeder
         }
         foreach (['activities' => 200, 'training' => 20, 'active' => 250] as $k => $t) {
             DB::table('silisda_targets')->insert(['year' => now()->year, 'metric' => $k, 'target' => $t, 'basis' => 'Sasaran contoh, bukan target resmi', 'created_by' => $users['admin']->id, 'created_at' => now(), 'updated_at' => now()]);
+        }
+        $asset = DB::table('silisda_records')->where('module', 'sarpras')->where('verify_status', 'terverifikasi')->where('village_id', '<>', $home->id)->orderBy('id')->first();
+        if ($asset) {
+            DB::table('silisda_asset_moves')->insert(['record_id' => $asset->id, 'kind' => 'mutasi', 'quantity' => 2, 'moved_on' => now()->subDays(3)->toDateString(), 'to_village_id' => $home->id, 'note' => 'Mutasi contoh', 'created_by' => $users['kabupaten']->id, 'created_at' => now(), 'updated_at' => now()]);
+        }
+        foreach ($users as $u) {
+            DB::table('silisda_surveys')->insert(['user_id' => $u->id, 'period' => \App\Http\Controllers\EvaluationController::period(), 'role' => $u->role, 'ease' => mt_rand(3, 5), 'speed' => mt_rand(3, 5), 'clarity' => mt_rand(2, 5), 'benefit' => mt_rand(3, 5), 'comment' => null, 'created_at' => now(), 'updated_at' => now()]);
         }
         Auth::logout();
         $this->command?->call('silisda:refresh-alerts');

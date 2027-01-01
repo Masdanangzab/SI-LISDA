@@ -34,6 +34,30 @@ final class Ipm2026
         return ['groups'=>$groups,'score'=>round($total,2),'answered'=>$answered,'supported'=>$supported];
     }
 
+    /**
+     * Rumus 1 paparan Kemendagri: jumlah (WD x WV x S / k). Dikalikan 100 agar sebanding dengan target 75 sampai 85;
+     * pengali ini simpulan dari contoh dan target, tidak tertulis pada rumus. Null sampai k dan 28 nilai lengkap.
+     */
+    public static function estimate(array $instrument, array $scores, ?int $k): ?float
+    {
+        if (!$k) return null;
+        $sum=0.0;
+        foreach ($instrument['kelompok'] as $g) {
+            foreach ($g['indikator'] as $code=>$i) {
+                if (!isset($scores[$code])) return null;
+                $sum += ($g['bobot']/1000)*($i[0]/1000)*((float)$scores[$code]/$k);
+            }
+        }
+        // Bobot indikator A dan D pada sumber berjumlah 1,001 sehingga nilai penuh sedikit melewati 100.
+        return round(min(100, $sum*100),2);
+    }
+
+    /** Kriteria ini tercantum untuk indeks gabungan Trantibumlinmas, bukan khusus IPM Satlinmas. */
+    public static function category(float $value): string
+    {
+        return $value<30 ? 'Buruk' : ($value<=60 ? 'Cukup Baik' : ($value<=80 ? 'Baik' : 'Sangat Baik'));
+    }
+
     public static function missing(array $instrument, array $answers, array $evidenceCounts): array
     {
         $missing=[];

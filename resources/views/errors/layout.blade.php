@@ -1,0 +1,4 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>@yield('title') - SI-LISDA</title>
+<style>:root{color-scheme:light dark}body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.6 system-ui,"Segoe UI",sans-serif;background:#f4f6f8;color:#17212b}main{max-width:34rem;padding:2rem}h1{margin:.2rem 0;font-size:1.6rem;text-wrap:balance}p{margin:.6rem 0}.code{color:#56636f;margin:0}a{color:#14532d;font-weight:600}@media(prefers-color-scheme:dark){body{background:#10161c;color:#e8edf1}.code{color:#a3b0bc}a{color:#86d6a3}}</style></head>
+<body><main><p class="code">Kode @yield('code')</p><h1>@yield('title')</h1><p>@yield('text')</p><p><a href="/">Kembali ke halaman awal</a></p></main></body></html>

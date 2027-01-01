@@ -2,7 +2,7 @@
 
 Sistem Informasi Satlinmas Satu Data, Satpol PP dan Damkar Kabupaten Tanah Bumbu.
 
-Versi **3.0.0-rc.23**. Status: **Release Candidate (Staging Ready)**, belum untuk produksi. Syarat yang tersisa ada di [PRODUCTION_READINESS](docs/PRODUCTION_READINESS.md).
+Versi **3.0.0-rc.24**. Status: **Release Candidate (Staging Ready)**, belum untuk produksi. Syarat yang tersisa ada di [PRODUCTION_READINESS](docs/PRODUCTION_READINESS.md).
 
 Laporan dari web, portal anggota, WhatsApp, API, dan aduan masyarakat masuk ke satu tabel yang sama, diperiksa petugas berwenang, lalu dihitung di dashboard, peta, dan rekap. Angka capaian hanya memakai laporan terverifikasi.
 

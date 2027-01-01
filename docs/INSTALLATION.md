@@ -30,21 +30,11 @@ Node.js tidak diperlukan. Periksa server dengan `php ops/preflight.php`.
 
 Untuk produksi, atur juga `APP_ENV=production`, `APP_DEBUG=false`, `SESSION_SECURE_COOKIE=true`, dan `SILISDA_MFA_ROLES=admin,kabupaten,verifikator`, lalu jalankan `php artisan optimize`.
 
-## Windows (komputer pengembang)
+## Windows: melihat aplikasi di localhost
 
-1. Pasang PHP 8.3+, Composer, dan MySQL 8.4 atau MariaDB 11.4. Laragon menyediakan paketnya.
-2. Aktifkan ekstensi di `php.ini`: `curl, fileinfo, gd, intl, mbstring, openssl, pdo_mysql, pdo_sqlite, zip`.
-3. Di PowerShell, pada folder proyek:
-   ```powershell
-   composer install
-   copy .env.example .env
-   php artisan key:generate
-   php artisan migrate --seed
-   php artisan serve
-   ```
-4. Buka jendela kedua untuk `php artisan queue:work` dan jendela ketiga untuk `php artisan schedule:work`.
+Gunakan ZIP **localhost-windows**. Ekstrak ke `C:\SI-LISDA`, klik dua kali `BUKA-SI-LISDA.bat`, ketik `1` untuk data contoh, lalu masuk dengan akun yang tampil. MySQL, Composer, dan Laragon tidak diperlukan. Petunjuk lengkap: [BACA-DULU](../localhost/BACA-DULU.txt).
 
-Langkah Windows **belum diuji** pada komputer Windows sungguhan.
+Peluncur memakai SQLite, hanya mendengarkan di `127.0.0.1`, dan menjalankan antrean langsung saat laporan dikirim. Paket dibuat dengan `ops/package.sh localhost KELUARAN.zip php-windows.zip`.
 
 ## Linux atau VPS (Ubuntu)
 
@@ -103,14 +93,7 @@ Penjadwal, `sudo crontab -u www-data -e`:
 
 ## Hosting bersama (cPanel)
 
-Hanya gunakan hosting yang menyediakan PHP 8.3+, SSH, cron, dan pengaturan document root.
-
-1. Simpan proyek di luar `public_html`, misalnya `~/si-lisda`, lalu arahkan document root domain ke `~/si-lisda/public`.
-2. Jalankan langkah 1 sampai 6 melalui SSH.
-3. Tambahkan cron tiap menit: `php ~/si-lisda/artisan schedule:run`.
-4. Karena proses permanen biasanya dilarang, tambahkan cron tiap menit kedua: `php ~/si-lisda/artisan queue:work --stop-when-empty --max-time=50`.
-
-Jangan memindahkan isi proyek ke `public_html`; bukti dan `.env` dapat terbuka untuk umum. Untuk data pribadi anggota, server yang dikelola Diskominfo lebih sesuai daripada hosting bersama. Langkah ini **belum diuji** pada penyedia hosting tertentu.
+Ikuti [HOSTING](HOSTING.md).
 
 ## Pemeriksaan setelah instalasi
 

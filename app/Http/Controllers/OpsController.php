@@ -149,7 +149,10 @@ class OpsController extends Controller
             ->groupBy('villages.id', 'villages.name', 'districts.name')->orderBy('districts.name')->orderBy('villages.name')->get(['villages.name', 'districts.name as district', DB::raw('count(members.id) as members'), DB::raw('count(t.member_id) as trained')]);
         $themes = Access::scoped('silisda_records')->where('module', 'kapasitas')->whereNull('archived_at')->where('verify_status', 'terverifikasi')->select('details->jenis as jenis', DB::raw('count(*) as n'))->groupBy('details->jenis')->pluck('n', 'jenis');
 
-        return view('ops.training', compact('rows', 'themes'));
+        $scores = Access::scoped('silisda_records')->join('silisda_participants', 'record_id', '=', 'silisda_records.id')->where('module', 'kapasitas')->whereNull('archived_at')->where('verify_status', 'terverifikasi')->whereNotNull('score_after')
+            ->first([DB::raw('count(*) as n'), DB::raw('avg(score_before) as sebelum'), DB::raw('avg(score_after) as sesudah')]);
+
+        return view('ops.training', compact('rows', 'themes', 'scores'));
     }
 
     public function assignmentLetter(int $id)

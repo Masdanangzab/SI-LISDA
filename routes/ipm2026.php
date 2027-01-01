@@ -12,6 +12,7 @@ Route::prefix('ipm/2026')->name('silisda.ipm.')->middleware(['auth','can:view-ip
         Route::post('/evidence/{code}',[Ipm::class,'upload'])->name('upload');
         Route::post('/evidence/{code}/{id}/replace',[Ipm::class,'replace'])->whereNumber('id')->name('replace');
         Route::post('/center/{code}',[Ipm::class,'attachCenter'])->name('center');
+        Route::post('/scale',[Ipm::class,'scale'])->name('scale');
         Route::post('/submit',[Ipm::class,'submit'])->name('submit');
     });
     Route::post('/review',[Ipm::class,'review'])->middleware('can:verify-ipm')->name('review');

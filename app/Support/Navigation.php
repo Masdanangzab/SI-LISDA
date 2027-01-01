@@ -13,7 +13,7 @@ final class Navigation
         if (Gate::allows('member-portal')) {
             return self::build(['Portal anggota' => [
                 ['Beranda', 'home', 'portal.home', [], ['portal.home', 'portal.report']], ['Kirim laporan', 'send', 'portal.form'],
-                ['Notifikasi', 'bell', 'notifications'], ['Akun', 'user', 'account'],
+                ['Notifikasi', 'bell', 'notifications'], ['Survei kepuasan', 'check', 'survey'], ['Akun', 'user', 'account'],
             ]]);
         }
 
@@ -32,7 +32,7 @@ final class Navigation
                 $m('kegiatan', 'Kegiatan', 'activity'), $m('poskamling', 'Poskamling', 'post'), $m('lapangan', 'Laporan lapangan', 'pin'),
                 ['Daftar Posyandu', 'heart', 'ops.posyandu'], $m('posyandu', 'Dukungan Posyandu', 'heart'),
                 $m('kapasitas', 'Peningkatan kapasitas', 'award'), ['Pemerataan pelatihan', 'chart', 'ops.training'],
-                $m('sarpras', 'Sarana prasarana', 'box'), $m('kebijakan', 'Kebijakan dan evaluasi', 'file'), $m('anggaran', 'Anggaran', 'money'),
+                $m('sarpras', 'Sarana prasarana', 'box'), ['Persediaan sarana', 'chart', 'ops.stock'], $m('kebijakan', 'Kebijakan dan evaluasi', 'file'), $m('anggaran', 'Anggaran', 'money'),
             ],
             'Aduan dan darurat' => [
                 $m('aduan', 'Aduan gangguan', 'alert'), ['Moderasi aduan publik', 'inbox', 'ultimate.queue', [], [], 'manage-silisda'],
@@ -41,11 +41,11 @@ final class Navigation
             'Evaluasi' => [
                 ['Rekap laporan', 'file', 'recap'], ['Rekap pemantauan', 'chart', 'ultimate.command'], ['IPM Satlinmas', 'award', 'silisda.ipm.index', [], [], 'view-ipm'], ['Calon bukti IPM', 'file', 'ultimate.candidates'],
                 ['Indeks keaktifan', 'chart', 'v3.iks'], ['Data dasar indeks', 'chart', 'ultimate.iks'], ['Bobot indeks', 'settings', 'index.config', [], [], 'view-ipm'],
-                ['Pusat bukti', 'box', 'ultimate.documents', [], [], 'view-evidence'], ['Sasaran kinerja', 'activity', 'performance', [], [], 'view-ipm'], ['Evaluasi inovasi', 'activity', 'ultimate.innovation', [], [], 'view-ipm'], ['Asisten analisis', 'spark', 'ultimate.assistant'],
+                ['Pusat bukti', 'box', 'ultimate.documents', [], [], 'view-evidence'], ['Sasaran kinerja', 'activity', 'performance', [], [], 'view-ipm'], ['Evaluasi inovasi', 'activity', 'ultimate.innovation', [], [], 'view-ipm'], ['Hasil survei', 'chart', 'survey.result', [], [], 'view-ipm'], ['Asisten analisis', 'spark', 'ultimate.assistant'],
             ],
             'Administrasi' => [
                 ['Wilayah dan akun', 'settings', 'admin', [], ['admin', 'admin.*'], 'manage-silisda'], ['WhatsApp', 'chat', 'whatsapp', [], [], 'manage-silisda'], ['Token API', 'key', 'tokens', [], [], 'manage-silisda'],
-                ['AI rekomendasi', 'spark', 'v3.ai', [], ['v3.ai', 'v3.ai.run'], 'manage-silisda'], ['Log audit', 'shield', 'audit', [], [], 'view-audit'], ['Akun saya', 'user', 'account'],
+                ['AI rekomendasi', 'spark', 'v3.ai', [], ['v3.ai', 'v3.ai.run'], 'manage-silisda'], ['Log audit', 'shield', 'audit', [], [], 'view-audit'], ['Survei kepuasan', 'check', 'survey'], ['Akun saya', 'user', 'account'],
             ],
         ]);
     }

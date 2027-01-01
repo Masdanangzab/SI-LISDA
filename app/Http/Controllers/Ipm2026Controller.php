@@ -47,22 +47,37 @@ class Ipm2026Controller extends Controller
         $report=$this->report(); $instrument=$this->instrument($report);
         [$answers,$evidence,$values,$counts]=$this->data($report);
         $summary=Ipm2026::readiness($instrument,$values,$counts);
+        $scores=$answers->pluck('likert','indicator')->filter(fn($v)=>$v!==null)->all();
+        $estimate=Ipm2026::estimate($instrument,$scores,$report->likert_max);
         $audit=DB::table('silisda_ipm_audit')->where('report_id',$report->id)->orderByDesc('id')->limit(30)->get();
         $center=DB::table('silisda_documents')->where('year',2026)->where('status','accepted')->whereNotNull('indicator')->orderBy('title')->get(['id','title','indicator'])->groupBy('indicator');
-        return view('ipm.final2026',compact('report','instrument','answers','evidence','summary','audit','center'));
+        return view('ipm.final2026',compact('report','instrument','answers','evidence','summary','audit','center','scores','estimate'));
     }
     public function save(Request $req,string $code) {
-        $v=$req->validate(['answer'=>'required|in:ada,tidak_ada','frequency'=>'nullable|integer|min:0|max:1000000','notes'=>'nullable|string|max:2000']);
+        $v=$req->validate(['answer'=>'required|in:ada,tidak_ada','frequency'=>'nullable|integer|min:0|max:1000000','notes'=>'nullable|string|max:2000','likert'=>'nullable|decimal:0,2|min:0']);
         DB::transaction(function() use($req,$code,$v) {
             $r=$this->report(true); $this->editable($r); $this->code($r,$code);
+            $likert=$v['likert']??null;
+            if($likert!==null && (!$r->likert_max || (float)$likert>$r->likert_max)) throw ValidationException::withMessages(['likert'=>$r->likert_max?'Nilai skala paling tinggi '.$r->likert_max.'.':'Tetapkan skala Likert terlebih dahulu.']);
             $old=DB::table('silisda_ipm_answers')->where('report_id',$r->id)->where('indicator',$code)->first();
-            $data=['answer'=>$v['answer'],'frequency'=>$v['answer']==='ada'?($v['frequency']??null):null,'notes'=>$v['notes']??null,'updated_at'=>now()];
+            $data=['answer'=>$v['answer'],'frequency'=>$v['answer']==='ada'?($v['frequency']??null):null,'notes'=>$v['notes']??null,'likert'=>$likert,'updated_at'=>now()];
             $keys=['report_id'=>$r->id,'indicator'=>$code];
             if ($old) DB::table('silisda_ipm_answers')->where($keys)->update($data);
             else DB::table('silisda_ipm_answers')->insert($keys+$data+['created_at'=>now()]);
-            $this->audit($req,$r,'answer_saved',['indicator'=>$code,'before'=>$old?['answer'=>$old->answer,'frequency'=>$old->frequency]:null,'after'=>['answer'=>$data['answer'],'frequency'=>$data['frequency']]]);
+            $this->audit($req,$r,'answer_saved',['indicator'=>$code,'before'=>$old?['answer'=>$old->answer,'frequency'=>$old->frequency,'likert'=>$old->likert]:null,'after'=>['answer'=>$data['answer'],'frequency'=>$data['frequency'],'likert'=>$data['likert']]]);
         });
         return redirect()->route('silisda.ipm.index')->with('ok','Jawaban '.$code.' tersimpan.');
+    }
+    /** k tidak tercantum pada paparan, jadi petugas wajib menyebut dokumen yang menjadi dasarnya. */
+    public function scale(Request $req) {
+        $v=$req->validate(['likert_max'=>'required|integer|between:2,10','likert_source'=>'required|string|min:5|max:250']);
+        DB::transaction(function() use($req,$v) {
+            $r=$this->report(true); $this->editable($r);
+            if(DB::table('silisda_ipm_answers')->where('report_id',$r->id)->where('likert','>',$v['likert_max'])->exists()) throw ValidationException::withMessages(['likert_max'=>'Ada nilai indikator yang lebih tinggi daripada skala ini. Perbaiki nilainya dahulu.']);
+            DB::table('silisda_ipm_reports')->where('id',$r->id)->update($v+['updated_at'=>now()]);
+            $this->audit($req,$r,'scale_saved',['before'=>$r->likert_max,'after'=>(int)$v['likert_max'],'source'=>$v['likert_source']]);
+        });
+        return redirect()->route('silisda.ipm.index')->with('ok','Skala Likert tersimpan.');
     }
     public function upload(Request $req,string $code, ?int $replaceId=null) {
         $req->validate(['evidence'=>'required|file|mimes:pdf,jpg,jpeg,png|max:10240','reason'=>$replaceId===null?'nullable|string|max:500':'required|string|min:10|max:500']);
@@ -145,9 +160,9 @@ class Ipm2026Controller extends Controller
         $r=$this->report(); $instrument=$this->instrument($r); [$answers,$evidence]=$this->data($r);
         return response()->streamDownload(function() use($r,$instrument,$answers,$evidence) {
             $f=fopen('php://output','w'); fwrite($f,"\xEF\xBB\xBF");
-            fputcsv($f,['Tahun','Status internal','Kode','Indikator','Bobot subdimensi','Bobot indikator','Jawaban internal','Frekuensi','Jumlah bukti'],',','"','');
+            fputcsv($f,['Tahun','Status internal','Kode','Indikator','Bobot subdimensi','Bobot indikator','Jawaban internal','Frekuensi','Jumlah bukti','Nilai rerata Likert','Skala Likert (k)'],',','"','');
             foreach ($instrument['kelompok'] as $g) foreach ($g['indikator'] as $code=>$i) {
-                $a=$answers->get($code); fputcsv($f,[2026,$r->status,$code,$i[1],$g['bobot']/1000,$i[0]/1000,$a->answer??'', $a->frequency??'', $evidence->get($code,collect())->count()],',','"','');
+                $a=$answers->get($code); fputcsv($f,[2026,$r->status,$code,$i[1],$g['bobot']/1000,$i[0]/1000,$a->answer??'', $a->frequency??'', $evidence->get($code,collect())->count(),$a->likert??'',$r->likert_max??''],',','"','');
             }
             fclose($f);
         },'ipm-silisda-2026.csv',['Content-Type'=>'text/csv; charset=UTF-8','Cache-Control'=>'private, no-store']);

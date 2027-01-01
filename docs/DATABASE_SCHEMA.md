@@ -1,6 +1,6 @@
 # Skema Basis Data
 
-Dibuat otomatis dari basis data MySQL 8.4 hasil `php artisan migrate` (50 tabel, 78 relasi). Buat ulang dengan `ops/schema-doc.py` setelah migrasi baru.
+Dibuat otomatis dari basis data MySQL 8.4 hasil `php artisan migrate` (51 tabel, 79 relasi). Buat ulang dengan `ops/schema-doc.py` setelah migrasi baru.
 
 ## Diagram relasi inti
 
@@ -115,6 +115,7 @@ erDiagram
 | `silisda_schedules` | `posyandu_id` | `silisda_posyandu.id` |
 | `silisda_schedules` | `record_id` | `silisda_records.id` |
 | `silisda_schedules` | `village_id` | `villages.id` |
+| `silisda_surveys` | `user_id` | `users.id` |
 | `silisda_targets` | `created_by` | `users.id` |
 | `silisda_team_members` | `member_id` | `members.id` |
 | `silisda_team_members` | `team_id` | `silisda_teams.id` |
@@ -286,6 +287,8 @@ Anggota. NIK, alamat, dan nomor HP terenkripsi; `nik_hash` dan `phone_hash` adal
 | `updated_at` | timestamp | ya |  |
 
 ### `silisda_asset_moves`
+
+Distribusi, mutasi, pemeliharaan, dan kebutuhan sarana.
 
 | Kolom | Tipe | Boleh kosong | Kunci |
 |---|---|---|---|
@@ -474,6 +477,7 @@ Usulan dan persetujuan bobot indeks keaktifan.
 | `notes` | text | ya |  |
 | `created_at` | timestamp | ya |  |
 | `updated_at` | timestamp | ya |  |
+| `likert` | decimal(5,2) | ya |  |
 
 ### `silisda_ipm_audit`
 
@@ -517,6 +521,8 @@ Usulan dan persetujuan bobot indeks keaktifan.
 | `submitted_by` | varchar(191) | ya |  |
 | `created_at` | timestamp | ya |  |
 | `updated_at` | timestamp | ya |  |
+| `likert_max` | tinyint unsigned | ya |  |
+| `likert_source` | varchar(250) | ya |  |
 
 ### `silisda_member_events`
 
@@ -567,6 +573,9 @@ Riwayat keanggotaan dan penempatan.
 | `valid_until` | date | ya |  |
 | `created_at` | timestamp | ya |  |
 | `updated_at` | timestamp | ya |  |
+| `score_before` | tinyint unsigned | ya |  |
+| `score_after` | tinyint unsigned | ya |  |
+| `evaluation_note` | varchar(300) | ya |  |
 
 ### `silisda_positions`
 
@@ -720,6 +729,24 @@ Penghitung nomor laporan, kartu, dan registrasi.
 |---|---|---|---|
 | `name` | varchar(40) | tidak | PRI |
 | `value` | bigint unsigned | tidak |  |
+
+### `silisda_surveys`
+
+Survei kepuasan internal; satu jawaban per akun per triwulan.
+
+| Kolom | Tipe | Boleh kosong | Kunci |
+|---|---|---|---|
+| `id` | bigint unsigned | tidak | PRI |
+| `user_id` | bigint unsigned | tidak | MUL |
+| `period` | char(7) | tidak | MUL |
+| `role` | varchar(20) | tidak |  |
+| `ease` | tinyint unsigned | tidak |  |
+| `speed` | tinyint unsigned | tidak |  |
+| `clarity` | tinyint unsigned | tidak |  |
+| `benefit` | tinyint unsigned | tidak |  |
+| `comment` | varchar(500) | ya |  |
+| `created_at` | timestamp | ya |  |
+| `updated_at` | timestamp | ya |  |
 
 ### `silisda_targets`
 

@@ -19,3 +19,11 @@ check(Ipm2026::readiness($i,$no,$files)['score']===0.0,'Bukti lama pada jawaban 
 $onlyC=array_filter($yes,fn($code)=>str_starts_with($code,'C'),ARRAY_FILTER_USE_KEY);
 check(Ipm2026::readiness($i,$onlyC,$files)['score']===60.8,'Kontribusi kelompok C 60,8%');
 check($i['formula_tervalidasi']===false,'Nilai resmi tidak diaktifkan');
+$full=array_fill_keys($codes,4);
+check(Ipm2026::estimate($i,$full,null)===null,'Tanpa k tidak ada perkiraan');
+check(Ipm2026::estimate($i,array_slice($full,1),5)===null,'Nilai belum lengkap tidak dihitung');
+check(Ipm2026::estimate($i,$full,5)===80.02,'Semua 4 dari 5 menghasilkan 80,02 sesuai bobot sumber');
+check(Ipm2026::estimate($i,array_fill_keys($codes,5),5)===100.0,'Nilai penuh dibatasi 100');
+$c=array_replace(array_fill_keys($codes,0),['C2'=>5]);
+check(Ipm2026::estimate($i,$c,5)===16.17,'C2 penuh = 0,608 x 0,266');
+check(array_map([Ipm2026::class,'category'],[29.99,30.0,60.0,60.01,80.0,80.01])===['Buruk','Cukup Baik','Cukup Baik','Baik','Baik','Sangat Baik'],'Batas kategori sesuai sumber');

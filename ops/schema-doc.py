@@ -12,7 +12,7 @@ NOTE = {
  'silisda_record_links': 'Menampilkan satu laporan pada beberapa menu tanpa menyalin baris.', 'silisda_record_members': 'Anggota yang terlibat dalam laporan.',
  'silisda_record_revisions': 'Riwayat pembuatan, perubahan, verifikasi, dan tindak lanjut.', 'silisda_sequences': 'Penghitung nomor laporan, kartu, dan registrasi.',
  'members': 'Anggota. NIK, alamat, dan nomor HP terenkripsi; `nik_hash` dan `phone_hash` adalah HMAC untuk mencegah duplikasi.', 'silisda_member_events': 'Riwayat keanggotaan dan penempatan.',
- 'silisda_cards': 'KTA bernomor dengan token QR acak, masa berlaku, dan pencabutan.', 'silisda_documents': 'Pusat bukti: berkas privat, SHA-256, status pemeriksaan, pemusnahan.',
+ 'silisda_surveys': 'Survei kepuasan internal; satu jawaban per akun per triwulan.', 'silisda_asset_moves': 'Distribusi, mutasi, pemeliharaan, dan kebutuhan sarana.', 'silisda_cards': 'KTA bernomor dengan token QR acak, masa berlaku, dan pencabutan.', 'silisda_documents': 'Pusat bukti: berkas privat, SHA-256, status pemeriksaan, pemusnahan.',
  'silisda_audit': 'Jejak audit tindakan dan akses data sensitif.', 'silisda_wa_messages': 'Kotak masuk webhook; kunci unik mencegah pemrosesan ganda.', 'silisda_wa_sessions': 'Draf percakapan WhatsApp, isi terenkripsi.',
  'silisda_wa_media': 'Foto WhatsApp dan status unduhannya.', 'silisda_wa_outbox': 'Balasan keluar dengan kunci dedupe.', 'silisda_public_reports': 'Aduan masyarakat sebelum moderasi, terenkripsi.',
  'districts': 'Kecamatan.', 'villages': 'Desa/kelurahan beserta kode wilayah.', 'silisda_posyandu': 'Daftar Posyandu.', 'silisda_index_configs': 'Usulan dan persetujuan bobot indeks keaktifan.'}

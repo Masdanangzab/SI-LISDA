@@ -1,0 +1,10 @@
+# Pengaman bila domain hosting terlanjur diarahkan ke folder proyek: semua permintaan dialihkan ke public/,
+# sehingga .env, basis data, dan bukti tidak dapat dibuka. Sebaiknya domain tetap diarahkan ke public/.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>

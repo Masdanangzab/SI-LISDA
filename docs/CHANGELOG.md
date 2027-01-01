@@ -1,5 +1,20 @@
 # Catatan perubahan
 
+## 3.0.0-rc.24 (1 Januari 2027)
+
+### Ditambahkan
+- Paket localhost Windows: `BUKA-SI-LISDA.bat` menyiapkan SQLite, akun, dan data contoh, lalu membuka peramban.
+- Paket hosting dan panduan [HOSTING](HOSTING.md); `.htaccess` di akar proyek mengalihkan semua permintaan ke `public/`.
+- Persediaan sarana per desa dari catatan, distribusi, dan mutasi antardesa.
+- Nilai awal dan akhir peserta pelatihan beserta rata-ratanya.
+- Survei kepuasan internal per triwulan; hasil tampil setelah 5 responden dan tanpa nama.
+- Halaman galat berbahasa Indonesia.
+- Perkiraan IPM menurut rumus dan bobot paparan Kemendagri. Bobot Pemberdayaan memakai 0,204 karena 0,024 di halaman lain tidak membuat jumlah bobot 1,000. Nilai k harus diisi dari petunjuk resmi.
+
+### Diperbaiki
+- Nomor telepon anggota dari RC22 tidak dikenali WhatsApp sampai datanya disimpan ulang.
+- Unduhan Excel gagal dengan kode 500 di Windows.
+
 ## 3.0.0-rc.23 (1 Januari 2027)
 
 Dasar: RC22 + WA01 + WA02. Seluruh menu RC22 dipertahankan.

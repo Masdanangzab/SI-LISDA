@@ -1,14 +1,14 @@
 # Laporan pengujian
 
-1 Januari 2027, versi 3.0.0-rc.23. PHP 8.3.6, MySQL 8.4.13, MariaDB 11.4.14, SQLite, Chromium. Semua data sintetis. Kontainer uji 4 inti dan 15 GB memori, bukan server produksi.
+1 Januari 2027, versi 3.0.0-rc.24. PHP 8.3.6, MySQL 8.4.13, MariaDB 11.4.14, SQLite, Chromium. Semua data sintetis. Kontainer uji 4 inti dan 15 GB memori, bukan server produksi.
 
 ## Tes otomatis
 
 | Basis data | Tes | Lulus | Dilewati | Gagal | Pemeriksaan |
 |---|---|---|---|---|---|
-| SQLite | 74 | 74 | 0 | 0 | 637 |
-| MySQL 8.4.13 | 74 | 73 | 1 | 0 | 628 |
-| MariaDB 11.4.14 | 74 | 73 | 1 | 0 | 628 |
+| SQLite | 79 | 79 | 0 | 0 | 757 |
+| MySQL 8.4.13 | 79 | 78 | 1 | 0 | 748 |
+| MariaDB 11.4.14 | 79 | 78 | 1 | 0 | 748 |
 
 Yang dilewati adalah `NikMigrationTest`, yang hanya dirancang untuk SQLite. Sebagai pembanding, RC22 asli meluluskan 18 dari 26 tes.
 
@@ -18,11 +18,31 @@ Ulangi: `vendor/bin/phpunit`, dengan variabel `DB_*` untuk MySQL atau MariaDB.
 
 Pemasangan bersih dari ZIP pada MySQL kosong: `composer install`, migrasi, data contoh, dan `optimize` berhasil; login menjawab 200, `/.env` dan `/storage/` tidak dapat dibuka.
 
+## Paket localhost Windows
+
+Diuji dengan PHP 8.3.38 resmi untuk Windows di Wine 9. **Windows 10 atau 11 yang sebenarnya belum diuji.**
+
+| Uji | Hasil |
+|---|---|
+| Klik dua kali `BUKA-SI-LISDA.bat`, data contoh, di folder bernama `Uji (Dua) & Spasi` | Siap dalam 11 detik |
+| Visual C++ Redistributable belum terpasang | Pesan dan tautan unduhan resmi muncul |
+| 58 halaman pada empat tampilan; laporan dengan foto dan GPS, verifikasi, unduhan PDF dan Excel | Berhasil. Unduhan Excel semula gagal di Windows dan sudah diperbaiki |
+| Peluncur pengunduh PHP (cadangan bila folder `php` hilang) | Unduhan dan sidik jari benar; ekstraksi di Windows belum diuji |
+| Folder berisi `.env` server | Ditolak, file tidak diubah |
+
+## Paket hosting
+
+Dipasang mengikuti [HOSTING](HOSTING.md) di Apache 2.4, PHP 8.3, dan MySQL 8.4 dengan HTTPS. Login admin berhasil dan halaman lain terkunci sampai verifikasi dua langkah aktif. `/.env`, log, `vendor`, dan `composer.json` menjawab 404, juga bila domain keliru diarahkan ke akar proyek. Penyedia hosting yang sebenarnya belum diuji.
+
+## Pemindahan data RC22
+
+`UpgradeFromRc22Test` membuat skema RC22 berisi data sintetis lalu menaikkannya di SQLite, MySQL, dan MariaDB. Jumlah baris, rincian laporan, NIK, dan hubungan bukti tetap utuh.
+
 ## Peramban
 
 | Uji | Hasil |
 |---|---|
-| 55 halaman pada desktop 1440, tablet 820, ponsel 375, dan mode gelap | Tidak ada galat JavaScript, luapan mendatar, isian tanpa label, atau ID ganda |
+| 58 halaman pada desktop 1440, tablet 820, ponsel 375, dan mode gelap | Tidak ada galat JavaScript, luapan mendatar, isian tanpa label, atau ID ganda |
 | Laporan saat luring, dari formulir dan halaman luring | Masing-masing tepat satu laporan di server setelah daring |
 | Isi cache peramban | Hanya berkas statis |
 | PDF rekap, laporan, surat tugas, dan KTA | Terbentuk dan diperiksa secara visual |
@@ -66,8 +86,8 @@ Halaman lain yang diukur di bawah 350 ms. Daya tampung banyak pengguna di server
 | AI eksternal | TERHAMBAT: kunci dan persetujuan |
 | GPS dan PWA di ponsel sungguhan, Safari, Firefox | BELUM DIUJI |
 | Pembaca layar | BELUM DIUJI; hanya label dan struktur yang diperiksa |
-| Migrasi basis data RC22 yang berisi data | BELUM DIUJI |
-| Instalasi Windows, hosting bersama, dan VPS | BELUM DIUJI |
+| Komputer Windows 10 atau 11 sungguhan | BELUM DIUJI; hanya Wine |
+| Penyedia hosting dan VPS sungguhan | BELUM DIUJI; hanya Apache di kontainer |
 | GitHub Actions | Lihat tab Actions di repository |
 | Uji penetrasi independen | BELUM DIUJI |
 | UAT pengguna | BELUM DIUJI |

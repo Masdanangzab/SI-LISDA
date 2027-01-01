@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\EvaluationController as Evaluation;
 use App\Http\Controllers\CardController as Card;
 use App\Http\Controllers\DashboardController as Dash;
 use App\Http\Controllers\MapController as Map;
@@ -28,6 +29,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/akun', [Session::class, 'account'])->name('account');
     Route::post('/akun/kata-sandi', [Session::class, 'password'])->middleware('throttle:5,1,web-akun-kata-sandi')->name('account.password');
     Route::post('/akun/verifikasi-dua-langkah', [Session::class, 'mfaEnable'])->middleware('throttle:5,1,web-akun-verifikasi-dua-langkah')->name('account.mfa');
+    Route::get('/survei', [Evaluation::class, 'survey'])->name('survey');
+    Route::post('/survei', [Evaluation::class, 'surveySave'])->middleware('throttle:10,1,web-survei')->name('survey.save');
     Route::get('/notifikasi', [Sys::class, 'notifications'])->name('notifications');
     Route::get('/notifikasi/{id}', [Sys::class, 'openNotification'])->whereNumber('id')->name('notifications.open');
     Route::post('/notifikasi/dibaca', [Sys::class, 'readAll'])->name('notifications.read');
@@ -61,6 +64,7 @@ Route::middleware(['auth', 'can:use-silisda'])->group(function () {
         Route::post('/laporan/{id}/peserta', [Report::class, 'participant'])->whereNumber('id')->name('reports.participant');
         Route::post('/laporan/{id}/peserta/{participant}/hapus', [Report::class, 'removeParticipant'])->whereNumber(['id', 'participant'])->name('reports.participant.remove');
         Route::post('/laporan/{id}/peserta/{participant}/sertifikat', [Report::class, 'certificate'])->whereNumber(['id', 'participant'])->name('reports.certificate');
+        Route::post('/laporan/{id}/peserta/{participant}/nilai', [Evaluation::class, 'trainingScore'])->whereNumber(['id', 'participant'])->name('reports.score');
         Route::post('/laporan/{id}/barang', [Report::class, 'assetMove'])->whereNumber('id')->name('reports.asset');
     });
     Route::get('/rekap', [Recap::class, 'index'])->name('recap');
@@ -115,6 +119,7 @@ Route::middleware(['auth', 'can:use-silisda'])->group(function () {
     Route::get('/posyandu', [Ops::class, 'posyandu'])->name('ops.posyandu');
     Route::get('/jadwal', [Ops::class, 'schedules'])->name('ops.schedules');
     Route::get('/organisasi', [Ops::class, 'organization'])->name('ops.organization');
+    Route::get('/persediaan-sarana', [Evaluation::class, 'stock'])->name('ops.stock');
     Route::get('/pemerataan-pelatihan', [Ops::class, 'training'])->name('ops.training');
     Route::get('/penugasan/{id}/pdf', [Ops::class, 'assignmentLetter'])->whereNumber('id')->middleware('throttle:20,1,web-penugasan-pdf')->name('ops.assignment.pdf');
     Route::middleware('can:edit-silisda')->group(function () {
@@ -126,6 +131,7 @@ Route::middleware(['auth', 'can:use-silisda'])->group(function () {
         Route::post('/organisasi/jabatan', [Ops::class, 'positionSave'])->name('ops.position.save');
         Route::post('/organisasi/jabatan/{id}/akhiri', [Ops::class, 'positionEnd'])->whereNumber('id')->name('ops.position.end');
     });
+    Route::get('/survei/hasil', [Evaluation::class, 'surveyResult'])->middleware('can:view-ipm')->name('survey.result');
     Route::get('/kinerja', [Sys::class, 'performance'])->middleware('can:view-ipm')->name('performance');
 
     Route::get('/indeks/bobot', [Sys::class, 'indexConfig'])->middleware('can:view-ipm')->name('index.config');

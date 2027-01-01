@@ -224,6 +224,18 @@ Diambil 1 Januari 2027 dari aplikasi yang berjalan dengan MySQL dan data sinteti
 
 ![55-aduan-publik](desktop/55-aduan-publik.webp)
 
+### 56-persediaan
+
+![56-persediaan](desktop/56-persediaan.webp)
+
+### 57-survei
+
+![57-survei](desktop/57-survei.webp)
+
+### 58-hasil-survei
+
+![58-hasil-survei](desktop/58-hasil-survei.webp)
+
 ## Ponsel
 
 ### 01-dashboard
@@ -453,3 +465,16 @@ Diambil 1 Januari 2027 dari aplikasi yang berjalan dengan MySQL dan data sinteti
 ### luring-halaman
 
 ![luring-halaman](ponsel/luring-halaman.webp)
+
+### 56-persediaan
+
+![56-persediaan](ponsel/56-persediaan.webp)
+
+### 57-survei
+
+![57-survei](ponsel/57-survei.webp)
+
+### 58-hasil-survei
+
+![58-hasil-survei](ponsel/58-hasil-survei.webp)
+
