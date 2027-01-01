@@ -84,7 +84,7 @@ class RecapController extends Controller
             'sarpras' => [['Nomor', 'Barang', 'Kategori', 'Desa/kelurahan', 'Jumlah', 'Kondisi', 'Dibagikan', 'Dipelihara', 'Kebutuhan'], $this->assets($base)],
             'iks' => [['Desa/kelurahan', 'Kecamatan', 'Periode', 'Rubrik', 'Skor pilot'], DB::table('silisda_iks_reviews')->join('villages', 'villages.id', '=', 'village_id')->join('districts', 'districts.id', '=', 'district_id')->whereIn('village_id', $ids)->where('status', 'accepted')->whereBetween('period', [$from, $to])->orderBy('villages.name')->get(['villages.name', 'districts.name as district', 'period', 'rubric', 'measures'])
                 ->map(fn ($a) => [$a->name, $a->district, substr($a->period, 0, 7), $a->rubric, IksRubric::score(json_decode($a->measures, true) ?? [], IksRubric::weightsFor($a->rubric))])->all()],
-            'ipm' => [['Kode', 'Indikator', 'Jawaban', 'Bukti aktif'], $this->ipm()],
+            'ipm' => [['Kode', 'Indikator', 'Jawaban', 'Bukti aktif'], $this->ipm((int) substr($from, 0, 4))],
         };
 
         return ['period' => $period, 'date' => $v['date'] ?? now()->toDateString(), 'kind' => $kind, 'from' => $from, 'to' => $to, 'head' => $head, 'rows' => $rows, 'title' => 'Laporan '.strtolower(self::PERIODS[$period]).' · '.self::KINDS[$kind],
@@ -141,16 +141,16 @@ class RecapController extends Controller
             })->all();
     }
 
-    private function ipm(): array
+    private function ipm(int $year): array
     {
-        $report = DB::table('silisda_ipm_reports')->where('year', 2026)->first();
+        $report = DB::table('silisda_ipm_reports')->where('year', $year)->first();
         if (! $report) {
             return [];
         }
         $answers = DB::table('silisda_ipm_answers')->where('report_id', $report->id)->pluck('answer', 'indicator');
         $evidence = DB::table('silisda_ipm_evidence')->where('report_id', $report->id)->whereNull('superseded_at')->groupBy('indicator')->select('indicator', DB::raw('count(*) as n'))->pluck('n', 'indicator');
         $rows = [];
-        foreach (\App\Support\Ipm2026::indicators(json_decode($report->instrument_snapshot, true)) as $code => $i) {
+        foreach (\App\Support\Ipm::indicators(json_decode($report->instrument_snapshot, true)) as $code => $i) {
             $rows[] = [$code, $i['label'], self::label($answers[$code] ?? 'belum diisi'), (int) ($evidence[$code] ?? 0)];
         }
 

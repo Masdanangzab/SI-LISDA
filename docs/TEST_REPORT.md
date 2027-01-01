@@ -1,14 +1,14 @@
 # Laporan pengujian
 
-1 Januari 2027, versi 3.0.0-rc.24. PHP 8.3.6, MySQL 8.4.13, MariaDB 11.4.14, SQLite, Chromium. Semua data sintetis. Kontainer uji 4 inti dan 15 GB memori, bukan server produksi.
+1 Januari 2027, versi 3.0.0-rc.25. PHP 8.3.6, MySQL 8.4.13, MariaDB 11.4.14, SQLite, Chromium. Semua data sintetis. Kontainer uji 4 inti dan 15 GB memori, bukan server produksi.
 
 ## Tes otomatis
 
 | Basis data | Tes | Lulus | Dilewati | Gagal | Pemeriksaan |
 |---|---|---|---|---|---|
-| SQLite | 79 | 79 | 0 | 0 | 757 |
-| MySQL 8.4.13 | 79 | 78 | 1 | 0 | 748 |
-| MariaDB 11.4.14 | 79 | 78 | 1 | 0 | 748 |
+| SQLite | 81 | 81 | 0 | 0 | 796 |
+| MySQL 8.4.13 | 81 | 80 | 1 | 0 | 787 |
+| MariaDB 11.4.14 | 81 | 80 | 1 | 0 | 787 |
 
 Yang dilewati adalah `NikMigrationTest`, yang hanya dirancang untuk SQLite. Sebagai pembanding, RC22 asli meluluskan 18 dari 26 tes.
 
@@ -26,7 +26,7 @@ Diuji dengan PHP 8.3.38 resmi untuk Windows di Wine 9. **Windows 10 atau 11 yang
 |---|---|
 | Klik dua kali `BUKA-SI-LISDA.bat`, data contoh, di folder bernama `Uji (Dua) & Spasi` | Siap dalam 11 detik |
 | Visual C++ Redistributable belum terpasang | Pesan dan tautan unduhan resmi muncul |
-| 58 halaman pada empat tampilan; laporan dengan foto dan GPS, verifikasi, unduhan PDF dan Excel | Berhasil. Unduhan Excel semula gagal di Windows dan sudah diperbaiki |
+| 59 halaman pada empat tampilan; laporan dengan foto dan GPS, verifikasi, unduhan PDF dan Excel | Berhasil. Unduhan Excel semula gagal di Windows dan sudah diperbaiki |
 | Peluncur pengunduh PHP (cadangan bila folder `php` hilang) | Unduhan dan sidik jari benar; ekstraksi di Windows belum diuji |
 | Folder berisi `.env` server | Ditolak, file tidak diubah |
 
@@ -42,10 +42,12 @@ Dipasang mengikuti [HOSTING](HOSTING.md) di Apache 2.4, PHP 8.3, dan MySQL 8.4 d
 
 | Uji | Hasil |
 |---|---|
-| 58 halaman pada desktop 1440, tablet 820, ponsel 375, dan mode gelap | Tidak ada galat JavaScript, luapan mendatar, isian tanpa label, atau ID ganda |
+| 59 halaman pada desktop 1440, tablet 820, ponsel 375, dan mode gelap | Tidak ada galat JavaScript, luapan mendatar, isian tanpa label, atau ID ganda |
 | Laporan saat luring, dari formulir dan halaman luring | Masing-masing tepat satu laporan di server setelah daring |
 | Isi cache peramban | Hanya berkas statis |
 | PDF rekap, laporan, surat tugas, dan KTA | Terbentuk dan diperiksa secara visual |
+
+`IpmYearTest` menguji IPM pada tahun 2031 dan 2032, penyalinan instrumen, dan perubahan bobot yang hanya berlaku untuk satu tahun.
 
 Tangkapan layar: [tangkapan-layar](tangkapan-layar/README.md).
 

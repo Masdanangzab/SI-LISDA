@@ -42,7 +42,7 @@ addEventListener('DOMContentLoaded', () => {
   form.querySelectorAll('[name="layers[]"]').forEach(c => c.addEventListener('change', load));
   fetch(box.dataset.bounds, { headers: { Accept: 'application/json' } }).then(r => r.json()).then(g => {
     const max = Math.max(1, ...g.features.map(f => f.properties.members));
-    if (g.features.length) L.geoJSON(g, { style: f => ({ color: '#1b3b66', weight: 1, fillColor: '#157f5b', fillOpacity: 0.05 + 0.4 * f.properties.members / max }), onEachFeature: (f, l) => l.bindPopup(`<strong>${esc(f.properties.name)}</strong><br>${esc(f.properties.district)}<br>${f.properties.members} anggota aktif`) }).addTo(bounds);
+    if (g.features.length) L.geoJSON(g, { style: f => ({ color: '#0b4f86', weight: 1, fillColor: '#1488d0', fillOpacity: 0.05 + 0.4 * f.properties.members / max }), onEachFeature: (f, l) => l.bindPopup(`<strong>${esc(f.properties.name)}</strong><br>${esc(f.properties.district)}<br>${f.properties.members} anggota aktif`) }).addTo(bounds);
     edge = g.features.length ? `Batas tersedia untuk ${g.features.length} dari ${g.total} desa/kelurahan.` : 'Batas desa resmi belum diimpor.'; note();
   }).catch(() => {});
   load();

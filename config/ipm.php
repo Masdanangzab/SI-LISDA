@@ -1,6 +1,7 @@
 <?php
 return [
-    'tahun' => 2026,
+    // Instrumen bawaan. Tiap tahun menyimpan salinannya sendiri dan dapat diubah dari menu IPM.
+    'versi' => 'Kemendagri v1.0',
     'sumber' => 'Pemutakhiran dan Pengisian IPM Satlinmas, Kemendagri, hlm. 18–19',
     'formula_tervalidasi' => false,
     'target_ikp' => [2025 => 75, 2026 => 77.5, 2027 => 80, 2028 => 82.5, 2029 => 85],

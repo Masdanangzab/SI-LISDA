@@ -1,6 +1,6 @@
 # Matriks kesenjangan: proposal terhadap implementasi
 
-Keadaan 1 Januari 2027, versi 3.0.0-rc.24.
+Keadaan 1 Januari 2027, versi 3.0.0-rc.25.
 
 - **Selesai, diuji**: ada di aplikasi dan dijalankan oleh tes otomatis atau uji peramban dengan data sintetis.
 - **Sebagian**: bagian yang kurang disebut di kolom terakhir.
@@ -15,13 +15,13 @@ Semua modul masih memerlukan UAT oleh pengguna sebenarnya.
 | 3 | Kegiatan | Register web | Laporan dari semua kanal, peserta, bukti, revisi | Selesai, diuji | |
 | 4 | Poskamling | Register, GeoJSON | Koordinat, peta, kondisi, jadwal ronda, laporan kondisi terkait | Selesai, diuji | |
 | 5 | Dukungan Posyandu | Register | Daftar Posyandu dan dukungan enam bidang SPM | Selesai, diuji | Rubrik layanan resmi |
-| 6 | IPM Satlinmas | 28 indikator | Calon bukti dari laporan; perkiraan menurut rumus dan bobot paparan Kemendagri | Sebagian | Skala Likert (k) dan rubrik resmi; pengesahan nilai |
+| 6 | IPM Satlinmas | 28 indikator | Laporan terpisah per tahun dengan bobot dan target yang dapat diubah; calon bukti dari laporan; perkiraan menurut rumus dan bobot paparan Kemendagri | Sebagian | Skala Likert (k) dan rubrik resmi; pengesahan nilai |
 | 7 | Peningkatan kapasitas | Register | Peserta, sertifikat, peta pemerataan pelatihan | Selesai, diuji | |
 | 8 | Sarana prasarana | Register | Kategori, kondisi, laporan kerusakan terkait, distribusi, mutasi antardesa, persediaan per desa | Selesai, diuji | |
 | 9 | Organisasi dan regu | Regu dasar | Struktur, pejabat, riwayat jabatan, regu | Selesai, diuji | |
 | 10 | Penugasan dan absensi | Dasar | Surat tugas PDF, absensi mandiri, bukti penutupan, jadwal piket | Selesai, diuji | |
 | 11 | Pusat bukti | Unggah | SHA-256, pemeriksaan, pemusnahan beralasan, tinjauan retensi | Selesai, diuji | Pemindaian antivirus |
-| 12 | Command Center | Tabel | Ruang kendali layar penuh, diperbarui otomatis | Selesai, diuji | |
+| 12 | Command Center (Ruang kendali) | Tabel | Ruang kendali layar penuh, diperbarui otomatis | Selesai, diuji | |
 | 13 | GIS | Google Maps saja | Peta interaktif, klaster, peta panas, saringan, peringatan luar batas | Terhambat | GeoJSON batas resmi; uji gambar peta dasar |
 | 14 | Peringatan dini | Snapshot | Ditambah notifikasi laporan prioritas tinggi | Selesai, diuji | |
 | 15 | Kedaruratan 112 | Register internal | Status penanganan, prioritas, tindak lanjut | Selesai, diuji | Integrasi 112 resmi: perlu otorisasi |

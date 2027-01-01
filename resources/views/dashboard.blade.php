@@ -2,21 +2,22 @@
 @section('title','Dashboard')
 @section('content')
 @php($fmt = fn ($n) => number_format($n, 0, ',', '.'))
-<div class="head"><div><h1>Dashboard Satlinmas</h1><p class="muted">{{ \Carbon\Carbon::parse($filter['from'])->translatedFormat('d F Y') }} sampai {{ \Carbon\Carbon::parse($filter['to'])->translatedFormat('d F Y') }}. Angka kegiatan hanya menghitung laporan terverifikasi.</p></div>
-@can('edit-silisda')<a class="btn" href="{{ route('records.new','kegiatan') }}">Catat kegiatan</a>@endcan</div>
+@php($hour = now()->hour)
+<div class="welcome"><h1>Selamat {{ $hour < 11 ? 'pagi' : ($hour < 15 ? 'siang' : ($hour < 18 ? 'sore' : 'malam')) }}, {{ auth()->user()->name }}</h1><p>{{ $s['pending'] ? $fmt($s['pending']).' laporan menunggu diperiksa.' : 'Semua laporan sudah diperiksa.' }} Ringkasan {{ \Carbon\Carbon::parse($filter['from'])->translatedFormat('d F Y') }} sampai {{ \Carbon\Carbon::parse($filter['to'])->translatedFormat('d F Y') }}.</p>
+<div>@can('edit-silisda')<a class="btn" href="{{ route('records.new','kegiatan') }}">Catat kegiatan</a>@endcan <a class="btn secondary" href="{{ route('reports.index',['status'=>'menunggu']) }}">Lihat laporan</a></div></div>
 <section><form class="filters" method="get"><div><label for="from">Dari</label><input id="from" type="date" name="from" value="{{ $filter['from'] }}"></div><div><label for="to">Sampai</label><input id="to" type="date" name="to" value="{{ $filter['to'] }}"></div>@include('partials.region-filter')<button>Terapkan</button></form></section>
-<div class="grid">
+<div class="grid kpi">
 @foreach(array_filter([
- ['Anggota aktif',$s['active'],$fmt($s['inactive']).' nonaktif', auth()->user()->can('view-members') ? route('members',['status'=>'aktif']) : null],
- ['Kegiatan',$s['activities'],$fmt($s['patrols']).' patroli/ronda, '.$fmt($s['guards']).' pengamanan',route('records','kegiatan')],
- ['Peningkatan kapasitas',$s['training'],'Pelatihan dan pembinaan',route('records','kapasitas')],
- ['Poskamling aktif',$s['posts_active'],'dari '.$fmt($s['posts']).' terdaftar',route('records','poskamling')],
- ['Menunggu verifikasi',$s['pending'],'Semua periode',route('reports.index',['status'=>'menunggu'])],
- ['Kasus terbuka',$s['open_cases'],$fmt($s['emergencies']).' kejadian darurat pada periode ini',route('records','aduan')],
-]) as [$l,$n,$t,$u])<{{ $u?'a':'div' }} class="card" @if($u) href="{{ $u }}" @endif>{{ $l }}<div class="metric">{{ $fmt($n) }}</div><small>{{ $t }}</small></{{ $u?'a':'div' }}>
+ ['users','Anggota aktif',$s['active'],$fmt($s['inactive']).' nonaktif', auth()->user()->can('view-members') ? route('members',['status'=>'aktif']) : null],
+ ['activity','Kegiatan',$s['activities'],$fmt($s['patrols']).' patroli/ronda, '.$fmt($s['guards']).' pengamanan',route('records','kegiatan')],
+ ['award','Peningkatan kapasitas',$s['training'],'Pelatihan dan pembinaan',route('records','kapasitas')],
+ ['post','Poskamling aktif',$s['posts_active'],'dari '.$fmt($s['posts']).' terdaftar',route('records','poskamling')],
+ ['inbox','Menunggu verifikasi',$s['pending'],'Semua periode',route('reports.index',['status'=>'menunggu'])],
+ ['alert','Kasus terbuka',$s['open_cases'],$fmt($s['emergencies']).' kejadian darurat pada periode ini',route('records','aduan')],
+]) as [$ic,$l,$n,$t,$u])<{{ $u?'a':'div' }} class="card stat" @if($u) href="{{ $u }}" @endif><span class="pic">@include('partials.icon',['name'=>$ic])</span><span>{{ $l }}</span><div class="metric">{{ $fmt($n) }}</div><small>{{ $t }}</small></{{ $u?'a':'div' }}>
 @endforeach
-@if($iks)<a class="card" href="{{ route('v3.iks',['month'=>$iks['period']]) }}">Indeks keaktifan (pilot)<div class="metric">{{ number_format($iks['avg'],1,',','.') }}</div><small>Rata-rata {{ $iks['n'] }} desa, {{ $iks['period'] }}. Belum resmi.</small></a>@endif
-@if($ipm)<a class="card" href="{{ route('silisda.ipm.index') }}">IPM 2026<div class="metric">28</div><small>indikator · status {{ $ipm->status }}</small></a>@endif
+@if($iks)<a class="card stat" href="{{ route('v3.iks',['month'=>$iks['period']]) }}"><span class="pic">@include('partials.icon',['name'=>'chart'])</span><span>Indeks keaktifan</span><div class="metric">{{ number_format($iks['avg'],1,',','.') }}</div><small>Uji coba, rata-rata {{ $iks['n'] }} desa</small></a>@endif
+@if($ipm)<a class="card stat" href="{{ route('silisda.ipm.index',$ipm->year) }}"><span class="pic">@include('partials.icon',['name'=>'shield'])</span><span>IPM {{ $ipm->year }}</span><div class="metric">{{ $ipm->filled }}/{{ $ipm->total }}</div><small>indikator terisi</small></a>@endif
 </div>
 <div class="split">
 <section><h2>Kegiatan per bulan</h2>@include('partials.chart-monthly')</section>

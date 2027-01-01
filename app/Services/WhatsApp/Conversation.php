@@ -293,7 +293,7 @@ final class Conversation
                 $this->reply('Jenis: '.$this->categories()[$d['category']]['name'].".\nTulis uraian kegiatan atau kejadian. Jangan sertakan NIK atau identitas korban.");
                 break;
             case 'waktu':
-                $this->reply("Kapan kegiatan berlangsung?\nKetik SEKARANG, atau tulis seperti 31-12-2026 20:30 (WITA).");
+                $this->reply("Kapan kegiatan berlangsung?\nKetik SEKARANG, atau tulis seperti ".now()->subDay()->format('d-m-Y')." 20:30 (WITA).");
                 break;
             case 'personel':
                 $this->reply('Berapa jumlah personel yang bertugas? Tulis angkanya saja.');

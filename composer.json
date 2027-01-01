@@ -2,7 +2,7 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "satpolpp-tanahbumbu/si-lisda",
     "type": "project",
-    "description": "SI-LISDA Ultimate: Sistem Informasi Satlinmas Satu Data Kabupaten Tanah Bumbu",
+    "description": "SI-LISDA: Sistem Informasi Linmas Satu Data Kabupaten Tanah Bumbu",
     "keywords": [
         "satlinmas",
         "laravel"

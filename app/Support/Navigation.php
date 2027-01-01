@@ -39,7 +39,7 @@ final class Navigation
                 ['Register 112', 'phone', 'call112', [], ['call112', 'records:kedaruratan', 'records.new:kedaruratan', 'records.edit:kedaruratan']], ['Peringatan dini', 'bell', 'v3.alerts'], ['Kualitas data', 'check', 'quality'],
             ],
             'Evaluasi' => [
-                ['Rekap laporan', 'file', 'recap'], ['Rekap pemantauan', 'chart', 'ultimate.command'], ['IPM Satlinmas', 'award', 'silisda.ipm.index', [], [], 'view-ipm'], ['Calon bukti IPM', 'file', 'ultimate.candidates'],
+                ['Rekap laporan', 'file', 'recap'], ['Rekap pemantauan', 'chart', 'ultimate.command'], ['IPM Satlinmas', 'award', 'silisda.ipm.home', [], ['silisda.ipm.*'], 'view-ipm'], ['Calon bukti IPM', 'file', 'ultimate.candidates'],
                 ['Indeks keaktifan', 'chart', 'v3.iks'], ['Data dasar indeks', 'chart', 'ultimate.iks'], ['Bobot indeks', 'settings', 'index.config', [], [], 'view-ipm'],
                 ['Pusat bukti', 'box', 'ultimate.documents', [], [], 'view-evidence'], ['Sasaran kinerja', 'activity', 'performance', [], [], 'view-ipm'], ['Evaluasi inovasi', 'activity', 'ultimate.innovation', [], [], 'view-ipm'], ['Hasil survei', 'chart', 'survey.result', [], [], 'view-ipm'], ['Asisten analisis', 'spark', 'ultimate.assistant'],
             ],
@@ -48,6 +48,16 @@ final class Navigation
                 ['AI rekomendasi', 'spark', 'v3.ai', [], ['v3.ai', 'v3.ai.run'], 'manage-silisda'], ['Log audit', 'shield', 'audit', [], [], 'view-audit'], ['Survei kepuasan', 'check', 'survey'], ['Akun saya', 'user', 'account'],
             ],
         ]);
+    }
+
+    /** Menu cepat di bagian bawah layar ponsel. */
+    public static function tabs(): array
+    {
+        $items = Gate::allows('member-portal')
+            ? [['Beranda', 'home', 'portal.home'], ['Lapor', 'send', 'portal.form'], ['Notifikasi', 'bell', 'notifications']]
+            : [['Dashboard', 'home', 'home'], ['Laporan', 'inbox', 'reports.index', [], ['reports.*']], ['Peta', 'map', 'gis', [], ['gis', 'gis.*']]];
+
+        return self::build(['' => $items])[0]['items'];
     }
 
     private static function build(array $groups): array

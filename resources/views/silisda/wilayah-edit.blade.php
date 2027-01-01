@@ -7,5 +7,5 @@
 <label>Nama</label><input name="name" maxlength="150" required value="{{ old('name',$village->name) }}">
 <label>Jenis</label><select name="type">@foreach(['desa','kelurahan'] as $type)<option value="{{ $type }}" @selected(old('type',$village->type)===$type)>{{ ucfirst($type) }}</option>@endforeach</select>
 <label>Alasan koreksi dan sumber resmi</label><textarea name="reason" required minlength="5" maxlength="500">{{ old('reason') }}</textarea><p class="notice">Perubahan kode memerlukan impor ulang batas GIS. Data anggota dan kegiatan tetap terhubung dengan ID yang sama.</p><button>Simpan koreksi</button> <a href="{{ route('admin') }}">Batal</a></form>
-<section><h3>Riwayat koreksi terakhir</h3><div class="table"><table><tr><th>Waktu</th><th>Sebelum</th><th>Sesudah</th><th>Alasan</th></tr>@foreach($history as $h)<tr><td>{{ $h->created_at }}</td><td>{{ $h->before }}</td><td>{{ $h->after }}</td><td>{{ $h->reason }}</td></tr>@endforeach</table></div></section>
+<section><h3>Riwayat koreksi terakhir</h3><div class="table"><table><tr><th>Waktu</th><th>Sebelum</th><th>Sesudah</th><th>Alasan</th></tr>@foreach($history as $h)<tr><td>{{ \App\Support\Tgl::dt($h->created_at) }}</td><td>{{ $h->before }}</td><td>{{ $h->after }}</td><td>{{ $h->reason }}</td></tr>@endforeach</table></div></section>
 @endsection

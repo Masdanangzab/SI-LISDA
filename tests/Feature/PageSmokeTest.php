@@ -2,10 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Http\Controllers\RecapController;
 use App\Models\User;
 use Database\Seeders\DemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
@@ -37,17 +39,18 @@ class PageSmokeTest extends TestCase
                     continue;
                 }
                 $variants = match (true) {
+                    str_starts_with($name, 'silisda.ipm.') && str_contains($route->uri(), '{year}') => [['year' => now()->year] + (str_contains($route->uri(), '{id}') ? ['id' => 0] : [])],
                     str_contains($route->uri(), '{module}') => array_map(fn ($m) => ['module' => $m] + (str_contains($route->uri(), '{id}') ? ['id' => $rec($m)] : []), array_keys(config('silisda.modules'))),
                     str_contains($route->uri(), '{layer}') => [['layer' => 'gangguan'], ['layer' => 'keaktifan'], ['layer' => 'poskamling']],
                     str_contains($route->uri(), '{format}') => [['format' => 'xlsx'], ['format' => 'pdf']],
                     str_starts_with($name, 'reports.') && str_contains($route->uri(), '{id}') => array_map(fn ($m) => ['id' => $rec($m)], $name === 'reports.show' ? array_keys(config('silisda.modules')) : ['kegiatan']),
                     $name === 'activity.pdf' => [['id' => $rec('kegiatan')]],
-                    $name === 'recap' => array_map(fn ($k) => ['kind' => $k, 'period' => 'tahunan'], array_keys(\App\Http\Controllers\RecapController::KINDS)),
+                    $name === 'recap' => array_map(fn ($k) => ['kind' => $k, 'period' => 'tahunan'], array_keys(RecapController::KINDS)),
                     str_contains($route->uri(), '{id}') => [['id' => $ids[$name] ?? $this->fail('Contoh ID belum ditentukan: '.$name)]],
                     default => [[]],
                 };
                 foreach ($variants as $params) {
-                    \Illuminate\Support\Facades\RateLimiter::clear('x');
+                    RateLimiter::clear('x');
                     cache()->flush();
                     $r = $this->get(route($name, $params));
                     $status = $r->getStatusCode();
@@ -65,7 +68,7 @@ class PageSmokeTest extends TestCase
             }
         }
         $this->assertSame([], $problems);
-        $never = collect(Route::getRoutes())->filter(fn ($r) => in_array('GET', $r->methods(), true) && $r->getName() && ! str_starts_with($r->uri(), 'api/'))->map(fn ($r) => $r->getName())->diff(array_keys($opened))->diff([...$missing, 'login', 'mfa', 'storage.local', 'card.verify', 'sanctum.csrf-cookie'])->values()->all();
+        $never = collect(Route::getRoutes())->filter(fn ($r) => in_array('GET', $r->methods(), true) && $r->getName() && ! str_starts_with($r->uri(), 'api/'))->map(fn ($r) => $r->getName())->diff(array_keys($opened))->diff([...$missing, 'silisda.ipm.home', 'login', 'mfa', 'storage.local', 'card.verify', 'sanctum.csrf-cookie'])->values()->all();
         $this->assertSame([], $never, 'Halaman yang tidak pernah terbuka untuk peran mana pun');
     }
 }

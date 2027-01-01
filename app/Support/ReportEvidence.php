@@ -65,7 +65,7 @@ final class ReportEvidence {
         $path='ultimate-evidence/'.Str::uuid().'.'.$ext;
         $written[]=$path;
         if (!Storage::disk('local')->putFileAs('ultimate-evidence',new \Illuminate\Http\File($real),basename($path))) throw new \RuntimeException('Penyimpanan lampiran gagal.');
-        $doc=DB::table('silisda_documents')->insertGetId([$link=>$id,'village_id'=>$village,'year'=>$year,'title'=>Str::limit($title.' — '.basename(str_replace('\\','/',$name)),200,''),'category'=>$category,'indicator'=>$year===2026?$indicator:null,'created_by'=>auth()->id(),'path'=>$path,'sha256'=>$hash,'bytes'=>filesize($real),'status'=>'pending','created_at'=>now(),'updated_at'=>now()]+$meta);
+        $doc=DB::table('silisda_documents')->insertGetId([$link=>$id,'village_id'=>$village,'year'=>$year,'title'=>Str::limit($title.' — '.basename(str_replace('\\','/',$name)),200,''),'category'=>$category,'indicator'=>$indicator,'created_by'=>auth()->id(),'path'=>$path,'sha256'=>$hash,'bytes'=>filesize($real),'status'=>'pending','created_at'=>now(),'updated_at'=>now()]+$meta);
         DB::table('silisda_audit')->insert(['user_id'=>auth()->id(),'action'=>'uploaded','resource'=>'evidence_center','resource_id'=>$doc,'created_at'=>now()]);
         return $doc;
     }

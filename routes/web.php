@@ -155,6 +155,6 @@ Route::middleware(['auth', 'can:use-silisda'])->group(function () {
         Route::post('/admin/whatsapp/{kind}/{id}/ulangi', [Wa::class, 'retry'])->whereIn('kind', ['pesan', 'foto', 'balasan'])->whereNumber('id')->name('whatsapp.retry');
     });
 });
-require __DIR__.'/ipm2026.php';
+require __DIR__.'/ipm.php';
 require __DIR__.'/ultimate.php';
 require __DIR__.'/v3.php';

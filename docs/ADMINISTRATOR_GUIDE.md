@@ -27,7 +27,7 @@ Aktif bila `SILISDA_PUBLIC_INTAKE=true`. Di *Moderasi aduan publik*, baca aduan,
 ## Indeks keaktifan dan IPM
 
 - Bobot indeks diusulkan admin atau kabupaten, lalu disetujui pimpinan (atau administrator bila pengusulnya kabupaten). Pengusul tidak dapat menyetujui usulannya sendiri. Jumlah bobot harus 100. Penilaian lama tetap memakai bobot versinya.
-- IPM 2026 berisi 28 indikator. Aplikasi menghitung **simulasi kesiapan bukti**. Setelah jumlah skala Likert (k) dan dokumen dasarnya diisi serta 28 nilai lengkap, aplikasi juga menampilkan **perkiraan IPM** menurut rumus paparan Kemendagri. Perkiraan ini bukan nilai resmi.
+- IPM dibuka per tahun (menu IPM Satlinmas, **Buka tahun lain**). Instrumen bawaan berisi 28 indikator; bobot, indikator, dan target tahun itu dapat diubah lewat **Atur bobot dan target** selama laporannya masih draf. Tahun baru menyalin instrumen dan skala tahun terakhir. Aplikasi menghitung **simulasi kesiapan bukti**. Setelah jumlah skala Likert (k) dan dokumen dasarnya diisi serta 28 nilai lengkap, aplikasi juga menampilkan **perkiraan IPM** menurut rumus paparan Kemendagri. Perkiraan ini bukan nilai resmi.
 
 ## Token API
 

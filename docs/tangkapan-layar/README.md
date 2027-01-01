@@ -236,6 +236,10 @@ Diambil 1 Januari 2027 dari aplikasi yang berjalan dengan MySQL dan data sinteti
 
 ![58-hasil-survei](desktop/58-hasil-survei.webp)
 
+### 59-instrumen-ipm
+
+![59-instrumen-ipm](desktop/59-instrumen-ipm.webp)
+
 ## Ponsel
 
 ### 01-dashboard
@@ -477,4 +481,8 @@ Diambil 1 Januari 2027 dari aplikasi yang berjalan dengan MySQL dan data sinteti
 ### 58-hasil-survei
 
 ![58-hasil-survei](ponsel/58-hasil-survei.webp)
+
+### 59-instrumen-ipm
+
+![59-instrumen-ipm](ponsel/59-instrumen-ipm.webp)
 

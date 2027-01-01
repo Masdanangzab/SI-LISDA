@@ -8,7 +8,7 @@
     const t = e.target.closest('[data-menu],[data-menu-close],[data-theme-toggle],[data-print],[data-fullscreen],[data-check-all]');
     if (!t) return;
     if (t.matches('[data-menu],[data-menu-close]')) { const open = document.body.classList.toggle('menu-open', t.matches('[data-menu]') ? undefined : false); $('[data-menu]').setAttribute('aria-expanded', open); if (open) $('.side a').focus(); }
-    if (t.matches('[data-theme-toggle]')) { const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; root.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('silisda-theme', root.dataset.theme); } catch {} }
+    if (t.matches('[data-theme-toggle]')) { const dark = root.dataset.theme === 'dark'; root.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('silisda-theme', root.dataset.theme); } catch {} }
     if (t.matches('[data-print]')) window.print();
     if (t.matches('[data-fullscreen]')) document.fullscreenElement ? document.exitFullscreen() : $(t.dataset.fullscreen).requestFullscreen?.();
     if (t.matches('[data-check-all]')) $$(t.dataset.checkAll).forEach(c => { c.checked = t.checked; });
@@ -24,6 +24,21 @@
     if (f.method === 'post' && !f.matches('[data-download]')) setTimeout(() => $$('button', f).forEach(x => { x.disabled = true; x.setAttribute('aria-busy', 'true'); }));
   });
   addEventListener('pageshow', () => $$('button[aria-busy]').forEach(b => { b.disabled = false; b.removeAttribute('aria-busy'); }));
+
+  // Ponsel: baris tabel tampil sebagai kartu berlabel, saringan dilipat.
+  $$('main table').forEach(t => {
+    const h = t.rows[0], body = t.tBodies[0]; if (!h || !body || $('td,[colspan],[rowspan],input', h)) return;
+    const names = [...h.cells].map(x => x.textContent.trim()); if (names.length < 3) return;
+    const label = () => [...body.rows].forEach(r => [...r.cells].forEach((c, n) => { if (c.tagName === 'TD' && c.colSpan === 1 && names[n]) c.dataset.label = names[n]; }));
+    if ([...(body.rows[1] ?? body.rows[0])?.cells ?? []].filter(c => c.matches('.num')).length > 4) return;
+    label(); new MutationObserver(label).observe(body, { childList: true }); h.classList.add('heads'); t.classList.add('stack');
+  });
+  if (matchMedia('(max-width:860px)').matches) $$('main form.filters').forEach(f => {
+    if (f.method !== 'get' || f.querySelectorAll('input:not([type=hidden]),select').length < 3) return;
+    const d = el('details', undefined, 'folded'), s = el('summary', 'Saring data'); f.before(d); d.append(s, f);
+  });
+  // Menu aktif langsung terlihat pada bilah samping.
+  const side = $('.side'), on = $('.side a.active'); if (side && on && on.offsetTop > side.clientHeight - 60) side.scrollTop = on.offsetTop - side.clientHeight / 2;
 
   // Lokasi perangkat hanya atas tindakan pengguna.
   $$('[data-gps]').forEach(b => b.addEventListener('click', () => {

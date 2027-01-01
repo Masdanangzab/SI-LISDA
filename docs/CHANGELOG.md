@@ -1,5 +1,22 @@
 # Catatan perubahan
 
+## 3.0.0-rc.25 (1 Januari 2027)
+
+### Diubah
+- Nama aplikasi menjadi SI-LISDA, Sistem Informasi Linmas Satu Data, dengan slogan Tanah Bumbu BerAKSI dan kredit Dev App - Masdan. Slogan dan kredit diatur di `config/silisda.php`.
+- Tampilan dirombak: putih, biru muda, biru langit, dan abu-abu. Semua warna berasal dari token di awal `public/silisda.css`.
+- Halaman masuk baru, dashboard baru, menu bawah di ponsel, tabel menjadi kartu di layar sempit, PDF dan KTA dengan warna yang sama.
+- Mode gelap hanya aktif bila dipilih pengguna.
+- Tanggal tampil sebagai 1 Jan 2027.
+- Alamat IPM menjadi `/ipm/{tahun}`; `/ipm` membuka tahun berjalan atau tahun terakhir.
+
+### Ditambahkan
+- Logo, ikon, dan ilustrasi SI-LISDA. Pembuatnya `resources/brand/buat-merek.py`. Ini logo aplikasi, bukan lambang Pemkab atau Satlinmas.
+- IPM untuk setiap tahun: buka tahun baru, ubah bobot, indikator, dan target tahun itu, serta bandingkan antartahun. Perubahan satu tahun tidak mengubah tahun lain.
+
+### Dihapus
+- `resources/views/silisda/home.blade.php`, tampilan lama yang tidak dipakai rute mana pun.
+
 ## 3.0.0-rc.24 (1 Januari 2027)
 
 ### Ditambahkan

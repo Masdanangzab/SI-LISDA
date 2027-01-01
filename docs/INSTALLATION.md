@@ -24,7 +24,7 @@ Node.js tidak diperlukan. Periksa server dengan `php ops/preflight.php`.
 3. `cp .env.example .env`, lalu isi `APP_URL`, `DB_*`, dan `SILISDA_NIK_INDEX_KEY`. Buat kunci indeks dengan
    `php -r "echo 'base64:'.base64_encode(random_bytes(32)).PHP_EOL;"`
 4. `php artisan key:generate`. Simpan salinan `APP_KEY` dan `SILISDA_NIK_INDEX_KEY` di tempat aman. Tanpa keduanya, NIK tidak dapat dibaca atau dicocokkan lagi.
-5. `php artisan migrate --seed --force` memuat 12 kecamatan, 157 desa/kelurahan, dan instrumen IPM 2026. Cocokkan kode wilayah dengan referensi resmi terbaru sebelum dipakai.
+5. `php artisan migrate --seed --force` memuat 12 kecamatan, 157 desa/kelurahan, dan instrumen IPM. Cocokkan kode wilayah dengan referensi resmi terbaru sebelum dipakai.
 6. `php artisan silisda:admin` membuat akun administrator pertama.
 7. Arahkan web server ke folder **`public/`**, bukan ke akar proyek.
 

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Support\Access;
 use App\Support\IksRubric;
+use App\Support\Ipm;
 use App\Support\Stats;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -25,7 +26,7 @@ class DashboardController extends Controller
 
         return view('dashboard', [
             's' => $stats->summary(), 'monthly' => $stats->monthly(), 'regions' => $stats->regions($byDistrict), 'byDistrict' => $byDistrict, 'filter' => $filter,
-            'ipm' => Gate::allows('view-ipm') ? DB::table('silisda_ipm_reports')->where('year', 2026)->first(['status']) : null,
+            'ipm' => Gate::allows('view-ipm') ? $this->ipm() : null,
             'iks' => $scores->isNotEmpty() ? ['avg' => round($scores->avg(), 1), 'n' => $scores->count(), 'period' => substr($latest, 0, 7)] : null,
             'recent' => $stats->records()->join('villages', 'villages.id', '=', 'silisda_records.village_id')->orderByDesc('silisda_records.id')->limit(8)->get(['silisda_records.id', 'report_no', 'title', 'verify_status', 'source', 'villages.name as village_name', 'silisda_records.created_at']),
             'districts' => Access::villages()->get()->unique('district_id')->sortBy('district_name')->values(), 'villages' => Access::options(),
@@ -64,5 +65,12 @@ class DashboardController extends Controller
         $ids = Access::villages()->when($v['district'] ?? null, fn ($q, $d) => $q->where('villages.district_id', $d))->when($v['village'] ?? null, fn ($q, $d) => $q->where('villages.id', $d))->pluck('villages.id')->all();
 
         return [new Stats($ids, $from, $to), ['from' => $from, 'to' => $to, 'district' => $v['district'] ?? null, 'village' => $v['village'] ?? null]];
+    }
+
+    private function ipm(): ?object
+    {
+        $r = DB::table('silisda_ipm_reports')->where('year', Ipm::currentYear())->first(['id', 'year', 'instrument_snapshot']);
+
+        return $r ? (object) ['year' => $r->year, 'total' => count(Ipm::indicators(json_decode($r->instrument_snapshot, true))), 'filled' => DB::table('silisda_ipm_answers')->where('report_id', $r->id)->count()] : null;
     }
 }

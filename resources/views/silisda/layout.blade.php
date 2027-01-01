@@ -5,7 +5,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0f3d33">
+<meta name="theme-color" content="#0b74b8">
 <title>@yield('title', $current['label'] ?? 'SI-LISDA') · SI-LISDA Tanah Bumbu</title>
 <script nonce="{{ $cspNonce ?? '' }}">try{const t=localStorage.getItem('silisda-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="{{ asset('silisda.css') }}?v={{ config('silisda.version') }}"><link rel="manifest" href="{{ asset('silisda.webmanifest') }}"><link rel="icon" href="{{ asset('silisda-icon.svg') }}">
@@ -16,11 +16,12 @@
 <a class="skip" href="#isi">Langsung ke isi</a>
 @auth
 <aside class="side" id="menu" aria-label="Menu utama">
-<a class="brand" href="{{ route('home') }}"><img src="{{ asset('silisda-icon.svg') }}" alt="" width="36" height="36"><span><strong>SI-LISDA</strong><small>Satlinmas Satu Data</small></span></a>
+<a class="brand" href="{{ route('home') }}"><img src="{{ asset('silisda-icon.svg') }}" alt="" width="44" height="44"><span><strong>SI-LISDA</strong><small>Sistem Informasi Linmas<br>Satu Data</small></span></a>
 <nav>@foreach($nav as $g)<details @if(($current['group'] ?? 'Utama') === $g['title'] || $loop->first) open @endif><summary>{{ $g['title'] }}</summary>
 @foreach($g['items'] as $i)<a href="{{ $i['url'] }}" @if($i['active']) class="active" aria-current="page" @endif>@include('partials.icon',['name'=>$i['icon']])<span>{{ $i['label'] }}</span></a>
 @endforeach</details>
 @endforeach</nav>
+<p class="motto"><b>{{ config('silisda.motto') }}</b>Satu data untuk pelindungan masyarakat.</p>
 </aside>
 <div class="veil" data-menu-close></div>
 <div class="page-wrap">
@@ -31,22 +32,25 @@
 <span class="net" data-net role="status" hidden></span>
 <button class="ghost" type="button" data-theme-toggle aria-label="Ganti mode gelap atau terang">@include('partials.icon',['name'=>'moon'])</button>
 <a class="ghost bell" href="{{ route('notifications') }}" aria-label="Notifikasi, {{ $unread }} belum dibaca">@include('partials.icon',['name'=>'bell'])@if($unread)<b>{{ $unread > 99 ? '99+' : $unread }}</b>@endif</a>
-<a class="who" href="{{ route('account') }}"><strong>{{ auth()->user()->name }}</strong><small>{{ \App\Support\Scope::LABELS[auth()->user()->role] ?? auth()->user()->role }}</small></a>
+<a class="who" href="{{ route('account') }}"><i aria-hidden="true">{{ mb_strtoupper(collect(explode(' ', auth()->user()->name))->filter()->take(2)->map(fn ($w) => mb_substr($w, 0, 1))->implode('')) }}</i><span><strong>{{ auth()->user()->name }}</strong><small>{{ \App\Support\Scope::LABELS[auth()->user()->role] ?? auth()->user()->role }}</small></span></a>
 <form method="post" action="{{ route('logout') }}" data-logout>@csrf<button class="ghost" aria-label="Keluar">@include('partials.icon',['name'=>'out'])</button></form>
 </header>
 <main id="isi">
 @else
+<div class="hero"><h2>{{ config('silisda.motto') }}</h2><p>Laporan, anggota, dan kegiatan Linmas di 12 kecamatan dalam satu data.</p></div>
 <main id="isi" class="login">
-<div class="guest-brand"><img src="{{ asset('silisda-icon.svg') }}" alt="" width="52" height="52"><div><strong>SI-LISDA Ultimate</strong><small>Sistem Informasi Satlinmas Satu Data<br>Kabupaten Tanah Bumbu</small></div></div>
+<div class="guest-brand"><img src="{{ asset('silisda-logo.svg') }}" alt="SI-LISDA, Sistem Informasi Linmas Satu Data" width="290" height="68"></div>
 @endauth
 @if(session('ok'))<p class="success" role="status">{{ session('ok') }}</p>@endif
 @if(session('reveal'))<p class="notice" role="status">{{ session('reveal') }}</p>@endif
 @if($errors->any())<div class="error" role="alert"><strong>Periksa kembali:</strong><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
 @yield('content')
+@guest<p class="credit">Satpol PP dan Damkar Kabupaten Tanah Bumbu<br><b>{{ config('silisda.credit') }}</b></p>@endguest
 </main>
 @auth
-<footer class="foot">SI-LISDA Ultimate {{ config('silisda.version') }} · Satpol PP dan Damkar Kabupaten Tanah Bumbu</footer>
+<footer class="foot"><span>SI-LISDA, Sistem Informasi Linmas Satu Data. Versi {{ config('silisda.version') }}</span><span>{{ config('silisda.motto') }} · <b>{{ config('silisda.credit') }}</b></span></footer>
 </div>
+<nav class="tabs no-print" aria-label="Menu cepat">@foreach(\App\Support\Navigation::tabs() as $t)<a href="{{ $t['url'] }}" @if($t['active']) aria-current="page" @endif>@include('partials.icon',['name'=>$t['icon']])<span>{{ $t['label'] }}</span></a>@endforeach<button type="button" data-menu aria-controls="menu">@include('partials.icon',['name'=>'menu'])<span>Menu</span></button></nav>
 @endauth
 <dialog id="confirm"><p></p><form method="dialog"><button value="yes">Ya, lanjutkan</button> <button value="no" class="secondary">Batal</button></form></dialog>
 @stack('scripts')

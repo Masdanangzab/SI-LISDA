@@ -1,8 +1,10 @@
-# SI-LISDA Ultimate
+# SI-LISDA
 
-Sistem Informasi Satlinmas Satu Data, Satpol PP dan Damkar Kabupaten Tanah Bumbu.
+Sistem Informasi Linmas Satu Data, Satpol PP dan Damkar Kabupaten Tanah Bumbu.
 
-Versi **3.0.0-rc.24**. Status: **Release Candidate (Staging Ready)**, belum untuk produksi. Syarat yang tersisa ada di [PRODUCTION_READINESS](docs/PRODUCTION_READINESS.md).
+Tanah Bumbu BerAKSI. Dev App - Masdan.
+
+Versi **3.0.0-rc.25**. Status: **Release Candidate (Staging Ready)**, belum untuk produksi. Syarat yang tersisa ada di [PRODUCTION_READINESS](docs/PRODUCTION_READINESS.md).
 
 Laporan dari web, portal anggota, WhatsApp, API, dan aduan masyarakat masuk ke satu tabel yang sama, diperiksa petugas berwenang, lalu dihitung di dashboard, peta, dan rekap. Angka capaian hanya memakai laporan terverifikasi.
 
@@ -14,7 +16,7 @@ Perlu PHP 8.3 atau lebih baru, Composer 2, dan MySQL 8.4 atau MariaDB 11.4.
 composer install
 cp .env.example .env            # isi DB_* dan SILISDA_NIK_INDEX_KEY
 php artisan key:generate
-php artisan migrate --seed      # master wilayah dan instrumen IPM 2026
+php artisan migrate --seed      # master wilayah dan instrumen IPM
 php artisan db:seed --class=DemoSeeder   # opsional, data contoh sintetis
 php artisan serve
 ```
