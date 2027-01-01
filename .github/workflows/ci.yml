@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop, staging, 'feature/**', 'fix/**', 'release/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PHP_EXTENSIONS: bcmath, curl, dom, fileinfo, gd, intl, mbstring, pdo_mysql, pdo_sqlite, xml, zip
+
+jobs:
+  kualitas:
+    name: Sintaks, dependensi, dan rahasia
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: '${{ env.PHP_EXTENSIONS }}', coverage: none, tools: composer }
+      - run: composer validate --strict
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Sintaks PHP
+        run: git ls-files '*.php' | grep -v '\.blade\.php$' | xargs -P4 -n1 php -l > /dev/null
+      - name: Kompilasi tampilan
+        run: |
+          php artisan view:cache
+          find storage/framework/views -name '*.php' -print0 | xargs -0 -P4 -n1 php -l > /dev/null
+        env: { APP_KEY: 'base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=' }
+      - name: Sintaks JavaScript
+        run: for f in public/silisda*.js; do node --check "$f"; done
+      - name: Audit kerentanan dependensi
+        run: composer audit --locked
+      - name: Berkas dan kunci terlarang
+        run: |
+          ! git ls-files | grep -E '(^|/)\.env$|\.(sqlite|sql|gpg|pem|p12)$'
+          ! git grep -nE 'base64:[A-Za-z0-9+/]{43}=|EAA[A-Za-z0-9]{40,}|AIza[0-9A-Za-z_-]{35}|sk-[A-Za-z0-9_-]{32,}|-----BEGIN [A-Z ]*PRIVATE KEY' -- ':!phpunit.xml' ':!ops/phpunit-staging.xml' ':!.github' ':!tests'
+
+  tes:
+    name: Tes ${{ matrix.db }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { db: sqlite }
+          - { db: mysql, image: 'mysql:8.4' }
+          - { db: mariadb, image: 'mariadb:11.4' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: '${{ env.PHP_EXTENSIONS }}', coverage: none, tools: composer }
+      - name: Jalankan ${{ matrix.image }}
+        if: matrix.image
+        run: |
+          docker run -d --name db -p 3306:3306 -e MYSQL_ROOT_PASSWORD=ci-only -e MYSQL_DATABASE=silisda_test ${{ matrix.image }}
+          for i in $(seq 60); do php -r 'new PDO("mysql:host=127.0.0.1;dbname=silisda_test","root","ci-only");' 2>/dev/null && exit 0; sleep 2; done
+          docker logs db; exit 1
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Variabel basis data
+        if: matrix.image
+        run: |
+          { echo "DB_CONNECTION=${{ matrix.db }}"; echo DB_HOST=127.0.0.1; echo DB_PORT=3306; echo DB_DATABASE=silisda_test; echo DB_USERNAME=root; echo DB_PASSWORD=ci-only; } >> "$GITHUB_ENV"
+      - run: vendor/bin/phpunit
+      - name: Pemeriksaan aturan
+        if: matrix.db == 'sqlite'
+        run: |
+          for f in tests/check_*.php; do echo "$f"; php "$f"; done
+          python3 ops/test_backup.py
+      - name: Migrasi dan data contoh
+        if: matrix.image
+        env: { APP_ENV: local, APP_KEY: 'base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=', SILISDA_NIK_INDEX_KEY: 'base64:AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=', CACHE_STORE: array, SESSION_DRIVER: array }
+        run: |
+          php artisan migrate:fresh --force
+          php artisan db:seed --class=DemoSeeder --force | grep -v -i sandi
