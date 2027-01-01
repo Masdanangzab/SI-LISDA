@@ -1,0 +1,3 @@
+<div class="report-evidence"><strong>Bukti dukung</strong>
+@forelse($files as $doc)<div>@if($doc->purged_at)<s>{{ $doc->title }}</s> (berkas dihapus: {{ $doc->purge_reason }})@elsecan('view-evidence')<a href="{{ route('ultimate.download',$doc->id) }}">{{ $doc->title }}</a>@else{{ $doc->title }}@endif · {{ number_format($doc->bytes/1024,1,',','.') }} KB · {{ ['pending'=>'Menunggu pemeriksaan','accepted'=>'Diterima internal','rejected'=>'Ditolak'][$doc->status]??$doc->status }} @if($doc->review_note) — {{ $doc->review_note }} @endif</div>
+@empty<p class="muted">Belum ada lampiran.</p>@endforelse</div>

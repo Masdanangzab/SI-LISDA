@@ -1,0 +1,24 @@
+MEMBUKA SI-LISDA DI KOMPUTER WINDOWS
+
+Kebutuhan: Windows 10 atau 11 versi 64-bit, ruang kosong 1 GB. MySQL, XAMPP, dan Composer tidak diperlukan.
+
+1. Klik kanan file ZIP, pilih "Extract All", lalu isi tujuan C:\SI-LISDA.
+   Jangan menjalankan aplikasi dari dalam ZIP, OneDrive, atau folder dengan nama yang sangat panjang.
+2. Buka folder hasil ekstrak dan klik dua kali BUKA-SI-LISDA.bat.
+   Bila Windows menampilkan "Windows protected your PC", pilih "More info", lalu "Run anyway".
+3. Saat pertama kali, ketik 1 untuk data contoh atau 2 untuk aplikasi kosong, lalu Enter. Tunggu sekitar satu menit.
+4. Peramban terbuka di http://127.0.0.1:8000. Masuk memakai surel dan kata sandi yang tampil di jendela hitam.
+   Daftar yang sama tersimpan di AKUN-LOCALHOST.txt.
+5. Biarkan jendela hitam terbuka selama aplikasi dipakai. Tutup jendela itu untuk berhenti.
+   Untuk membuka lagi, klik dua kali BUKA-SI-LISDA.bat. Data sebelumnya tetap ada.
+
+Mulai dari awal: klik dua kali ULANG-DATA.bat. Data lama disisihkan di folder database, tidak dihapus.
+
+Bila PHP tidak dapat dijalankan, pasang Microsoft Visual C++ Redistributable x64 dari
+https://aka.ms/vs/17/release/vc_redist.x64.exe lalu ulangi langkah 2.
+
+Yang perlu diketahui
+- Aplikasi hanya dapat dibuka dari komputer ini, bukan dari ponsel atau komputer lain.
+- Data contoh adalah buatan: nama, NIK, nomor HP, dan titik peta tidak nyata.
+- Gambar dasar peta memerlukan internet. WhatsApp tidak aktif di localhost.
+- Paket ini untuk mencoba. Untuk hosting, gunakan paket hosting dan ikuti docs/DEPLOYMENT_GUIDE.md.

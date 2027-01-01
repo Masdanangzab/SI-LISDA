@@ -1,0 +1,19 @@
+PHP 8.4.24 (cli) (built: Jul 31 2026 05:11:11) (NTS)
+PHP lint: 79 lulus
+PASS overlay/tests/check_evidence_integrity.php
+PASS overlay/tests/check_export_cleanup.php
+PASS overlay/tests/check_ipm2026.php
+PASS overlay/tests/check_ipm_evidence_audit.php
+PASS overlay/tests/check_nik_index.php
+PASS overlay/tests/check_preflight.php
+PASS overlay/tests/check_quality.php
+PASS overlay/tests/check_report_evidence.php
+PASS overlay/tests/check_reporting.php
+PASS overlay/tests/check_scope.php
+PASS overlay/tests/check_security_rc9.php
+PASS overlay/tests/check_ultimate.php
+PASS overlay/tests/check_v3.php
+PASS overlay/tests/check_wilayah.php
+Shell syntax PASS
+Docker belum tersedia
+Probe exit: 1

@@ -1,0 +1,15 @@
+<?php
+// New installation only. Never overlays an existing project.
+function fail(string $message):never {fwrite(STDERR,$message.PHP_EOL);exit(1);}
+function run(string $command):void {passthru($command,$code);if($code!==0)fail('Perintah gagal; periksa pesan di atas. Folder parsial tidak dihapus otomatis.');}
+if(PHP_VERSION_ID<80300)fail('PHP 8.3+ diperlukan.');
+foreach(['ctype','curl','dom','fileinfo','filter','hash','mbstring','openssl','pcre','PDO','pdo_mysql','session','tokenizer','xml','xmlwriter','zip','gd','simplexml','xmlreader','zlib','mbstring'] as $ext)if(!extension_loaded($ext))fail('Ekstensi PHP belum tersedia: '.$ext);
+$target=$argv[1]??'si-lisda';if(!preg_match('/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/D',$target))fail('Nama folder hanya huruf, angka, garis bawah atau tanda hubung. Jalankan dari direktori kerja.');
+if(file_exists($target)||is_link($target))fail('Folder tujuan sudah ada. Pilih folder baru; tidak menimpa proyek lama.');
+run('composer --version');run('composer create-project laravel/laravel '.$target.' "13.*" --no-interaction --no-scripts');
+$dest=realpath($target);if(!$dest)fail('Folder Laravel tidak ditemukan.');
+$src=__DIR__.'/overlay';$it=new RecursiveIteratorIterator(new RecursiveDirectoryIterator($src,FilesystemIterator::SKIP_DOTS));foreach($it as $file){$rel=substr($file->getPathname(),strlen($src)+1);$out=$dest.DIRECTORY_SEPARATOR.$rel;if(!is_dir(dirname($out)))mkdir(dirname($out),0775,true);if(!copy($file->getPathname(),$out))fail('Gagal menyalin '.$rel);}
+chdir($dest);if(!file_exists('.env'))copy('.env.example','.env');
+$env=file_get_contents('.env');foreach(['SILISDA_NIK_INDEX_KEY'=>'base64:'.base64_encode(random_bytes(32)),'APP_NAME'=>'"SI-LISDA"','APP_ENV'=>'local','APP_DEBUG'=>'false','APP_URL'=>'http://127.0.0.1:8000','APP_LOCALE'=>'id','DB_CONNECTION'=>'mysql','DB_HOST'=>'127.0.0.1','DB_PORT'=>'3306','DB_DATABASE'=>'silisda_db','DB_USERNAME'=>'silisda','DB_PASSWORD'=>'','SESSION_SECURE_COOKIE'=>'false'] as $k=>$v){$pattern='/^'.preg_quote($k,'/').'=.*$/m';if(preg_match($pattern,$env))$env=preg_replace($pattern,$k.'='.$v,$env);else $env.="\n".$k.'='.$v;}file_put_contents('.env',$env);
+run('composer require laravel/framework:^13.46 bacon/bacon-qr-code:^3.0 phpoffice/phpspreadsheet:^5.0 dompdf/dompdf:^3.1 --no-interaction');run('php ops/check-framework-lock.php');run('composer audit --locked --no-interaction');run('php artisan key:generate --force');run('php artisan config:clear');
+echo "\nSOURCE TERPASANG. Belum ada database atau akun.\n";echo "Sunting .env untuk kredensial MySQL database kosong, lalu jalankan dari folder $target:\nphp artisan migrate\nphp artisan db:seed --class=WilayahTanbuSeeder\nphp artisan db:seed --class=Ipm2026Seeder\nphp artisan silisda:admin\nphp artisan route:list\nphp artisan test\nphp artisan serve --host=127.0.0.1\n";

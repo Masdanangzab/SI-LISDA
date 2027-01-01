@@ -1,0 +1,250 @@
+test_changed (__main__.TestBackup.test_changed) ... ok
+test_extra (__main__.TestBackup.test_extra) ... ok
+test_missing (__main__.TestBackup.test_missing) ... ok
+test_roundtrip (__main__.TestBackup.test_roundtrip) ... ok
+test_symlink (__main__.TestBackup.test_symlink) ... ok
+test_traversal (__main__.TestBackup.test_traversal) ... ok
+test_valid (__main__.TestBackup.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.013s
+
+OK
+No syntax errors detected in ./overlay/routes/web.php
+No syntax errors detected in ./overlay/routes/ipm2026.php
+No syntax errors detected in ./overlay/routes/console.php
+No syntax errors detected in ./overlay/routes/v3.php
+No syntax errors detected in ./overlay/routes/ultimate.php
+No syntax errors detected in ./overlay/resources/views/ipm/final2026.blade.php
+No syntax errors detected in ./overlay/resources/views/silisda/map-layer.blade.php
+No syntax errors detected in ./overlay/resources/views/silisda/card.blade.php
+No syntax errors detected in ./overlay/resources/views/silisda/admin.blade.php
+No syntax errors detected in ./overlay/resources/views/silisda/member-form.blade.php
+No syntax errors detected in ./overlay/resources/views/silisda/layout.blade.php
+No syntax errors detected in ./overlay/resources/views/silisda/members.blade.php
+No syntax errors detected in ./overlay/resources/views/silisda/verify.blade.php
+No syntax errors detected in ./overlay/resources/views/silisda/wilayah-edit.blade.php
+No syntax errors detected in ./overlay/resources/views/silisda/record-form.blade.php
+No syntax errors detected in ./overlay/resources/views/silisda/login.blade.php
+No syntax errors detected in ./overlay/resources/views/silisda/records.blade.php
+No syntax errors detected in ./overlay/resources/views/silisda/quality.blade.php
+No syntax errors detected in ./overlay/resources/views/silisda/call112.blade.php
+No syntax errors detected in ./overlay/resources/views/silisda/gis.blade.php
+No syntax errors detected in ./overlay/resources/views/silisda/home.blade.php
+No syntax errors detected in ./overlay/resources/views/ultimate/receipt.blade.php
+No syntax errors detected in ./overlay/resources/views/ultimate/innovation.blade.php
+No syntax errors detected in ./overlay/resources/views/ultimate/command.blade.php
+No syntax errors detected in ./overlay/resources/views/ultimate/queue.blade.php
+No syntax errors detected in ./overlay/resources/views/ultimate/iks.blade.php
+No syntax errors detected in ./overlay/resources/views/ultimate/assignment.blade.php
+No syntax errors detected in ./overlay/resources/views/ultimate/attachment-list.blade.php
+No syntax errors detected in ./overlay/resources/views/ultimate/assistant.blade.php
+No syntax errors detected in ./overlay/resources/views/ultimate/assignments.blade.php
+No syntax errors detected in ./overlay/resources/views/ultimate/candidates.blade.php
+No syntax errors detected in ./overlay/resources/views/ultimate/public.blade.php
+No syntax errors detected in ./overlay/resources/views/ultimate/post.blade.php
+No syntax errors detected in ./overlay/resources/views/ultimate/documents.blade.php
+No syntax errors detected in ./overlay/resources/views/ultimate/attachment-input.blade.php
+No syntax errors detected in ./overlay/resources/views/v3/iks.blade.php
+No syntax errors detected in ./overlay/resources/views/v3/alerts.blade.php
+No syntax errors detected in ./overlay/resources/views/v3/ai.blade.php
+No syntax errors detected in ./overlay/resources/views/v3/teams.blade.php
+No syntax errors detected in ./overlay/app/Http/Middleware/PrivateResponse.php
+No syntax errors detected in ./overlay/app/Http/Controllers/SilisdaController.php
+No syntax errors detected in ./overlay/app/Http/Controllers/PublicServiceController.php
+No syntax errors detected in ./overlay/app/Http/Controllers/Ipm2026Controller.php
+No syntax errors detected in ./overlay/app/Http/Controllers/UltimateController.php
+No syntax errors detected in ./overlay/app/Http/Controllers/SessionController.php
+No syntax errors detected in ./overlay/app/Http/Controllers/V3Controller.php
+No syntax errors detected in ./overlay/app/Providers/AppServiceProvider.php
+No syntax errors detected in ./overlay/app/Models/User.php
+No syntax errors detected in ./overlay/app/Support/ReleaseRules.php
+No syntax errors detected in ./overlay/app/Support/DataQuality.php
+No syntax errors detected in ./overlay/app/Support/WilayahTanbu.php
+No syntax errors detected in ./overlay/app/Support/Ipm2026.php
+No syntax errors detected in ./overlay/app/Support/ReportEvidence.php
+No syntax errors detected in ./overlay/app/Support/UltimateRules.php
+No syntax errors detected in ./overlay/app/Support/IksRubric.php
+No syntax errors detected in ./overlay/app/Support/EvidenceIntegrity.php
+No syntax errors detected in ./overlay/app/Support/IpmEvidenceAudit.php
+No syntax errors detected in ./overlay/app/Support/Scope.php
+No syntax errors detected in ./overlay/app/Console/Commands/SilisdaAdmin.php
+No syntax errors detected in ./overlay/app/Console/Commands/RefreshSilisdaAlerts.php
+No syntax errors detected in ./overlay/app/Console/Commands/AuditSilisdaEvidence.php
+No syntax errors detected in ./overlay/app/Console/Commands/ImportWilayah.php
+No syntax errors detected in ./overlay/app/Console/Commands/ImportBatasWilayah.php
+No syntax errors detected in ./overlay/database/seeders/Ipm2026Seeder.php
+No syntax errors detected in ./overlay/database/seeders/WilayahTanbuSeeder.php
+No syntax errors detected in ./overlay/database/migrations/2026_12_10_000004_create_ultimate_tables.php
+No syntax errors detected in ./overlay/database/migrations/2026_12_10_000002_create_wilayah_imports.php
+No syntax errors detected in ./overlay/database/migrations/2026_12_10_000000_create_silisda_core.php
+No syntax errors detected in ./overlay/database/migrations/2026_12_13_000007_add_ipm_evidence_hash.php
+No syntax errors detected in ./overlay/database/migrations/2026_12_10_000003_create_wilayah_corrections.php
+No syntax errors detected in ./overlay/database/migrations/2026_12_10_000006_extend_report_evidence.php
+No syntax errors detected in ./overlay/database/migrations/2026_12_10_000005_create_v3_tables.php
+No syntax errors detected in ./overlay/database/migrations/2026_12_10_000001_create_silisda_ipm2026_tables.php
+No syntax errors detected in ./overlay/database/migrations/2026_12_14_000008_version_ipm_evidence.php
+No syntax errors detected in ./overlay/bootstrap/app.php
+No syntax errors detected in ./overlay/tests/Feature/V3AccessTest.php
+No syntax errors detected in ./overlay/tests/Feature/IpmRecoveryTest.php
+No syntax errors detected in ./overlay/tests/Feature/SilisdaAccessTest.php
+No syntax errors detected in ./overlay/tests/Feature/SilisdaQualityTest.php
+No syntax errors detected in ./overlay/tests/Feature/UltimateAccessTest.php
+No syntax errors detected in ./overlay/tests/Feature/ExampleTest.php
+No syntax errors detected in ./overlay/tests/Feature/SilisdaV11Test.php
+No syntax errors detected in ./overlay/tests/Feature/ReportEvidenceTest.php
+No syntax errors detected in ./overlay/tests/check_ultimate.php
+No syntax errors detected in ./overlay/tests/check_v3.php
+No syntax errors detected in ./overlay/tests/check_ipm_evidence_audit.php
+No syntax errors detected in ./overlay/tests/check_report_evidence.php
+No syntax errors detected in ./overlay/tests/check_evidence_integrity.php
+No syntax errors detected in ./overlay/tests/check_quality.php
+No syntax errors detected in ./overlay/tests/check_scope.php
+No syntax errors detected in ./overlay/tests/check_ipm2026.php
+No syntax errors detected in ./overlay/tests/check_wilayah.php
+No syntax errors detected in ./overlay/config/silisda_v3.php
+No syntax errors detected in ./overlay/config/ipm2026.php
+No syntax errors detected in ./overlay/config/silisda.php
+No syntax errors detected in ./overlay/config/ultimate.php
+No syntax errors detected in ./install.php
+PASS valid multi-chunk
+PASS changed same size
+PASS truncated
+PASS appended
+PASS bad hash
+PASS empty
+PASS oversize metadata
+PASS missing stream
+8/8 PASS
+PASS: 28 indikator unik
+PASS: 5 subdimensi
+PASS: Bobot subdimensi 1,000
+PASS: Bobot internal asli dipertahankan
+PASS: Draf kosong ditolak
+PASS: Ada tanpa evidence ditolak
+PASS: Ada dengan evidence memenuhi kelengkapan
+PASS: Tidak ada tidak mensyaratkan evidence
+PASS: Simulasi maksimum 100%
+PASS: Tanpa evidence kesiapan 0%
+PASS: Bukti lama pada jawaban tidak ada tidak dihitung
+PASS: Kontribusi kelompok C 60,8%
+PASS: Nilai resmi tidak diaktifkan
+PASS new direct valid
+PASS new direct altered
+PASS new direct malformed hash
+PASS linked conflicting hash
+PASS linked matching hash
+PASS linked valid
+PASS linked modified
+PASS linked missing source
+PASS legacy size only
+PASS legacy truncated
+PASS legacy appended
+PASS missing stream
+PASS oversize
+13/13 PASS
+PASS missing fields
+PASS complete fields
+PASS blank fields
+PASS pending complaint
+PASS verified complaint
+PASS damaged post
+PASS invalid coords
+PASS missing coords
+PASS valid post
+PASS other module
+10/10 PASS
+PASS wajib kegiatan
+PASS wajib poskamling
+PASS wajib posyandu
+PASS wajib kapasitas
+PASS wajib sarpras
+PASS wajib kebijakan
+PASS wajib anggaran
+PASS aduan awal tidak wajib
+PASS aduan verifikasi wajib
+PASS aduan ditolak tidak wajib
+PASS darurat awal tidak wajib
+PASS darurat koordinasi tidak wajib
+PASS darurat selesai wajib
+PASS maksimal 5 file
+PASS maksimal 10 MiB
+PASS jenis MIME terbatas
+PASS aturan upload wajib
+PASS aturan upload opsional
+PASS kategori kegiatan
+PASS kategori kapasitas
+PASS kategori sarpras
+PASS kategori anggaran
+PASS empat relasi eksplisit
+23/23 PASS
+PASS scope 1
+PASS scope 2
+PASS scope 3
+PASS scope 4
+PASS scope 5
+PASS scope 6
+PASS scope 7
+PASS scope 8
+PASS scope 9
+PASS scope 10
+PASS scope 11
+PASS scope 12
+12/12 PASS
+PASS pelatihan
+PASS hibah
+PASS RPJMD
+PASS unknown
+PASS patroli
+PASS issue
+PASS no bypass
+PASS closed final
+PASS cancel
+PASS self review
+PASS review
+PASS repeat review
+PASS empty denominator
+PASS report coverage
+PASS no baseline
+PASS efficiency
+PASS negative improvement
+17/17 PASS
+PASS weights sum 100
+PASS all seven metrics
+PASS full
+PASS zero
+PASS half
+PASS zero denominator
+PASS reject impossible subset
+PASS cap above target
+PASS missing metric
+PASS reject float
+PASS reject negative
+PASS reject extra
+PASS AI aggregate bands
+PASS AI discard private fields
+PASS AI no store
+PASS AI reject arbitrary prompt
+PASS AI text extraction
+PASS AI empty output
+PASS AI no reasoning exposure
+PASS alerts none
+PASS alerts all
+21/21 PASS
+PASS 12 kecamatan
+PASS 157 wilayah
+PASS 5 kelurahan
+PASS 152 desa
+PASS validasi struktur lengkap sintetis
+PASS tolak cakupan kurang
+PASS tolak kode ganda
+PASS tolak kabupaten lain
+PASS tolak induk salah
+PASS tolak kode jenis salah
+PASS tolak nama tidak cocok
+PASS tolak kode kosong
+PASS snapshot 157 kode terisi
+PASS contoh kode Batulicin
+PASS contoh kode Kusan Hilir
+PASS contoh kode Teluk Kepayang
+16/16 PASS

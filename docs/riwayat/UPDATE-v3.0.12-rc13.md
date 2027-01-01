@@ -1,0 +1,6 @@
+# RC13 — 21 Desember 2026: pengujian penerimaan privasi anggota
+Baseline RC12 ZIP. Tambahan MemberPrivacyTest (dua skenario fitur): enkripsi NIK/alamat, penolakan duplikasi lintas desa, penolakan edit/KTA/update lintas desa, status QR publik tanpa identitas, kartu nonaktif dan token tidak dikenal. Data sintetis. Tidak mengubah kode bisnis, database, wilayah atau IPM.
+
+Jalankan pada instalasi disposable RC12/RC13 melalui staging/run.sh; tes otomatis masuk suite Feature. Untuk tes terfokus pada container yang sudah disiapkan, gunakan konfigurasi ops/phpunit-staging.xml dengan filter MemberPrivacyTest, hanya setelah memastikan lingkungan terisolasi. PHPUnit belum dijalankan di sini.
+
+Temuan review P0: nik_hash memakai HMAC dengan config('app.key'); rotasi APP_KEY tanpa migrasi hash dapat membuat NIK lama tidak terdeteksi. Jangan rotasi kunci secara ad hoc. Rancang kunci indeks NIK terpisah, migrasi terkontrol, rekonsiliasi duplikat dan tes konkurensi MySQL sebelum produksi. Jangan mengubah data asli. QR saat ini membuktikan status token, bukan keaslian kartu fisik. Tes baru belum menguji konkurensi, audit log, ekspor atau kebocoran log server. Tidak ada PR/deploy. Referensi 21 Desember: https://laravel.com/php/docs/13.x/testing dan https://laravel.com/php/docs/database-testing.

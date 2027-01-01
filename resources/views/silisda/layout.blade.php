@@ -1,0 +1,56 @@
+@php($nav = auth()->check() ? \App\Support\Navigation::groups() : [])
+@php($current = collect($nav)->map(fn ($g) => ($i = collect($g['items'])->firstWhere('active', true)) ? ['group' => $g['title']] + $i : null)->filter()->first())
+@php($unread = auth()->check() ? \Illuminate\Support\Facades\DB::table('silisda_notifications')->where('user_id', auth()->id())->whereNull('read_at')->count() : 0)
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="@yield('robots','noindex,nofollow')">
+<meta name="theme-color" content="#0b74b8">
+<title>@yield('title', $current['label'] ?? 'SI-LISDA') · SI-LISDA Tanah Bumbu</title>
+<script nonce="{{ $cspNonce ?? '' }}">try{const t=localStorage.getItem('silisda-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="{{ asset('silisda.css') }}?v={{ config('silisda.version') }}"><link rel="manifest" href="{{ asset('silisda.webmanifest') }}"><link rel="icon" href="{{ asset('silisda-icon.svg') }}">
+<script defer src="{{ asset('silisda-pwa.js') }}?v={{ config('silisda.version') }}"></script><script defer src="{{ asset('silisda-app.js') }}?v={{ config('silisda.version') }}"></script>
+@stack('head')
+</head>
+<body class="{{ auth()->check() ? 'app' : 'guest' }}">
+<a class="skip" href="#isi">Langsung ke isi</a>
+@auth
+<aside class="side" id="menu" aria-label="Menu utama">
+<a class="brand" href="{{ route('home') }}"><img src="{{ asset('silisda-icon.svg') }}" alt="" width="44" height="44"><span><strong>SI-LISDA</strong><small>Sistem Informasi Linmas<br>Satu Data</small></span></a>
+<nav>@foreach($nav as $g)<details @if(($current['group'] ?? 'Utama') === $g['title'] || $loop->first) open @endif><summary>{{ $g['title'] }}</summary>
+@foreach($g['items'] as $i)<a href="{{ $i['url'] }}" @if($i['active']) class="active" aria-current="page" @endif>@include('partials.icon',['name'=>$i['icon']])<span>{{ $i['label'] }}</span></a>
+@endforeach</details>
+@endforeach</nav>
+</aside>
+<div class="veil" data-menu-close></div>
+<div class="page-wrap">
+<header class="top">
+<button class="ghost menu-btn" type="button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Buka menu">@include('partials.icon',['name'=>'menu'])</button>
+<nav class="crumb" aria-label="Jejak navigasi"><a href="{{ route('home') }}">Beranda</a>@if($current)<span>{{ $current['group'] }}</span><a href="{{ $current['url'] }}">{{ $current['label'] }}</a>@endif
+@hasSection('crumb')<span aria-current="page">@yield('crumb')</span>@endif</nav>
+<span class="net" data-net role="status" hidden></span>
+<button class="ghost" type="button" data-theme-toggle aria-label="Ganti mode gelap atau terang">@include('partials.icon',['name'=>'moon'])</button>
+<a class="ghost bell" href="{{ route('notifications') }}" aria-label="Notifikasi, {{ $unread }} belum dibaca">@include('partials.icon',['name'=>'bell'])@if($unread)<b>{{ $unread > 99 ? '99+' : $unread }}</b>@endif</a>
+<a class="who" href="{{ route('account') }}"><i aria-hidden="true">{{ mb_strtoupper(collect(explode(' ', auth()->user()->name))->filter()->take(2)->map(fn ($w) => mb_substr($w, 0, 1))->implode('')) }}</i><span><strong>{{ auth()->user()->name }}</strong><small>{{ \App\Support\Scope::LABELS[auth()->user()->role] ?? auth()->user()->role }}</small></span></a>
+<form method="post" action="{{ route('logout') }}" data-logout>@csrf<button class="ghost" aria-label="Keluar">@include('partials.icon',['name'=>'out'])</button></form>
+</header>
+<main id="isi">
+@else
+<div class="hero"><h2>Layanan Trantibum dan Linmas Tanah Bumbu</h2><p>Laporan, anggota, dan kegiatan Linmas dalam satu data.</p>@include('partials.hero-image')</div>
+<main id="isi" class="login">
+<div class="guest-brand"><a href="{{ route('home') }}"><img src="{{ asset('silisda-logo.svg') }}" alt="SI-LISDA, Sistem Informasi Linmas Satu Data" width="290" height="68"></a></div>
+@endauth
+@if(session('ok'))<p class="success" role="status">{{ session('ok') }}</p>@endif
+@if(session('reveal'))<p class="notice" role="status">{{ session('reveal') }}</p>@endif
+@if($errors->any())<div class="error" role="alert"><strong>Periksa kembali:</strong><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
+@yield('content')
+@guest<p class="credit">Satpol PP dan Damkar Kabupaten Tanah Bumbu<br><b>{{ config('silisda.credit') }}</b></p>@endguest
+</main>
+@auth
+<footer class="foot"><span>SI-LISDA, Sistem Informasi Linmas Satu Data. Versi {{ config('silisda.version') }}</span><span><b>{{ config('silisda.credit') }}</b></span></footer>
+</div>
+<nav class="tabs no-print" aria-label="Menu cepat">@foreach(\App\Support\Navigation::tabs() as $t)<a href="{{ $t['url'] }}" @if($t['active']) aria-current="page" @endif>@include('partials.icon',['name'=>$t['icon']])<span>{{ $t['label'] }}</span></a>@endforeach<button type="button" data-menu aria-controls="menu">@include('partials.icon',['name'=>'menu'])<span>Menu</span></button></nav>
+@endauth
+<dialog id="confirm"><p></p><form method="dialog"><button value="yes">Ya, lanjutkan</button> <button value="no" class="secondary">Batal</button></form></dialog>
+@stack('scripts')
+</body></html>

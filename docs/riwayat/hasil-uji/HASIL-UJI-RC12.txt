@@ -1,0 +1,234 @@
+PHP 8.4.24 (cli) (built: Jul 31 2026 05:11:11) (NTS)
+Copyright (c) The PHP Group
+Built by Debian
+Zend Engine v4.4.24, Copyright (c) Zend Technologies
+    with Zend OPcache v8.4.24, Copyright (c), by Zend Technologies
+{
+    "php_compatible": true,
+    "missing_extensions": [
+        "curl",
+        "dom",
+        "mbstring",
+        "pdo_mysql",
+        "pdo_sqlite",
+        "xml",
+        "xmlwriter",
+        "zip",
+        "gd",
+        "simplexml",
+        "xmlreader"
+    ],
+    "composer_available": false
+}
+preflight exit=1
+Docker tidak tersedia
+shell syntax exit=0
+=== overlay/tests/check_evidence_integrity.php
+PASS valid multi-chunk
+PASS changed same size
+PASS truncated
+PASS appended
+PASS bad hash
+PASS empty
+PASS oversize metadata
+PASS missing stream
+8/8 PASS
+exit=0
+=== overlay/tests/check_export_cleanup.php
+PASS dry run only
+PASS expired removed
+PASS fresh preserved
+PASS symlink preserved
+PASS directory preserved
+PASS hardlink and unrelated preserved
+PASS idempotent
+PASS missing directory
+PASS public directory rejected
+9 checks passed
+exit=0
+=== overlay/tests/check_ipm2026.php
+PASS: 28 indikator unik
+PASS: 5 subdimensi
+PASS: Bobot subdimensi 1,000
+PASS: Bobot internal asli dipertahankan
+PASS: Draf kosong ditolak
+PASS: Ada tanpa evidence ditolak
+PASS: Ada dengan evidence memenuhi kelengkapan
+PASS: Tidak ada tidak mensyaratkan evidence
+PASS: Simulasi maksimum 100%
+PASS: Tanpa evidence kesiapan 0%
+PASS: Bukti lama pada jawaban tidak ada tidak dihitung
+PASS: Kontribusi kelompok C 60,8%
+PASS: Nilai resmi tidak diaktifkan
+exit=0
+=== overlay/tests/check_ipm_evidence_audit.php
+PASS new direct valid
+PASS new direct altered
+PASS new direct malformed hash
+PASS linked conflicting hash
+PASS linked matching hash
+PASS linked valid
+PASS linked modified
+PASS linked missing source
+PASS legacy size only
+PASS legacy truncated
+PASS legacy appended
+PASS missing stream
+PASS oversize
+13/13 PASS
+exit=0
+=== overlay/tests/check_preflight.php
+PASS compatible
+PASS old PHP
+PASS unvalidated PHP
+PASS missing driver
+PASS missing composer
+PASS sqlite tests unavailable
+exit=0
+=== overlay/tests/check_quality.php
+PASS missing fields
+PASS complete fields
+PASS blank fields
+PASS pending complaint
+PASS verified complaint
+PASS damaged post
+PASS invalid coords
+PASS missing coords
+PASS valid post
+PASS other module
+10/10 PASS
+exit=0
+=== overlay/tests/check_report_evidence.php
+PASS wajib kegiatan
+PASS wajib poskamling
+PASS wajib posyandu
+PASS wajib kapasitas
+PASS wajib sarpras
+PASS wajib kebijakan
+PASS wajib anggaran
+PASS aduan awal tidak wajib
+PASS aduan verifikasi wajib
+PASS aduan ditolak tidak wajib
+PASS darurat awal tidak wajib
+PASS darurat koordinasi tidak wajib
+PASS darurat selesai wajib
+PASS maksimal 5 file
+PASS maksimal 10 MiB
+PASS jenis MIME terbatas
+PASS aturan upload wajib
+PASS aturan upload opsional
+PASS kategori kegiatan
+PASS kategori kapasitas
+PASS kategori sarpras
+PASS kategori anggaran
+PASS empat relasi eksplisit
+23/23 PASS
+exit=0
+=== overlay/tests/check_reporting.php
+PASS reporting 1
+PASS reporting 2
+PASS reporting 3
+PASS reporting 4
+PASS reporting 5
+exit=0
+=== overlay/tests/check_scope.php
+PASS scope 1
+PASS scope 2
+PASS scope 3
+PASS scope 4
+PASS scope 5
+PASS scope 6
+PASS scope 7
+PASS scope 8
+PASS scope 9
+PASS scope 10
+PASS scope 11
+PASS scope 12
+12/12 PASS
+exit=0
+=== overlay/tests/check_security_rc9.php
+PASS PDF signature and EOF
+PASS PDF truncated
+PASS script rejected
+PASS empty rejected
+PASS PNG header
+PASS oversize rejected
+PASS missing rejected
+PASS symlink rejected
+PASS unique exports
+PASS private permissions
+PASS public directory rejected
+11 checks passed
+exit=0
+=== overlay/tests/check_ultimate.php
+PASS pelatihan
+PASS hibah
+PASS RPJMD
+PASS unknown
+PASS patroli
+PASS issue
+PASS no bypass
+PASS closed final
+PASS cancel
+PASS self review
+PASS review
+PASS repeat review
+PASS empty denominator
+PASS report coverage
+PASS no baseline
+PASS efficiency
+PASS negative improvement
+17/17 PASS
+exit=0
+=== overlay/tests/check_v3.php
+PASS weights sum 100
+PASS all seven metrics
+PASS full
+PASS zero
+PASS half
+PASS zero denominator
+PASS reject impossible subset
+PASS cap above target
+PASS missing metric
+PASS reject float
+PASS reject negative
+PASS reject extra
+PASS AI aggregate bands
+PASS AI discard private fields
+PASS AI no store
+PASS AI reject arbitrary prompt
+PASS AI text extraction
+PASS AI empty output
+PASS AI no reasoning exposure
+PASS alerts none
+PASS alerts all
+21/21 PASS
+exit=0
+=== overlay/tests/check_wilayah.php
+PASS 12 kecamatan
+PASS 157 wilayah
+PASS 5 kelurahan
+PASS 152 desa
+PASS validasi struktur lengkap sintetis
+PASS tolak cakupan kurang
+PASS tolak kode ganda
+PASS tolak kabupaten lain
+PASS tolak induk salah
+PASS tolak kode jenis salah
+PASS tolak nama tidak cocok
+PASS tolak kode kosong
+PASS snapshot 157 kode terisi
+PASS contoh kode Batulicin
+PASS contoh kode Kusan Hilir
+PASS contoh kode Teluk Kepayang
+16/16 PASS
+exit=0
+=== PHP lint
+lint exit=0
+73 /tmp/sl12lint
+=== backup
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.014s
+
+OK

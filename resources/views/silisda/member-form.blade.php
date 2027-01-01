@@ -1,0 +1,17 @@
+@extends('silisda.layout')
+@section('crumb',$item?'Ubah':'Tambah')
+@section('content')
+<div class="head"><h1>{{ $item?'Ubah data '.$item->name:'Tambah anggota' }}</h1></div>
+<section><p class="notice">NIK, alamat, dan nomor HP adalah data terbatas dan disimpan terenkripsi. NIK tidak ditampilkan ulang; kosongkan bila tidak diganti.</p>
+<form method="post" enctype="multipart/form-data" action="{{ route('members.save',$item?->id) }}">@csrf
+<fieldset><legend>Identitas</legend>@include('partials.village-select',['value'=>$item?->village_id])
+<div class="row"><div><label for="name">Nama lengkap</label><input id="name" name="name" value="{{ old('name',$item?->name) }}" maxlength="150" required></div><div><label for="nik">NIK (16 digit)</label><input id="nik" name="nik" inputmode="numeric" pattern="[0-9]{16}" maxlength="16" autocomplete="off" @required(!$item) @disabled($item && !auth()->user()->can('manage-silisda'))></div>
+<div><label for="gender">Jenis kelamin</label><select id="gender" name="gender" required><option value="L" @selected(old('gender',$item?->gender)==='L')>Laki-laki</option><option value="P" @selected(old('gender',$item?->gender)==='P')>Perempuan</option></select></div>
+<div><label for="birth_place">Tempat lahir</label><input id="birth_place" name="birth_place" maxlength="100" value="{{ old('birth_place',$item?->birth_place) }}"></div><div><label for="birth_date">Tanggal lahir</label><input id="birth_date" type="date" name="birth_date" value="{{ old('birth_date',substr((string)$item?->birth_date,0,10)) }}"></div>
+<div><label for="education">Pendidikan terakhir</label><select id="education" name="education"><option value="">—</option>@foreach(\App\Support\Members::EDUCATION as $e)<option @selected(old('education',$item?->education)===$e)>{{ $e }}</option>@endforeach</select></div><div><label for="occupation">Pekerjaan</label><input id="occupation" name="occupation" maxlength="100" value="{{ old('occupation',$item?->occupation) }}"></div></div>
+<label for="address">Alamat</label><textarea id="address" name="address" maxlength="1000" autocomplete="off">{{ $item?->address }}</textarea>
+<div class="row"><div><label for="phone">Nomor WhatsApp</label><input id="phone" name="phone" type="tel" value="{{ $item?->phone }}" autocomplete="off" maxlength="40" placeholder="08…"><p class="muted">Nomor ini dikenali saat anggota melapor lewat WhatsApp.</p></div><div><label for="photo">Foto (JPG/PNG, maks. 5 MB)</label><input id="photo" type="file" name="photo" accept=".jpg,.jpeg,.png"></div></div></fieldset>
+<fieldset><legend>Keanggotaan</legend><div class="row"><div><label for="position">Jabatan</label><input id="position" name="position" maxlength="100" value="{{ old('position',$item?->position) }}"></div><div><label for="sk_number">Nomor SK</label><input id="sk_number" name="sk_number" maxlength="150" value="{{ old('sk_number',$item?->sk_number) }}"></div><div><label for="appointed_on">Tanggal pengangkatan</label><input id="appointed_on" type="date" name="appointed_on" value="{{ old('appointed_on',substr((string)$item?->appointed_on,0,10)) }}"></div>
+<div><label for="active">Status</label><select id="active" name="active"><option value="1" @selected(old('active',$item?->active??1)==1)>Aktif</option><option value="0" @selected(old('active',$item?->active??1)==0)>Nonaktif</option></select></div></div></fieldset>
+<button>Simpan</button> <a class="btn secondary" href="{{ $item?route('members.show',$item->id):route('members') }}">Batal</a></form></section>
+@endsection

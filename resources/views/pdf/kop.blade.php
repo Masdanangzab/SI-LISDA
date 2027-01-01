@@ -1,0 +1,1 @@
+<div class="kaki">SI-LISDA, Sistem Informasi Linmas Satu Data</div><div class="kop"><img src="data:image/png;base64,{{ base64_encode(file_get_contents(resource_path('brand/ikon.png'))) }}" width="42" style="float:left" alt="">PEMERINTAH KABUPATEN TANAH BUMBU<br>SATUAN POLISI PAMONG PRAJA DAN PEMADAM KEBAKARAN<br><strong>{{ $judul }}</strong></div>

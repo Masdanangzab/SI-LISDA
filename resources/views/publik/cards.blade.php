@@ -1,0 +1,1 @@
+<div class="pub-cards">@foreach($items as $a)<a class="card" href="{{ route('education.read',$a->slug) }}"><span class="tag info">{{ config('trantib.topics')[$a->category] ?? $a->category }}</span><h3>{{ $a->title }}</h3><p>{{ $a->summary }}</p></a>@endforeach</div>
