@@ -4,7 +4,7 @@ namespace App\Support;
 /** Read-only verification; never exposes paths or document content to callers. */
 final class EvidenceIntegrity {
     public static function matches($stream, string $expectedHash, int $expectedBytes): bool {
-        if (!is_resource($stream) || $expectedBytes < 1 || $expectedBytes > 10485760 || !preg_match('/^[a-f0-9]{64}$/D', $expectedHash)) return false;
+        if (!is_resource($stream) || $expectedBytes < 1 || $expectedBytes > 16777216 || !preg_match('/^[a-f0-9]{64}$/D', $expectedHash)) return false;
         $ctx = hash_init('sha256');
         $bytes = 0;
         while (!feof($stream)) {

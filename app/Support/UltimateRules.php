@@ -4,9 +4,9 @@ final class UltimateRules {
  // Kandidat saja, tidak otomatis memenuhi indikator IPM.
  public static function candidates(string $module,array $d):array {
   return match($module){
-   'kegiatan'=>match($d['jenis']??''){'pemetaan'=>['A1'],'deteksi_dini'=>['A2'],'cegah_dini'=>['A3'],'patroli'=>['A4'],'pembinaan'=>['A5'],'kearifan_lokal'=>['A7'],'unggulan'=>['A8'],default=>[]},
+   'kegiatan'=>match($d['jenis']??''){'pemetaan'=>['A1'],'deteksi_dini'=>['A2'],'cegah_dini'=>['A3'],'patroli','ronda_malam','siskamling','pengamanan_masyarakat','pengamanan_fasum'=>['A4'],'pembinaan'=>['A5'],'kearifan_lokal'=>['A7'],'unggulan'=>['A8'],default=>[]},
    'kebijakan'=>match($d['jenis']??''){'sk_pembentukan'=>['B1'],'sk_pengukuhan'=>['B2'],'rpjmd'=>['B3','D3'],'pedoman'=>['B4'],'sosialisasi'=>['B5'],'instrumen_monitoring'=>['B6'],'monitoring'=>['B7'],'instrumen_evaluasi'=>['B8'],'evaluasi'=>['B9'],'pembahasan'=>['B10'],default=>[]},
-   'kapasitas'=>match($d['jenis']??''){'pelatihan'=>['C1'],'penghargaan_prestasi'=>['C2'],'penghargaan_pengabdian'=>['C3'],'program_unggulan'=>['C4'],default=>[]},
+   'kapasitas'=>match($d['jenis']??''){'pelatihan','bimtek','pembinaan_fisik','kesamaptaan','simulasi_bencana','pertolongan_pertama','kedisiplinan','pembinaan_linmas'=>['C1'],'penghargaan_prestasi'=>['C2'],'penghargaan_pengabdian'=>['C3'],'program_unggulan'=>['C4'],default=>[]},
    'sarpras'=>in_array($d['sumber']??'',['bantuan','hibah'],true)?['E1','E2']:['E1'],
    'anggaran'=>['D4'], default=>[]};
  }

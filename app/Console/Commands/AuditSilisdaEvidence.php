@@ -12,7 +12,7 @@ final class AuditSilisdaEvidence extends Command {
     public function handle(): int {
         $counts = ['center_ok'=>0,'center_failed'=>0,'ipm_link_ok'=>0,'ipm_hash_ok'=>0,'ipm_failed'=>0,'ipm_legacy_unverified'=>0,'ipm_archived'=>0,'ipm_archived_problem'=>0];
         $ipm = Storage::build(['driver'=>'local','root'=>storage_path('app/ipm-private'),'throw'=>true]);
-        foreach (DB::table('silisda_documents')->select('id','path','sha256','bytes')->lazyById(200) as $doc) {
+        foreach (DB::table('silisda_documents')->whereNull('purged_at')->select('id','path','sha256','bytes')->lazyById(200) as $doc) {
             $ok = EvidenceIntegrity::stored($doc);
             $counts[$ok?'center_ok':'center_failed']++;
             if (!$ok) $this->warn('Evidence Center ID '.$doc->id.': gagal pemeriksaan');
