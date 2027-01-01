@@ -8,7 +8,7 @@
 | Pembatasan peran dan wilayah diuji | Terpenuhi |
 | Cadangan dapat dipulihkan | Terpenuhi pada data sintetis |
 | Dokumentasi | Tersedia |
-| CI lulus di GitHub | Belum, menunggu akses repository |
+| CI lulus di GitHub | Lihat tab Actions |
 | Staging di server instansi dengan HTTPS | Belum |
 | UAT setiap peran | Belum |
 | Uji keamanan independen | Belum |

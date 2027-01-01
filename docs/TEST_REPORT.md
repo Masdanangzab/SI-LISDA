@@ -6,15 +6,17 @@
 
 | Basis data | Tes | Lulus | Dilewati | Gagal | Pemeriksaan |
 |---|---|---|---|---|---|
-| SQLite | 73 | 73 | 0 | 0 | 634 |
-| MySQL 8.4.13 | 73 | 72 | 1 | 0 | 625 |
-| MariaDB 11.4.14 | 73 | 72 | 1 | 0 | 625 |
+| SQLite | 74 | 74 | 0 | 0 | 637 |
+| MySQL 8.4.13 | 74 | 73 | 1 | 0 | 628 |
+| MariaDB 11.4.14 | 74 | 73 | 1 | 0 | 628 |
 
 Yang dilewati adalah `NikMigrationTest`, yang hanya dirancang untuk SQLite. Sebagai pembanding, RC22 asli meluluskan 18 dari 26 tes.
 
 `PageSmokeTest` membuka setiap halaman GET untuk 9 peran dan menolak galat 500 serta direktif Blade yang bocor. Sebanyak 17 skrip `tests/check_*.php` dan 7 tes `ops/test_backup.py` lulus. `composer audit` tidak menemukan kerentanan.
 
 Ulangi: `vendor/bin/phpunit`, dengan variabel `DB_*` untuk MySQL atau MariaDB.
+
+Pemasangan bersih dari ZIP pada MySQL kosong: `composer install`, migrasi, data contoh, dan `optimize` berhasil; login menjawab 200, `/.env` dan `/storage/` tidak dapat dibuka.
 
 ## Peramban
 
@@ -66,6 +68,6 @@ Halaman lain yang diukur di bawah 350 ms. Daya tampung banyak pengguna di server
 | Pembaca layar | BELUM DIUJI; hanya label dan struktur yang diperiksa |
 | Migrasi basis data RC22 yang berisi data | BELUM DIUJI |
 | Instalasi Windows, hosting bersama, dan VPS | BELUM DIUJI |
-| GitHub Actions | BELUM DIUJI sampai repository dapat diakses |
+| GitHub Actions | Lihat tab Actions di repository |
 | Uji penetrasi independen | BELUM DIUJI |
 | UAT pengguna | BELUM DIUJI |

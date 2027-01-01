@@ -11,7 +11,7 @@ Dasar: RC22 + WA01 + WA02. Seluruh menu RC22 dipertahankan.
 - Profil anggota, impor Excel, KTA bernomor, organisasi, jadwal, surat tugas, daftar Posyandu, pemerataan pelatihan.
 - Peran verifikator, kepala pelaksana, pimpinan, auditor, dan anggota. Verifikasi dua langkah. Wajib ganti kata sandi awal.
 - Tampilan baru: bilah sisi, mode gelap, jejak navigasi, tampilan ponsel.
-- Data contoh sintetis, 73 tes, GitHub Actions.
+- Data contoh sintetis, 74 tes, GitHub Actions.
 
 ### Diperbaiki
 - Galat 500 pada semua halaman setelah login karena direktif Blade menempel.
@@ -20,6 +20,8 @@ Dasar: RC22 + WA01 + WA02. Seluruh menu RC22 dipertahankan.
 - Status aduan menunggu kini dibaca dari status verifikasi, bukan salinan di rincian.
 - Batas laju antarfitur saling menghabiskan jatah, sehingga unduhan rekap ditolak setelah membuka peta.
 - Usulan bobot indeks tidak pernah dapat disetujui karena hanya ada satu administrator.
+
+- Alamat `127.0.0.1` dari `php artisan serve` ditolak dengan kode 400 pada pemasangan baru.
 
 ### Diubah
 - Kegiatan wajib memiliki koordinat.

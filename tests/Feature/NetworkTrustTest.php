@@ -39,4 +39,13 @@ class NetworkTrustTest extends TestCase
         $this->withServerVariables(['HTTP_HOST' => 'untrusted.example'])
             ->get('http://untrusted.example/__test/network-trust')->assertStatus(400);
     }
+
+    public function test_loopback_names_are_equal_only_in_local_environment(): void
+    {
+        $get = fn () => $this->withServerVariables(['HTTP_HOST' => '127.0.0.1'])->get('http://127.0.0.1/__test/network-trust');
+        $get()->assertStatus(400);
+        $this->app['env'] = 'local';
+        $get()->assertOk();
+        $this->withServerVariables(['HTTP_HOST' => 'untrusted.example'])->get('http://untrusted.example/__test/network-trust')->assertStatus(400);
+    }
 }
