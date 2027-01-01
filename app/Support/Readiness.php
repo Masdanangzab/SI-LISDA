@@ -36,6 +36,8 @@ final class Readiness
         $villages = DB::table('villages')->where('active', true)->count();
         $with = DB::table('users')->where('role', 'desa')->where('active', true)->distinct()->count('village_id');
         $add($villages > 0 && $with >= $villages, 'Akun desa dan kelurahan', 'Semua wilayah memiliki operator.', $with.' dari '.$villages.' wilayah memiliki operator. Buat lewat Akun wilayah sekaligus.', 'perlu');
+        $pos = DB::table('users')->where('role', 'posyandu')->where('active', true)->distinct()->count('village_id');
+        $add($villages > 0 && $pos >= $villages, 'Akun Posyandu', 'Semua desa dan kelurahan memiliki akun Posyandu.', $pos.' dari '.$villages.' desa/kelurahan memiliki akun Posyandu. Buat lewat Akun wilayah sekaligus.', 'perlu');
         $add(DB::table('users')->where('role', 'verifikator')->where('active', true)->exists(), 'Verifikator', 'Tersedia.', 'Buat paling sedikit satu akun verifikator agar laporan petugas dapat diperiksa orang lain.', 'perlu');
         $add(DB::table('silisda_articles')->whereNotNull('published_at')->exists(), 'Materi edukasi', 'Sudah ada yang diterbitkan.', 'Periksa draf materi lalu terbitkan, agar halaman depan berisi.', 'perlu');
         $add((bool) config('ultimate.public_intake'), 'Aduan masyarakat', 'Dibuka. Pastikan ada petugas yang memeriksa antrean setiap hari.', 'Masih ditutup. Isi SILISDA_PUBLIC_INTAKE=true bila petugas dan tata cara penanganannya sudah siap.', 'perlu');

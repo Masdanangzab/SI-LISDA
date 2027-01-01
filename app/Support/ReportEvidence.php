@@ -27,7 +27,7 @@ final class ReportEvidence {
             'attachments.*'=>'required|file|mimes:pdf,jpg,jpeg,png,mp4|max:'.self::MAX_UPLOAD_KB];
     }
     public static function category(string $module): string {
-        return match ($module) {'kegiatan','posyandu'=>'kegiatan','kapasitas'=>'pelatihan','poskamling','sarpras'=>'sarpras','anggaran'=>'anggaran','kebijakan'=>'sop',default=>'lainnya'};
+        return match ($module) {'kegiatan','posyandu'=>'kegiatan','kapasitas','kapasitas_kader'=>'pelatihan','poskamling','sarpras'=>'sarpras','anggaran'=>'anggaran','kebijakan'=>'sop',default=>'lainnya'};
     }
     public static function query(string $link, int $id) {
         if (!in_array($link,self::LINKS,true)) throw new \InvalidArgumentException('Invalid evidence relation');

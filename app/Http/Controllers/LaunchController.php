@@ -15,20 +15,20 @@ class LaunchController extends Controller
 {
     public function accounts(Request $r)
     {
-        return view('trantib.accounts', ['missing' => ['desa' => $this->villages()->count(), 'kecamatan' => $this->districts()->count()],
-            'total' => ['desa' => DB::table('villages')->where('active', true)->count(), 'kecamatan' => DB::table('districts')->count()], 'domain' => self::domain((string) config('app.url'))]);
+        return view('trantib.accounts', ['missing' => ['desa' => $this->villages('desa')->count(), 'posyandu' => $this->villages('posyandu')->count(), 'kecamatan' => $this->districts()->count()],
+            'total' => ['desa' => $n = DB::table('villages')->where('active', true)->count(), 'posyandu' => $n, 'kecamatan' => DB::table('districts')->count()], 'domain' => self::domain((string) config('app.url'))]);
     }
 
     /** Kata sandi awal acak hanya ada pada berkas ini; setiap pemilik wajib menggantinya saat pertama masuk. */
     public function createAccounts(Request $r)
     {
-        $v = $r->validate(['kind' => 'required|in:desa,kecamatan', 'domain' => ['required', 'string', 'max:100', 'regex:/^(?=.{3,100}$)([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/D']]);
-        $desa = $v['kind'] === 'desa';
+        $v = $r->validate(['kind' => 'required|in:desa,posyandu,kecamatan', 'domain' => ['required', 'string', 'max:100', 'regex:/^(?=.{3,100}$)([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/D']]);
+        $desa = $v['kind'] !== 'kecamatan';
         $path = ExportTemp::create(storage_path('app/silisda-exports'));
         try {
             $rows = DB::transaction(function () use ($v, $desa) {
                 $rows = [];
-                foreach (($desa ? $this->villages() : $this->districts())->get() as $a) {
+                foreach (($desa ? $this->villages($v['kind']) : $this->districts())->get() as $a) {
                     $email = $v['kind'].'.'.preg_replace('/\D/', '', $a->code).'@'.$v['domain'];
                     if (DB::table('users')->where('email', $email)->exists()) {
                         continue;
@@ -36,7 +36,7 @@ class LaunchController extends Controller
                     $password = self::password();
                     $name = ($desa ? ($a->type === 'kelurahan' ? 'Kelurahan ' : 'Desa ') : 'Kecamatan ').$a->name;
                     // Kata sandi acak 14 karakter sudah kuat; biaya hash rendah menjaga 157 akun selesai dalam satu permintaan.
-                    DB::table('users')->insert(['name' => 'Operator '.$name, 'email' => $email, 'password' => Hash::make($password, ['rounds' => min(8, (int) config('hashing.bcrypt.rounds', 12))]), 'role' => $v['kind'], 'active' => true, 'must_change_password' => true,
+                    DB::table('users')->insert(['name' => ($v['kind'] === 'posyandu' ? 'Posyandu ' : 'Operator ').$name, 'email' => $email, 'password' => Hash::make($password, ['rounds' => min(8, (int) config('hashing.bcrypt.rounds', 12))]), 'role' => $v['kind'], 'active' => true, 'must_change_password' => true,
                         'village_id' => $desa ? $a->id : null, 'district_id' => $desa ? null : $a->id, 'created_at' => now(), 'updated_at' => now()]);
                     $rows[] = [$desa ? $a->district_name : $a->name, $desa ? $a->name : '', $email, $password];
                 }
@@ -73,10 +73,10 @@ class LaunchController extends Controller
         return implode('', array_map(fn () => $set[random_int(0, strlen($set) - 1)], range(1, 14)));
     }
 
-    private function villages()
+    private function villages(string $role)
     {
         return DB::table('villages')->join('districts', 'districts.id', '=', 'villages.district_id')->where('villages.active', true)
-            ->whereNotIn('villages.id', DB::table('users')->where('role', 'desa')->whereNotNull('village_id')->select('village_id'))
+            ->whereNotIn('villages.id', DB::table('users')->where('role', $role)->whereNotNull('village_id')->select('village_id'))
             ->orderBy('districts.name')->orderBy('villages.name')->select('villages.*', 'districts.name as district_name');
     }
 

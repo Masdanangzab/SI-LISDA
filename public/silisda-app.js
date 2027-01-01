@@ -53,7 +53,7 @@
 
   // Pilihan yang bergantung pada wilayah (anggota, pos, Posyandu).
   $$('[data-village-filter]').forEach(src => {
-    const apply = () => $$('[data-village]', src.form).forEach(o => { const hide = src.value !== '' && o.dataset.village !== src.value; o.hidden = o.disabled = hide; if (hide) { o.selected = false; } });
+    const apply = () => $$('[data-village]', src.form).forEach(o => { const hide = src.value !== '' && o.dataset.village !== src.value; o.hidden = o.disabled = hide; if (hide) { o.selected = false; } $$('input', o).forEach(i => { i.disabled = hide; }); if (o.matches('details')) o.open = !hide && src.value !== ''; });
     src.addEventListener('change', apply); apply();
   });
 

@@ -74,9 +74,9 @@ class RecapController extends Controller
 
         [$head, $rows] = match ($kind) {
             'desa', 'kecamatan' => $this->areas($kind, $ids, $inPeriod),
-            'jenis' => [['Jenis', 'Modul', 'Terverifikasi', 'Menunggu', 'Perlu perbaikan', 'Ditolak', 'Personel (terverifikasi)'], $inPeriod()->whereIn('module', ['kegiatan', 'posyandu', 'aduan', 'kedaruratan', 'lapangan'])
+            'jenis' => [['Jenis', 'Modul', 'Terverifikasi', 'Menunggu', 'Perlu perbaikan', 'Ditolak', 'Personel (terverifikasi)'], $inPeriod()->whereIn('module', ['kegiatan', 'posyandu', 'kapasitas_kader', 'aduan', 'kedaruratan', 'lapangan'])
                 ->groupBy('module', 'details->jenis')->orderBy('module')->get(['details->jenis as jenis', 'module', ...self::statuses(), DB::raw("sum(case when verify_status='terverifikasi' then coalesce(personnel,0) else 0 end) as p")])
-                ->map(fn ($a) => [self::label($a->jenis ?? 'dukungan posyandu'), config('silisda.modules')[$a->module]['name'], (int) $a->ok, (int) $a->wait, (int) $a->fix, (int) $a->no, (int) $a->p])->all()],
+                ->map(fn ($a) => [self::label($a->jenis ?? 'belum diisi'), config('silisda.modules')[$a->module]['name'], (int) $a->ok, (int) $a->wait, (int) $a->fix, (int) $a->no, (int) $a->p])->all()],
             'anggota' => [['Nomor registrasi', 'Nama', 'Desa/kelurahan', 'Laporan terverifikasi', 'Kegiatan diikuti', 'Pelatihan diikuti', 'Tugas hadir'], $this->people($ids, $from, $to)],
             'kapasitas' => [['Nomor', 'Judul', 'Jenis', 'Tanggal', 'Desa/kelurahan', 'Peserta tercatat', 'Hadir', 'Status'], $inPeriod()->where('module', 'kapasitas')->join('villages', 'villages.id', '=', 'silisda_records.village_id')->leftJoin('silisda_participants', 'record_id', '=', 'silisda_records.id')
                 ->groupBy('silisda_records.id', 'report_no', 'title', 'details->jenis', 'record_date', 'villages.name', 'verify_status')->orderBy('record_date')->get(['report_no', 'title', 'details->jenis as jenis', 'record_date', 'villages.name as village', 'verify_status', DB::raw('count(silisda_participants.id) as n'), DB::raw("sum(case when presence='hadir' then 1 else 0 end) as h")])

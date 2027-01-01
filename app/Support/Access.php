@@ -22,7 +22,7 @@ final class Access
         return match (true) {
             Scope::county($user->role) => $q,
             $user->role === 'kecamatan' => $q->where('villages.district_id', $user->district_id),
-            in_array($user->role, ['desa', 'kepala_pelaksana'], true) => $q->where('villages.id', $user->village_id),
+            in_array($user->role, ['desa', 'kepala_pelaksana', 'posyandu'], true) => $q->where('villages.id', $user->village_id),
             default => $q->whereRaw('1 = 0'),
         };
     }

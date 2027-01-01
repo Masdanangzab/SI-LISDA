@@ -64,7 +64,7 @@ class PageSmokeTest extends TestCase
                         if (str_contains($type, 'text/html') && preg_match('/@(if|endif|foreach|endforeach|can|endcan|include|php|csrf|selected)\b/', (string) $r->getContent(), $m)) {
                             $problems[] = $label.' direktif mentah '.$m[0];
                         }
-                    } elseif (! in_array($status, [302, 403], true) && ! ($status === 404 && in_array($name, [...$missing, 'portal.report'], true))) {
+                    } elseif (! in_array($status, [302, 403], true) && ! ($status === 404 && in_array($name, [...$missing, 'portal.report'], true)) && ! ($status === 404 && $user->role === 'posyandu' && in_array($name, ['reports.show', 'reports.pdf', 'ultimate.download'], true))) {
                         $problems[] = $label.' '.mb_substr((string) ($r->exception?->getMessage()), 0, 200);
                     }
                 }

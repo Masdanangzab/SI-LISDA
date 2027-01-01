@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Carbon\CarbonImmutable;
 use App\Support\Access;
 use App\Support\Audit;
 use App\Support\IksRubric;
@@ -38,6 +39,13 @@ class SystemController extends Controller
     {
         $n = DB::table('silisda_notifications')->where('id', $id)->where('user_id', auth()->id())->first() ?? abort(404);
         DB::table('silisda_notifications')->where('id', $id)->whereNull('read_at')->update(['read_at' => now()]);
+
+        if ($n->record_id === null) {
+            // Pengingat bulanan; yang dikirim awal bulan menyangkut bulan sebelumnya.
+            $at = CarbonImmutable::parse($n->created_at);
+
+            return redirect()->route('posyandu.recap', ['month' => ($at->day < 25 ? $at->subMonthNoOverflow() : $at)->format('Y-m')]);
+        }
 
         return redirect()->route(auth()->user()->member_id ? 'portal.report' : 'reports.show', $n->record_id);
     }

@@ -13,6 +13,6 @@
 </div>
 @if($articles->isNotEmpty())<section class="pub-edu"><div class="head"><h2>Edukasi Trantibumlinmas</h2><a href="{{ route('education') }}">Semua materi</a></div>@include('publik.cards',['items'=>$articles])</section>@endif
 <section class="pub-fields"><h2>Yang dikerjakan bersama</h2><dl>
-@foreach([['shield','Ketenteraman dan ketertiban umum','Patroli, pengamanan, dan penertiban Perda serta Perkada.'],['post','Keamanan lingkungan','Poskamling, ronda malam, dan jadwal piket desa.'],['heart','Posyandu 6 SPM','Dukungan Linmas pada layanan Posyandu.'],['alert','Siaga bencana dan kebakaran','Peringatan dini, pencatatan kejadian, dan koordinasi.']] as [$ic,$t,$d])<div><dt>@include('partials.icon',['name'=>$ic]){{ $t }}</dt><dd>{{ $d }}</dd></div>
+@foreach([['shield','Ketenteraman dan ketertiban umum','Patroli, pengamanan, dan penertiban Perda serta Perkada.'],['post','Keamanan lingkungan','Poskamling, ronda malam, dan jadwal piket desa.'],['heart','Posyandu 6 SPM Bidang Trantibumlinmas','Dukungan Linmas pada layanan Posyandu.'],['alert','Siaga bencana dan kebakaran','Peringatan dini, pencatatan kejadian, dan koordinasi.']] as [$ic,$t,$d])<div><dt>@include('partials.icon',['name'=>$ic]){{ $t }}</dt><dd>{{ $d }}</dd></div>
 @endforeach</dl></section>
 @endsection

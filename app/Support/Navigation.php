@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Gate;
 /** Susunan menu sesuai kewenangan; dipakai bilah sisi dan jejak navigasi. */
 final class Navigation
 {
+    public const POSYANDU = 'Posyandu 6 SPM Bidang Trantibumlinmas';
+
     /** @return list<array{title:string,items:list<array{label:string,icon:string,url:string,active:bool}>}> */
     public static function groups(): array
     {
@@ -19,6 +21,14 @@ final class Navigation
 
         $m = fn (string $key, string $label, string $icon) => [$label, $icon, 'records', [$key], ['records:'.$key, 'records.new:'.$key, 'records.edit:'.$key]];
 
+        $posyandu = [
+            $m('posyandu', 'Laporan kegiatan kader', 'heart'), $m('kapasitas_kader', 'Pengembangan kapasitas kader', 'award'),
+            ['Rekap bulanan', 'file', 'posyandu.recap'], ['Data kader', 'users', 'cadres', [], ['cadres', 'cadres.*'], 'view-cadres'], ['Daftar Posyandu', 'pin', 'ops.posyandu'],
+        ];
+        if (auth()->user()?->role === 'posyandu') {
+            return self::build([self::POSYANDU => $posyandu, 'Akun' => [['Notifikasi', 'bell', 'notifications'], ['Akun saya', 'user', 'account']]]);
+        }
+
         return self::build([
             'Utama' => [
                 ['Dashboard', 'home', 'home'], ['Ruang kendali', 'screen', 'screen'], ['Semua laporan', 'inbox', 'reports.index', [], ['reports.*']], ['Peta', 'map', 'gis', [], ['gis', 'gis.*']], ['Notifikasi', 'bell', 'notifications'],
@@ -30,10 +40,10 @@ final class Navigation
             ],
             'Operasional' => [
                 $m('kegiatan', 'Kegiatan', 'activity'), $m('poskamling', 'Poskamling', 'post'), $m('lapangan', 'Laporan lapangan', 'pin'),
-                ['Daftar Posyandu', 'heart', 'ops.posyandu'], $m('posyandu', 'Dukungan Posyandu', 'heart'),
                 $m('kapasitas', 'Peningkatan kapasitas', 'award'), ['Pemerataan pelatihan', 'chart', 'ops.training'],
                 $m('sarpras', 'Sarana prasarana', 'box'), ['Persediaan sarana', 'chart', 'ops.stock'], $m('kebijakan', 'Kebijakan dan evaluasi', 'file'), $m('anggaran', 'Anggaran', 'money'),
             ],
+            self::POSYANDU => $posyandu,
             'Aduan dan darurat' => [
                 $m('aduan', 'Aduan gangguan', 'alert'), ['Moderasi aduan publik', 'inbox', 'ultimate.queue', [], [], 'manage-silisda'],
                 ['Register 112', 'phone', 'call112', [], ['call112', 'records:kedaruratan', 'records.new:kedaruratan', 'records.edit:kedaruratan']], ['Peringatan dini', 'bell', 'v3.alerts'], ['Kualitas data', 'check', 'quality'],
@@ -58,7 +68,8 @@ final class Navigation
     {
         $items = Gate::allows('member-portal')
             ? [['Beranda', 'home', 'portal.home'], ['Lapor', 'send', 'portal.form'], ['Notifikasi', 'bell', 'notifications']]
-            : [['Dashboard', 'home', 'home'], ['Laporan', 'inbox', 'reports.index', [], ['reports.*']], ['Peta', 'map', 'gis', [], ['gis', 'gis.*']]];
+            : (auth()->user()?->role === 'posyandu' ? [['Laporan', 'heart', 'records', ['posyandu'], ['records:posyandu', 'records.new:posyandu', 'records.edit:posyandu']], ['Kader', 'users', 'cadres', [], ['cadres', 'cadres.*']], ['Rekap', 'file', 'posyandu.recap']]
+            : [['Dashboard', 'home', 'home'], ['Laporan', 'inbox', 'reports.index', [], ['reports.*']], ['Peta', 'map', 'gis', [], ['gis', 'gis.*']]]);
 
         return self::build(['' => $items])[0]['items'];
     }

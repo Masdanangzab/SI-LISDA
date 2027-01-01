@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx as Reader;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
@@ -21,14 +22,20 @@ final class MemberImport
 
     public static function template()
     {
+        return self::sheetTemplate(self::COLUMNS, 'Anggota', 'templat-impor-anggota.xlsx');
+    }
+
+    public static function sheetTemplate(array $columns, string $title, string $file)
+    {
         $book = new Spreadsheet;
-        $sheet = $book->getActiveSheet()->setTitle('Anggota');
-        foreach (array_values(self::COLUMNS) as $i => $label) {
+        $sheet = $book->getActiveSheet()->setTitle($title);
+        foreach (array_values($columns) as $i => $label) {
             $sheet->setCellValueExplicit([$i + 1, 1], $label, DataType::TYPE_STRING);
             $sheet->getColumnDimensionByColumn($i + 1)->setWidth(20);
         }
-        $sheet->getStyle('A1:M1')->getFont()->setBold(true);
-        $sheet->getStyle('A2:M1001')->getNumberFormat()->setFormatCode('@');
+        $last = Coordinate::stringFromColumnIndex(count($columns));
+        $sheet->getStyle('A1:'.$last.'1')->getFont()->setBold(true);
+        $sheet->getStyle('A2:'.$last.'1001')->getNumberFormat()->setFormatCode('@');
         $ref = $book->createSheet()->setTitle('Kode desa');
         $ref->setCellValue('A1', 'Kode desa')->setCellValue('B1', 'Desa/kelurahan')->setCellValue('C1', 'Kecamatan');
         foreach (Access::options() as $n => $v) {
@@ -40,17 +47,17 @@ final class MemberImport
         $path = ExportTemp::create(storage_path('app/silisda-exports'));
         (new Writer($book))->save($path);
 
-        return response()->download($path, 'templat-impor-anggota.xlsx', ['Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'])->deleteFileAfterSend();
+        return response()->download($path, $file, ['Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'])->deleteFileAfterSend();
     }
 
-    /** @return array{total:int,saved:int,errors:list<array{row:int,message:string}>,checked:bool} */
-    public static function run(string $path, bool $apply): array
+    /** Isi lembar pertama tanpa baris kosong. @return array<int,array<string,mixed>> nomor baris => kolom */
+    public static function rows(string $path, array $columns): array
     {
         $reader = (new Reader)->setReadDataOnly(true);
         try {
             $info = $reader->listWorksheetInfo($path);
             if (($info[0]['totalRows'] ?? 0) > self::MAX_ROWS + 1 || ($info[0]['totalColumns'] ?? 0) > 50) {
-                throw ValidationException::withMessages(['file' => 'Maksimal '.self::MAX_ROWS.' anggota per berkas, sesuai templat.']);
+                throw ValidationException::withMessages(['file' => 'Maksimal '.self::MAX_ROWS.' baris per berkas, sesuai templat.']);
             }
             $reader->setLoadSheetsOnly($info[0]['worksheetName']);
             $book = $reader->load($path);
@@ -61,20 +68,29 @@ final class MemberImport
         }
         // Rumus sengaja tidak dihitung.
         $rows = $book->getSheet(0)->toArray(null, false, false, false);
-        $head = array_map(fn ($h) => trim((string) $h), array_slice(array_shift($rows) ?? [], 0, count(self::COLUMNS)));
-        if ($head !== array_values(self::COLUMNS)) {
+        $head = array_map(fn ($h) => trim((string) $h), array_slice(array_shift($rows) ?? [], 0, count($columns)));
+        if ($head !== array_values($columns)) {
             throw ValidationException::withMessages(['file' => 'Judul kolom tidak sesuai templat. Unduh templat terbaru.']);
         }
-        $villages = Access::options()->pluck('id', 'code');
-        $keys = array_keys(self::COLUMNS);
-        [$valid, $errors, $seen, $total] = [[], [], [], 0];
+        $book->disconnectWorksheets();
+        $out = [];
         foreach ($rows as $i => $cells) {
-            $cells = array_slice(array_pad($cells, count($keys), null), 0, count($keys));
-            if (! array_filter($cells, fn ($c) => trim((string) $c) !== '')) {
-                continue;
+            $cells = array_slice(array_pad($cells, count($columns), null), 0, count($columns));
+            if (array_filter($cells, fn ($c) => trim((string) $c) !== '')) {
+                $out[$i + 2] = array_combine(array_keys($columns), $cells);
             }
-            $total++;
-            $row = array_combine($keys, $cells);
+        }
+
+        return $out;
+    }
+
+    /** @return array{total:int,saved:int,errors:list<array{row:int,message:string}>,checked:bool} */
+    public static function run(string $path, bool $apply): array
+    {
+        $rows = self::rows($path, self::COLUMNS);
+        $villages = Access::options()->pluck('id', 'code');
+        [$valid, $errors, $seen, $total] = [[], [], [], count($rows)];
+        foreach ($rows as $line => $row) {
             $problems = [];
             if (is_int($row['nik']) || is_float($row['nik'])) {
                 // Excel membulatkan angka di atas 15 digit, jadi NIK numerik tidak dapat dipercaya.
@@ -99,12 +115,11 @@ final class MemberImport
                     } elseif ($hash && DB::table('members')->where($label === 'NIK' ? 'nik_hash' : 'phone_hash', $hash)->exists()) {
                         $problems[] = $label.' sudah terdaftar';
                     }
-                    $hash && $seen[$hash] ??= $i + 2;
+                    $hash && $seen[$hash] ??= $line;
                 }
             }
-            $problems ? $errors[] = ['row' => $i + 2, 'message' => implode('; ', $problems)] : $valid[] = [$i + 2, $data];
+            $problems ? $errors[] = ['row' => $line, 'message' => implode('; ', $problems)] : $valid[] = [$line, $data];
         }
-        $book->disconnectWorksheets();
         if ($apply && ! $errors) {
             DB::transaction(function () use ($valid) {
                 foreach ($valid as [$line, $data]) {
@@ -120,14 +135,14 @@ final class MemberImport
         return ['total' => $total, 'saved' => $apply && ! $errors ? count($valid) : 0, 'errors' => array_slice($errors, 0, 200), 'checked' => ! $apply];
     }
 
-    private static function text(mixed $v): ?string
+    public static function text(mixed $v): ?string
     {
         $v = trim((string) $v);
 
         return $v === '' ? null : $v;
     }
 
-    private static function date(mixed $v): ?string
+    public static function date(mixed $v): ?string
     {
         if (is_numeric($v) && $v > 1000 && $v < 100000) {
             return Date::excelToDateTimeObject((float) $v)->format('Y-m-d');

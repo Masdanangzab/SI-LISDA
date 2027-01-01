@@ -27,6 +27,9 @@ class DashboardController extends Controller
         if (Gate::allows('member-portal')) {
             return redirect()->route('portal.home');
         }
+        if ($r->user()->role === 'posyandu') {
+            return redirect()->route('posyandu.recap');
+        }
         Gate::authorize('use-silisda');
         [$stats, $filter] = $this->stats($r);
         $iks = Access::scoped('silisda_iks_reviews')->where('status', 'accepted')->orderByDesc('period')->limit(500)->get(['measures', 'period', 'rubric']);

@@ -25,7 +25,7 @@ class AppServiceProvider extends ServiceProvider
             Gate::define($ability, fn (User $u) => $valid($u) && Scope::can($u->role, $ability));
         }
         // Koreksi modul oleh kepala pelaksana dibatasi pada modul operasional.
-        Gate::define('edit-module', fn (User $u, string $module) => $valid($u) && Scope::write($u->role)
+        Gate::define('edit-module', fn (User $u, string $module) => $valid($u) && Scope::can($u->role, 'edit-records') && Scope::reaches($u->role, $module)
             && ($u->role !== 'kepala_pelaksana' || in_array($module, Scope::KEPALA_MODULES, true)));
 
         Paginator::defaultView('partials.pages');

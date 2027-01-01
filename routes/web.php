@@ -9,6 +9,7 @@ use App\Http\Controllers\MapController as Map;
 use App\Http\Controllers\MemberController as Member;
 use App\Http\Controllers\OpsController as Ops;
 use App\Http\Controllers\PortalController as Portal;
+use App\Http\Controllers\PosyanduController as Posyandu;
 use App\Http\Controllers\RecapController as Recap;
 use App\Http\Controllers\ReportController as Report;
 use App\Http\Controllers\SessionController as Session;
@@ -54,6 +55,31 @@ Route::middleware(['auth', 'can:member-portal'])->prefix('portal')->name('portal
     Route::post('/penugasan/{assignment}/hadir', [Portal::class, 'checkin'])->whereNumber('assignment')->name('checkin');
 });
 
+// Laporan, register modul, dan menu Posyandu 6 SPM; akun Posyandu hanya menjangkau modul Posyandu.
+Route::middleware(['auth', 'can:use-posyandu'])->group(function () {
+    Route::get('/laporan/{id}', [Report::class, 'show'])->whereNumber('id')->name('reports.show');
+    Route::get('/laporan/{id}/pdf', [Report::class, 'pdf'])->whereNumber('id')->middleware('throttle:20,1,web-laporan-pdf')->name('reports.pdf');
+    Route::get('/modul/{module}', [S::class, 'recordList'])->name('records');
+    Route::get('/modul/{module}/ekspor', [S::class, 'export'])->name('records.export');
+    Route::middleware('can:edit-records')->group(function () {
+        Route::get('/modul/{module}/tambah', [S::class, 'recordForm'])->name('records.new');
+        Route::get('/modul/{module}/{id}/edit', [S::class, 'recordForm'])->whereNumber('id')->name('records.edit');
+        Route::post('/modul/{module}/simpan/{id?}', [S::class, 'recordSave'])->whereNumber('id')->name('records.save');
+        Route::post('/modul/{module}/{id}/arsip', [S::class, 'archive'])->whereNumber('id')->name('records.archive');
+        Route::post('/posyandu/simpan/{id?}', [Ops::class, 'posyanduSave'])->whereNumber('id')->name('ops.posyandu.save');
+    });
+    Route::get('/posyandu', [Ops::class, 'posyandu'])->name('ops.posyandu');
+    Route::get('/posyandu/kader', [Posyandu::class, 'cadres'])->middleware('can:view-cadres')->name('cadres');
+    Route::post('/posyandu/kader/simpan/{id?}', [Posyandu::class, 'cadreSave'])->whereNumber('id')->middleware('can:edit-cadres')->name('cadres.save');
+    Route::middleware('can:edit-cadres')->group(function () {
+        Route::get('/posyandu/kader/impor', [Posyandu::class, 'importForm'])->name('cadres.import');
+        Route::get('/posyandu/kader/impor/templat', [Posyandu::class, 'importTemplate'])->name('cadres.template');
+        Route::post('/posyandu/kader/impor', [Posyandu::class, 'import'])->middleware('throttle:10,1,web-kader-impor')->name('cadres.import.run');
+    });
+    Route::get('/posyandu/rekap', [Posyandu::class, 'recap'])->name('posyandu.recap');
+    Route::get('/posyandu/rekap/{format}', [Posyandu::class, 'export'])->whereIn('format', ['pdf', 'xlsx'])->middleware('throttle:20,1,web-posyandu-rekap')->name('posyandu.recap.export');
+});
+
 Route::middleware(['auth', 'can:use-silisda'])->group(function () {
     Route::get('/ruang-kendali', [Dash::class, 'screen'])->name('screen');
     Route::get('/ruang-kendali/data', [Dash::class, 'feed'])->middleware('throttle:60,1,web-ruang-kendali-data')->name('screen.feed');
@@ -61,8 +87,6 @@ Route::middleware(['auth', 'can:use-silisda'])->group(function () {
 
     // Laporan semua kanal
     Route::get('/laporan', [Report::class, 'index'])->name('reports.index');
-    Route::get('/laporan/{id}', [Report::class, 'show'])->whereNumber('id')->name('reports.show');
-    Route::get('/laporan/{id}/pdf', [Report::class, 'pdf'])->whereNumber('id')->middleware('throttle:20,1,web-laporan-pdf')->name('reports.pdf');
     Route::post('/laporan/{id}/verifikasi', [Report::class, 'verify'])->whereNumber('id')->middleware('can:verify-reports')->name('reports.verify');
     Route::post('/laporan/{id}/pelapor', [Report::class, 'reporter'])->whereNumber('id')->name('reports.reporter');
     Route::middleware('can:edit-silisda')->group(function () {
@@ -123,15 +147,7 @@ Route::middleware(['auth', 'can:use-silisda'])->group(function () {
 
     // Register modul
     Route::get('/kegiatan/{id}/pdf', [S::class, 'activityPdf'])->whereNumber('id')->middleware('throttle:10,1,web-kegiatan-pdf')->name('activity.pdf');
-    Route::get('/modul/{module}', [S::class, 'recordList'])->name('records');
-    Route::get('/modul/{module}/ekspor', [S::class, 'export'])->name('records.export');
     Route::get('/112', [S::class, 'callCenter'])->name('call112');
-    Route::middleware('can:edit-silisda')->group(function () {
-        Route::get('/modul/{module}/tambah', [S::class, 'recordForm'])->name('records.new');
-        Route::get('/modul/{module}/{id}/edit', [S::class, 'recordForm'])->whereNumber('id')->name('records.edit');
-        Route::post('/modul/{module}/simpan/{id?}', [S::class, 'recordSave'])->whereNumber('id')->name('records.save');
-        Route::post('/modul/{module}/{id}/arsip', [S::class, 'archive'])->whereNumber('id')->name('records.archive');
-    });
 
     // Peta
     Route::get('/gis', [Map::class, 'index'])->name('gis');
@@ -142,14 +158,12 @@ Route::middleware(['auth', 'can:use-silisda'])->group(function () {
     Route::get('/gis/{layer}', [S::class, 'mapLayer'])->whereIn('layer', ['gangguan', 'keaktifan', 'poskamling'])->name('gis.layer');
 
     // Organisasi, jadwal, posyandu, pemerataan pelatihan
-    Route::get('/posyandu', [Ops::class, 'posyandu'])->name('ops.posyandu');
     Route::get('/jadwal', [Ops::class, 'schedules'])->name('ops.schedules');
     Route::get('/organisasi', [Ops::class, 'organization'])->name('ops.organization');
     Route::get('/persediaan-sarana', [Evaluation::class, 'stock'])->name('ops.stock');
     Route::get('/pemerataan-pelatihan', [Ops::class, 'training'])->name('ops.training');
     Route::get('/penugasan/{id}/pdf', [Ops::class, 'assignmentLetter'])->whereNumber('id')->middleware('throttle:20,1,web-penugasan-pdf')->name('ops.assignment.pdf');
     Route::middleware('can:edit-silisda')->group(function () {
-        Route::post('/posyandu/simpan/{id?}', [Ops::class, 'posyanduSave'])->whereNumber('id')->name('ops.posyandu.save');
         Route::post('/jadwal', [Ops::class, 'scheduleSave'])->name('ops.schedules.save');
         Route::post('/jadwal/{id}/hapus', [Ops::class, 'scheduleDelete'])->whereNumber('id')->name('ops.schedules.delete');
     });

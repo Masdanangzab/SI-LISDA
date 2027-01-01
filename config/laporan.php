@@ -11,7 +11,7 @@ return [
         'siskamling' => ['name' => 'Siskamling', 'module' => 'kegiatan', 'links' => ['poskamling'], 'details' => ['jenis' => 'siskamling'], 'text' => 'hasil', 'people' => 'peserta'],
         'pengamanan' => ['name' => 'Pengamanan kegiatan', 'module' => 'kegiatan', 'links' => ['penugasan'], 'details' => ['jenis' => 'pengamanan_masyarakat'], 'text' => 'hasil', 'people' => 'peserta'],
         'kondisi_poskamling' => ['name' => 'Kondisi poskamling', 'module' => 'lapangan', 'links' => ['poskamling'], 'details' => ['jenis' => 'kondisi_poskamling'], 'text' => 'uraian'],
-        'posyandu' => ['name' => 'Dukungan Posyandu', 'module' => 'posyandu', 'links' => [], 'details' => ['bidang' => 'trantibumlinmas'], 'text' => 'layanan'],
+        'posyandu' => ['name' => 'Kegiatan Posyandu 6 SPM', 'module' => 'posyandu', 'links' => [], 'details' => ['bidang' => 'trantibumlinmas'], 'text' => 'layanan'],
         'pelatihan' => ['name' => 'Pelatihan', 'module' => 'kapasitas', 'links' => [], 'details' => ['jenis' => 'pelatihan'], 'text' => 'hasil', 'people' => 'peserta'],
         'kerusakan' => ['name' => 'Kerusakan perlengkapan', 'module' => 'lapangan', 'links' => ['sarpras'], 'details' => ['jenis' => 'kerusakan_perlengkapan'], 'text' => 'uraian'],
         'gangguan' => ['name' => 'Gangguan ketertiban', 'module' => 'aduan', 'links' => [], 'details' => ['jenis' => 'ketertiban'], 'text' => 'uraian', 'priority' => 'sedang'],

@@ -21,7 +21,7 @@ use Illuminate\Support\Str;
  */
 class DemoSeeder extends Seeder
 {
-    public const ACCOUNTS = ['admin', 'kabupaten', 'verifikator', 'kecamatan', 'desa', 'kepala_pelaksana', 'pimpinan', 'auditor'];
+    public const ACCOUNTS = ['admin', 'kabupaten', 'verifikator', 'kecamatan', 'desa', 'kepala_pelaksana', 'posyandu', 'pimpinan', 'auditor'];
 
     public function run(): void
     {
@@ -44,7 +44,7 @@ class DemoSeeder extends Seeder
         $users = [];
         foreach (self::ACCOUNTS as $role) {
             $users[$role] = User::create(['name' => 'Contoh '.Scope::LABELS[$role], 'email' => $role.'@contoh.test', 'password' => $password, 'role' => $role, 'active' => true,
-                'district_id' => $role === 'kecamatan' ? $district->id : null, 'village_id' => in_array($role, ['desa', 'kepala_pelaksana'], true) ? $home->id : null]);
+                'district_id' => $role === 'kecamatan' ? $district->id : null, 'village_id' => in_array($role, ['desa', 'kepala_pelaksana', 'posyandu'], true) ? $home->id : null]);
         }
         Auth::login($users['kabupaten']);
 
@@ -96,7 +96,19 @@ class DemoSeeder extends Seeder
             }
             $make('sarpras', $v, 'Barang contoh '.($i + 1), ['kategori' => ['rompi', 'senter', 'helm', 'alat_komunikasi'][$i % 4], 'jenis' => 'Perlengkapan contoh', 'jumlah' => mt_rand(4, 30), 'kondisi' => ['baik', 'baik', 'rusak_ringan'][$i % 3], 'sumber' => 'pengadaan']);
             DB::table('silisda_posyandu')->insert(['village_id' => $v->id, 'name' => 'Posyandu Contoh '.($i + 1), 'address' => 'Alamat contoh', ...array_intersect_key($this->point(), ['lat' => 1, 'lon' => 1]), 'active' => true, 'created_at' => now(), 'updated_at' => now()]);
-            $make('posyandu', $v, 'Dukungan Posyandu contoh '.($i + 1), ['bidang' => 'trantibumlinmas', 'layanan' => 'Pengaturan ketertiban', 'jumlah' => mt_rand(10, 60)], ['posyandu_id' => DB::table('silisda_posyandu')->where('village_id', $v->id)->value('id')]);
+            $pos = DB::table('silisda_posyandu')->where('village_id', $v->id)->value('id');
+            $cadres = [];
+            foreach (range(1, 3) as $k) {
+                $cadres[] = DB::table('silisda_cadres')->insertGetId(['village_id' => $v->id, 'posyandu_id' => $pos, 'name' => $first[($i * 3 + $k) % 22].' Kader '.str_pad((string) ($i * 3 + $k), 2, '0', STR_PAD_LEFT), 'gender' => $k === 3 ? 'L' : 'P', 'sk_number' => 'SK/CONTOH/KDR', 'since' => '2025-02-01', 'active' => true, 'created_at' => now(), 'updated_at' => now()]);
+            }
+            foreach ([['deteksi_dini_dan_cegah_dini', 'Pendataan kerawanan contoh'], ['edukasi_kesiapsiagaan_bencana', 'Edukasi siaga banjir contoh']] as $k => [$jenis, $title]) {
+                $id = $make('posyandu', $v, $title.' '.($i + 1), ['jenis' => $jenis, 'bidang' => 'trantibumlinmas', 'layanan' => 'Kegiatan contoh oleh kader', 'jumlah' => mt_rand(10, 60)], ['posyandu_id' => $pos, 'record_date' => now()->subDays($k * 25 + $i % 5)->toDateString()]);
+                DB::table('silisda_record_cadres')->insert(array_map(fn ($c) => ['record_id' => $id, 'cadre_id' => $c, 'created_at' => now()], array_slice($cadres, 0, 2)));
+            }
+            if ($i % 3 === 0) {
+                $id = $make('kapasitas_kader', $v, 'Pelatihan kader contoh '.($i + 1), ['jenis' => 'pelatihan', 'materi' => 'Kesiapsiagaan bencana', 'penyelenggara' => 'Penyelenggara contoh', 'hasil' => 'Kader mengikuti materi.'], ['record_date' => now()->subDays($i)->toDateString()]);
+                DB::table('silisda_record_cadres')->insert(array_map(fn ($c) => ['record_id' => $id, 'cadre_id' => $c, 'created_at' => now()], $cadres));
+            }
             $case = $make($i % 3 ? 'aduan' : 'kedaruratan', $v, 'Kejadian contoh '.($i + 1), $i % 3 ? ['jenis' => 'ketertiban', 'lokasi' => 'Lokasi contoh', 'uraian' => 'Uraian aduan contoh.'] : ['jenis' => 'bencana', 'status' => 'tercatat', 'lokasi' => 'Lokasi contoh', 'tindakan' => 'Tindakan contoh.'], ['priority' => ['sedang', 'tinggi', 'kritis', 'rendah'][$i % 4], 'record_date' => now()->subDays(mt_rand(0, 20))->toDateString()]);
             if ($i % 2) {
                 $service->followUp($case, $i % 4 === 1 ? 'dikoordinasikan' : 'selesai', 'Tindak lanjut contoh.', 'Instansi contoh', [], $users['kabupaten']);

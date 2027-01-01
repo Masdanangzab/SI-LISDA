@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Services\ReportService;
 use App\Support\Access;
 use App\Support\Audit;
+use App\Support\Cadres;
 use App\Support\Pdf;
 use App\Support\Scope;
 use Illuminate\Http\Request;
@@ -46,14 +47,14 @@ class ReportController extends Controller
         $canVerify = Gate::allows('verify-reports') && ! ReportService::isOwn($item, $user) && $item->verify_status === 'menunggu' && ! $item->archived_at;
         $canEdit = Gate::allows('edit-module', $item->module) && ! $item->archived_at;
         $attachments = Gate::allows('view-evidence') ? DB::table('silisda_documents')->where('record_id', $id)->orderBy('id')->get() : collect();
-        $participants = in_array($item->module, ['kegiatan', 'kapasitas', 'posyandu'], true)
+        $participants = $user->role !== 'posyandu' && in_array($item->module, ['kegiatan', 'kapasitas', 'posyandu'], true)
             ? DB::table('silisda_participants')->join('members', 'members.id', '=', 'silisda_participants.member_id')->where('record_id', $id)->orderBy('members.name')->get(['silisda_participants.*', 'members.name']) : null;
         $candidates = $participants !== null && $canEdit
             ? Access::scoped('members')->where('active', true)->when($item->module !== 'kapasitas', fn ($q) => $q->where('members.village_id', $item->village_id))->whereNotIn('members.id', $participants->pluck('member_id'))->orderBy('name')->limit(500)->get(['members.id', 'members.name']) : collect();
 
         return view('reports.show', [
             'item' => $item, 'meta' => $meta, 'details' => json_decode($item->details, true) ?? [],
-            'attachments' => $attachments, 'participants' => $participants, 'candidates' => $candidates,
+            'attachments' => $attachments, 'cadres' => in_array($item->module, Cadres::MODULES, true) ? Cadres::names($id) : null, 'participants' => $participants, 'candidates' => $candidates,
             'moves' => $item->module === 'sarpras' ? DB::table('silisda_asset_moves')->leftJoin('villages', 'villages.id', '=', 'to_village_id')->where('record_id', $id)->orderByDesc('moved_on')->get(['silisda_asset_moves.*', 'villages.name as to_name']) : null,
             'schedules' => $item->module === 'poskamling' ? DB::table('silisda_schedules')->where('record_id', $id)->orderBy('weekday')->get() : null,
             'related' => $item->module === 'poskamling' ? DB::table('silisda_records')->where('post_id', $id)->whereNull('archived_at')->orderByDesc('record_date')->limit(20)->get(['id', 'report_no', 'title', 'record_date', 'verify_status']) : null,
@@ -171,14 +172,14 @@ class ReportController extends Controller
         $item = $this->find($id);
         Audit::log('export_pdf', $item->module, $id);
 
-        return Pdf::response('pdf.report', ['item' => $item, 'meta' => config('silisda.modules')[$item->module], 'details' => json_decode($item->details, true) ?? [], 'evidence' => DB::table('silisda_documents')->where('record_id', $id)->whereNull('purged_at')->count()], 'laporan-'.$item->report_no);
+        return Pdf::response('pdf.report', ['item' => $item, 'meta' => config('silisda.modules')[$item->module], 'details' => json_decode($item->details, true) ?? [], 'cadres' => in_array($item->module, Cadres::MODULES, true) ? Cadres::names($id) : null, 'evidence' => DB::table('silisda_documents')->where('record_id', $id)->whereNull('purged_at')->count()], 'laporan-'.$item->report_no);
     }
 
     private function find(int $id): object
     {
         return Access::scoped('silisda_records')->join('villages', 'villages.id', '=', 'silisda_records.village_id')->join('districts', 'districts.id', '=', 'villages.district_id')
             ->leftJoin('members', 'members.id', '=', 'silisda_records.member_id')->leftJoin('users', 'users.id', '=', 'silisda_records.created_by')->leftJoin('users as v', 'v.id', '=', 'silisda_records.verified_by')
-            ->where('silisda_records.id', $id)
+            ->where('silisda_records.id', $id)->when(auth()->user()->role === 'posyandu', fn ($q) => $q->whereIn('silisda_records.module', Cadres::MODULES))
             ->first(['silisda_records.*', 'villages.name as village_name', 'districts.name as district_name', 'members.name as member_name', 'users.name as creator_name', 'v.name as verifier_name']) ?? abort(404);
     }
 }
