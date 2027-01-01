@@ -173,8 +173,8 @@ Kecamatan.
 | `id` | bigint unsigned | tidak | PRI |
 | `code` | varchar(30) | tidak | UNI |
 | `name` | varchar(150) | tidak |  |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 
 ### `failed_jobs`
 
@@ -186,7 +186,7 @@ Kecamatan.
 | `queue` | varchar(255) | tidak |  |
 | `payload` | longtext | tidak |  |
 | `exception` | longtext | tidak |  |
-| `failed_at` | timestamp | tidak |  |
+| `failed_at` | datetime | tidak |  |
 
 ### `job_batches`
 
@@ -199,9 +199,9 @@ Kecamatan.
 | `failed_jobs` | int | tidak |  |
 | `failed_job_ids` | longtext | tidak |  |
 | `options` | mediumtext | ya |  |
-| `cancelled_at` | int | ya |  |
-| `created_at` | int | tidak |  |
-| `finished_at` | int | ya |  |
+| `cancelled_at` | bigint | ya |  |
+| `created_at` | bigint | tidak |  |
+| `finished_at` | bigint | ya |  |
 
 ### `jobs`
 
@@ -211,9 +211,9 @@ Kecamatan.
 | `queue` | varchar(255) | tidak | MUL |
 | `payload` | longtext | tidak |  |
 | `attempts` | smallint unsigned | tidak |  |
-| `reserved_at` | int unsigned | ya |  |
-| `available_at` | int unsigned | tidak |  |
-| `created_at` | int unsigned | tidak |  |
+| `reserved_at` | bigint | ya |  |
+| `available_at` | bigint | tidak |  |
+| `created_at` | bigint | tidak |  |
 
 ### `members`
 
@@ -235,8 +235,8 @@ Anggota. NIK, alamat, dan nomor HP terenkripsi; `nik_hash` dan `phone_hash` adal
 | `sk_number` | varchar(150) | ya |  |
 | `active` | tinyint(1) | tidak |  |
 | `card_token` | char(36) | tidak | UNI |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 | `reg_no` | varchar(40) | ya | UNI |
 | `birth_place` | varchar(100) | ya |  |
 | `education` | varchar(30) | ya |  |
@@ -259,7 +259,7 @@ Anggota. NIK, alamat, dan nomor HP terenkripsi; `nik_hash` dan `phone_hash` adal
 |---|---|---|---|
 | `email` | varchar(255) | tidak | PRI |
 | `token` | varchar(255) | tidak |  |
-| `created_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
 
 ### `personal_access_tokens`
 
@@ -271,10 +271,10 @@ Anggota. NIK, alamat, dan nomor HP terenkripsi; `nik_hash` dan `phone_hash` adal
 | `name` | text | tidak |  |
 | `token` | varchar(64) | tidak | UNI |
 | `abilities` | text | ya |  |
-| `last_used_at` | timestamp | ya |  |
-| `expires_at` | timestamp | ya | MUL |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `last_used_at` | datetime | ya |  |
+| `expires_at` | datetime | ya | MUL |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 
 ### `sessions`
 
@@ -285,7 +285,7 @@ Anggota. NIK, alamat, dan nomor HP terenkripsi; `nik_hash` dan `phone_hash` adal
 | `ip_address` | varchar(45) | ya |  |
 | `user_agent` | text | ya |  |
 | `payload` | longtext | tidak |  |
-| `last_activity` | int | tidak | MUL |
+| `last_activity` | bigint | tidak | MUL |
 
 ### `silisda_alerts`
 
@@ -296,8 +296,8 @@ Anggota. NIK, alamat, dan nomor HP terenkripsi; `nik_hash` dan `phone_hash` adal
 | `snapshot_date` | date | tidak |  |
 | `kind` | varchar(40) | tidak |  |
 | `quantity` | int unsigned | tidak |  |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 
 ### `silisda_articles`
 
@@ -309,10 +309,10 @@ Anggota. NIK, alamat, dan nomor HP terenkripsi; `nik_hash` dan `phone_hash` adal
 | `category` | varchar(40) | tidak |  |
 | `summary` | varchar(250) | tidak |  |
 | `body` | text | tidak |  |
-| `published_at` | timestamp | ya | MUL |
+| `published_at` | datetime | ya | MUL |
 | `updated_by` | bigint unsigned | ya | MUL |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 
 ### `silisda_asset_moves`
 
@@ -329,8 +329,8 @@ Distribusi, mutasi, pemeliharaan, dan kebutuhan sarana.
 | `member_id` | bigint unsigned | ya | MUL |
 | `note` | varchar(500) | ya |  |
 | `created_by` | bigint unsigned | ya | MUL |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 
 ### `silisda_assignments`
 
@@ -343,8 +343,8 @@ Distribusi, mutasi, pemeliharaan, dan kebutuhan sarana.
 | `duty_date` | date | tidak |  |
 | `location` | varchar(250) | tidak |  |
 | `status` | varchar(20) | tidak |  |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 | `spt_no` | varchar(100) | ya |  |
 | `kind` | varchar(12) | tidak |  |
 | `start_time` | time | ya |  |
@@ -363,8 +363,8 @@ Distribusi, mutasi, pemeliharaan, dan kebutuhan sarana.
 | `member_id` | bigint unsigned | tidak | MUL |
 | `recorded_by` | bigint unsigned | tidak | MUL |
 | `presence` | varchar(12) | tidak |  |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 | `checkin_at` | datetime | ya |  |
 | `lat` | decimal(10,7) | ya |  |
 | `lon` | decimal(10,7) | ya |  |
@@ -380,7 +380,7 @@ Jejak audit tindakan dan akses data sensitif.
 | `action` | varchar(60) | tidak |  |
 | `resource` | varchar(50) | tidak | MUL |
 | `resource_id` | bigint unsigned | ya |  |
-| `created_at` | timestamp | tidak |  |
+| `created_at` | datetime | tidak |  |
 
 ### `silisda_cadres`
 
@@ -397,8 +397,8 @@ Kader Posyandu per desa; nomor telepon terenkripsi, tanpa NIK.
 | `sk_number` | varchar(150) | ya |  |
 | `since` | date | ya |  |
 | `active` | tinyint(1) | tidak |  |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 
 ### `silisda_cards`
 
@@ -417,8 +417,8 @@ KTA bernomor dengan token QR acak, masa berlaku, dan pencabutan.
 | `revoked_reason` | varchar(300) | ya |  |
 | `issued_by` | bigint unsigned | ya | MUL |
 | `revoked_by` | bigint unsigned | ya | MUL |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 
 ### `silisda_case_steps`
 
@@ -432,7 +432,7 @@ KTA bernomor dengan token QR acak, masa berlaku, dan pencabutan.
 | `letter_no` | varchar(120) | ya |  |
 | `note` | varchar(1000) | tidak |  |
 | `user_id` | bigint unsigned | tidak | MUL |
-| `created_at` | timestamp | tidak |  |
+| `created_at` | datetime | tidak |  |
 
 ### `silisda_cases`
 
@@ -457,8 +457,8 @@ KTA bernomor dengan token QR acak, masa berlaku, dan pencabutan.
 | `closed_on` | date | ya |  |
 | `served` | int unsigned | ya |  |
 | `created_by` | bigint unsigned | tidak | MUL |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 
 ### `silisda_documents`
 
@@ -480,8 +480,8 @@ Pusat bukti: berkas privat, SHA-256, status pemeriksaan, pemusnahan.
 | `bytes` | bigint unsigned | tidak |  |
 | `status` | varchar(20) | tidak |  |
 | `review_note` | varchar(500) | ya |  |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 | `assignment_id` | bigint unsigned | ya | MUL |
 | `iks_review_id` | bigint unsigned | ya | MUL |
 | `innovation_metric_id` | bigint unsigned | ya | MUL |
@@ -519,8 +519,8 @@ Pusat bukti: berkas privat, SHA-256, status pemeriksaan, pemusnahan.
 | `created_by` | bigint unsigned | tidak | MUL |
 | `reviewed_by` | bigint unsigned | ya | MUL |
 | `review_note` | varchar(500) | ya |  |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 
 ### `silisda_index_configs`
 
@@ -536,8 +536,8 @@ Usulan dan persetujuan bobot indeks keaktifan.
 | `created_by` | bigint unsigned | ya | MUL |
 | `approved_by` | bigint unsigned | ya | MUL |
 | `approved_at` | datetime | ya |  |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 
 ### `silisda_innovation_metrics`
 
@@ -549,8 +549,8 @@ Usulan dan persetujuan bobot indeks keaktifan.
 | `value` | decimal(14,2) | tidak |  |
 | `source` | varchar(250) | tidak |  |
 | `created_by` | bigint unsigned | tidak | MUL |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 
 ### `silisda_ipm_answers`
 
@@ -562,8 +562,8 @@ Usulan dan persetujuan bobot indeks keaktifan.
 | `answer` | varchar(12) | tidak |  |
 | `frequency` | int unsigned | ya |  |
 | `notes` | text | ya |  |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 | `likert` | decimal(5,2) | ya |  |
 
 ### `silisda_ipm_audit`
@@ -575,7 +575,7 @@ Usulan dan persetujuan bobot indeks keaktifan.
 | `actor` | varchar(191) | tidak |  |
 | `action` | varchar(32) | tidak |  |
 | `details` | json | tidak |  |
-| `created_at` | timestamp | tidak |  |
+| `created_at` | datetime | tidak |  |
 
 ### `silisda_ipm_evidence`
 
@@ -589,11 +589,11 @@ Usulan dan persetujuan bobot indeks keaktifan.
 | `mime` | varchar(120) | tidak |  |
 | `bytes` | bigint unsigned | tidak |  |
 | `uploaded_by` | varchar(191) | tidak |  |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 | `source_document_id` | bigint unsigned | ya | MUL |
 | `sha256` | char(64) | ya |  |
-| `superseded_at` | timestamp | ya |  |
+| `superseded_at` | datetime | ya |  |
 | `replacement_id` | bigint unsigned | ya | UNI |
 
 ### `silisda_ipm_reports`
@@ -606,8 +606,8 @@ Usulan dan persetujuan bobot indeks keaktifan.
 | `instrument_snapshot` | json | tidak |  |
 | `status` | varchar(20) | tidak |  |
 | `submitted_by` | varchar(191) | ya |  |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 | `likert_max` | tinyint unsigned | ya |  |
 | `likert_source` | varchar(250) | ya |  |
 
@@ -625,8 +625,8 @@ Riwayat keanggotaan dan penempatan.
 | `number` | varchar(150) | ya |  |
 | `note` | varchar(1000) | ya |  |
 | `created_by` | bigint unsigned | ya | MUL |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 
 ### `silisda_nik_index_state`
 
@@ -659,8 +659,8 @@ Riwayat keanggotaan dan penempatan.
 | `competency` | varchar(150) | ya |  |
 | `certificate_no` | varchar(60) | ya | UNI |
 | `valid_until` | date | ya |  |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 | `score_before` | tinyint unsigned | ya |  |
 | `score_after` | tinyint unsigned | ya |  |
 | `evaluation_note` | varchar(300) | ya |  |
@@ -679,8 +679,8 @@ Riwayat keanggotaan dan penempatan.
 | `start_on` | date | tidak |  |
 | `end_on` | date | ya |  |
 | `created_by` | bigint unsigned | ya | MUL |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 
 ### `silisda_posyandu`
 
@@ -695,8 +695,8 @@ Daftar Posyandu.
 | `lat` | decimal(10,7) | ya |  |
 | `lon` | decimal(10,7) | ya |  |
 | `active` | tinyint(1) | tidak |  |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 
 ### `silisda_profile_requests`
 
@@ -711,8 +711,8 @@ Usulan perubahan data dari anggota; isi terenkripsi dan dikosongkan setelah dipe
 | `note` | varchar(300) | ya |  |
 | `decided_by` | bigint unsigned | ya | MUL |
 | `decided_at` | datetime | ya |  |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 
 ### `silisda_public_reports`
 
@@ -727,8 +727,8 @@ Aduan masyarakat sebelum moderasi, terenkripsi.
 | `description` | text | tidak |  |
 | `status` | varchar(20) | tidak |  |
 | `record_id` | bigint unsigned | ya | MUL |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 | `ticket` | varchar(30) | ya | UNI |
 | `contact` | text | ya |  |
 | `lat` | decimal(10,7) | ya |  |
@@ -746,7 +746,7 @@ Kader pada laporan kegiatan dan pengembangan kapasitas.
 | `id` | bigint unsigned | tidak | PRI |
 | `record_id` | bigint unsigned | tidak | MUL |
 | `cadre_id` | bigint unsigned | tidak | MUL |
-| `created_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
 
 ### `silisda_record_links`
 
@@ -785,9 +785,9 @@ Satu tabel laporan untuk semua kanal (web, portal, WhatsApp, API, aduan publik).
 | `title` | varchar(200) | tidak |  |
 | `record_date` | date | tidak |  |
 | `details` | json | tidak |  |
-| `archived_at` | timestamp | ya |  |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `archived_at` | datetime | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 | `report_no` | varchar(40) | ya | UNI |
 | `source` | varchar(12) | tidak |  |
 | `category` | varchar(40) | ya |  |
@@ -833,8 +833,8 @@ Satu tabel laporan untuk semua kanal (web, portal, WhatsApp, API, aduan publik).
 | `start_time` | time | tidak |  |
 | `end_time` | time | tidak |  |
 | `created_by` | bigint unsigned | ya | MUL |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 
 ### `silisda_sequences`
 
@@ -860,8 +860,8 @@ Survei kepuasan internal; satu jawaban per akun per triwulan.
 | `clarity` | tinyint unsigned | tidak |  |
 | `benefit` | tinyint unsigned | tidak |  |
 | `comment` | varchar(500) | ya |  |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 
 ### `silisda_targets`
 
@@ -873,8 +873,8 @@ Survei kepuasan internal; satu jawaban per akun per triwulan.
 | `target` | int unsigned | tidak |  |
 | `basis` | varchar(300) | tidak |  |
 | `created_by` | bigint unsigned | ya | MUL |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 
 ### `silisda_team_members`
 
@@ -884,8 +884,8 @@ Survei kepuasan internal; satu jawaban per akun per triwulan.
 | `team_id` | bigint unsigned | tidak | MUL |
 | `member_id` | bigint unsigned | tidak | MUL |
 | `position` | varchar(20) | tidak |  |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 
 ### `silisda_teams`
 
@@ -895,8 +895,8 @@ Survei kepuasan internal; satu jawaban per akun per triwulan.
 | `village_id` | bigint unsigned | tidak | MUL |
 | `kind` | varchar(40) | tidak |  |
 | `label` | varchar(100) | tidak |  |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 
 ### `silisda_wa_media`
 
@@ -914,8 +914,8 @@ Foto WhatsApp dan status unduhannya.
 | `path` | varchar(255) | ya |  |
 | `attempts` | tinyint unsigned | tidak |  |
 | `error` | varchar(200) | ya |  |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 
 ### `silisda_wa_messages`
 
@@ -963,8 +963,8 @@ Draf percakapan WhatsApp, isi terenkripsi.
 | `draft` | text | tidak |  |
 | `draft_uuid` | char(36) | tidak |  |
 | `expires_at` | datetime | tidak |  |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 
 ### `silisda_wilayah_corrections`
 
@@ -976,7 +976,7 @@ Draf percakapan WhatsApp, isi terenkripsi.
 | `before` | json | tidak |  |
 | `after` | json | tidak |  |
 | `reason` | varchar(500) | tidak |  |
-| `created_at` | timestamp | tidak |  |
+| `created_at` | datetime | tidak |  |
 
 ### `silisda_wilayah_imports`
 
@@ -985,7 +985,7 @@ Draf percakapan WhatsApp, isi terenkripsi.
 | `id` | bigint unsigned | tidak | PRI |
 | `source` | varchar(500) | tidak |  |
 | `sha256` | char(64) | tidak |  |
-| `created_at` | timestamp | tidak |  |
+| `created_at` | datetime | tidak |  |
 
 ### `users`
 
@@ -994,11 +994,11 @@ Draf percakapan WhatsApp, isi terenkripsi.
 | `id` | bigint unsigned | tidak | PRI |
 | `name` | varchar(255) | tidak |  |
 | `email` | varchar(255) | tidak | UNI |
-| `email_verified_at` | timestamp | ya |  |
+| `email_verified_at` | datetime | ya |  |
 | `password` | varchar(255) | tidak |  |
 | `remember_token` | varchar(100) | ya |  |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 | `role` | varchar(25) | tidak |  |
 | `active` | tinyint(1) | tidak |  |
 | `district_id` | bigint unsigned | ya | MUL |
@@ -1021,6 +1021,6 @@ Desa/kelurahan beserta kode wilayah.
 | `code` | varchar(30) | tidak | UNI |
 | `name` | varchar(150) | tidak |  |
 | `type` | varchar(15) | tidak |  |
-| `created_at` | timestamp | ya |  |
-| `updated_at` | timestamp | ya |  |
+| `created_at` | datetime | ya |  |
+| `updated_at` | datetime | ya |  |
 | `active` | tinyint(1) | tidak |  |

@@ -5,7 +5,7 @@
 @php($hour = now()->hour)
 <div class="welcome"><h1>Selamat {{ $hour < 11 ? 'pagi' : ($hour < 15 ? 'siang' : ($hour < 18 ? 'sore' : 'malam')) }}, {{ auth()->user()->name }}</h1><p>{{ $s['pending'] ? $fmt($s['pending']).' laporan menunggu diperiksa.' : 'Semua laporan sudah diperiksa.' }} Ringkasan {{ \Carbon\Carbon::parse($filter['from'])->translatedFormat('d F Y') }} sampai {{ \Carbon\Carbon::parse($filter['to'])->translatedFormat('d F Y') }}.</p>
 <div>@can('edit-silisda')<a class="btn" href="{{ route('records.new','kegiatan') }}">Catat kegiatan</a>@endcan <a class="btn secondary" href="{{ route('reports.index',['status'=>'menunggu']) }}">Lihat laporan</a></div></div>
-<section><form class="filters" method="get"><div><label for="from">Dari</label><input id="from" type="date" name="from" value="{{ $filter['from'] }}"></div><div><label for="to">Sampai</label><input id="to" type="date" name="to" value="{{ $filter['to'] }}"></div>@include('partials.region-filter')<button>Terapkan</button></form></section>
+<section><form class="filters" method="get">@include('partials.periode',['from'=>$filter['from'],'to'=>$filter['to'],'blank'=>'Pilih tahun'])@include('partials.region-filter')<button>Terapkan</button></form></section>
 <div class="grid kpi">
 @foreach(array_filter([
  ['users','Anggota aktif',$s['active'],$fmt($s['inactive']).' nonaktif', auth()->user()->can('view-members') ? route('members',['status'=>'aktif']) : null],

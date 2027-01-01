@@ -91,7 +91,7 @@ class SystemController extends Controller
 
     public function performance(Request $r)
     {
-        $v = $r->validate(['year' => 'nullable|integer|between:2000,2100']);
+        $v = $r->validate(['year' => 'nullable|integer|between:2000,9999']);
         $year = (int) ($v['year'] ?? now()->year);
         $stats = new Stats(Access::villageIds()->pluck('villages.id')->all(), $year.'-01-01', $year.'-12-31');
         $s = $stats->summary();
@@ -104,7 +104,7 @@ class SystemController extends Controller
 
     public function targetSave(Request $r)
     {
-        $v = $r->validate(['year' => 'required|integer|between:2000,2100', 'metric' => ['required', Rule::in(array_keys(self::TARGETS))], 'target' => 'required|integer|min:1|max:10000000', 'basis' => 'required|string|min:5|max:300']);
+        $v = $r->validate(['year' => 'required|integer|between:2000,9999', 'metric' => ['required', Rule::in(array_keys(self::TARGETS))], 'target' => 'required|integer|min:1|max:10000000', 'basis' => 'required|string|min:5|max:300']);
         DB::table('silisda_targets')->updateOrInsert(['year' => $v['year'], 'metric' => $v['metric']], ['target' => $v['target'], 'basis' => $v['basis'], 'created_by' => auth()->id(), 'updated_at' => now(), 'created_at' => now()]);
         Audit::log('target_saved', 'performance', (int) $v['year']);
 

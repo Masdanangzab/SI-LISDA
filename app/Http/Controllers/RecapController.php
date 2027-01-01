@@ -62,9 +62,12 @@ class RecapController extends Controller
 
     private function build(Request $r): array
     {
-        $v = $r->validate(['period' => ['nullable', Rule::in(array_keys(self::PERIODS))], 'date' => 'nullable|date_format:Y-m-d', 'kind' => ['nullable', Rule::in(array_keys(self::KINDS))], 'district' => 'nullable|integer', 'village' => 'nullable|integer']);
+        $v = $r->validate(['period' => ['nullable', Rule::in(array_keys(self::PERIODS))], 'date' => 'nullable|date_format:Y-m-d', 'from' => 'nullable|date_format:Y-m-d', 'kind' => ['nullable', Rule::in(array_keys(self::KINDS))], 'district' => 'nullable|integer', 'village' => 'nullable|integer']);
         $period = $v['period'] ?? 'bulanan';
         $kind = $v['kind'] ?? 'desa';
+        if (isset($v['from']) && ! in_array($period, ['harian', 'mingguan'], true)) {
+            $v['date'] = $v['from']; // dari pilihan bulan dan tahun
+        }
         [$from, $to] = array_map(fn ($d) => $d->toDateString(), self::range($period, CarbonImmutable::parse($v['date'] ?? now()->toDateString())));
         Gate::authorize($kind === 'anggota' ? 'view-members' : ($kind === 'ipm' ? 'view-ipm' : 'use-silisda'));
         $areas = Access::villages()->when($v['district'] ?? null, fn ($q, $d) => $q->where('villages.district_id', $d))->when($v['village'] ?? null, fn ($q, $d) => $q->where('villages.id', $d))->get();

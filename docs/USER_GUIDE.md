@@ -6,6 +6,10 @@ Dalam keadaan darurat, **hubungi 112**. Aplikasi ini tidak dipantau setiap saat.
 
 Buka alamat aplikasi, isi email dan kata sandi. Pada login pertama Anda diminta mengganti kata sandi. Bila verifikasi dua langkah aktif, masukkan 6 angka dari aplikasi autentikator. Lupa kata sandi: hubungi administrator.
 
+## Memilih bulan dan tahun
+
+Pilih *Bulan* dan *Tahun*, lalu tekan tombol di sebelahnya. Pilih *Semua bulan* untuk melihat setahun penuh. Untuk rentang lain, isi *Dari* dan *Sampai*. Unduhan PDF, Excel, dan CSV mengikuti pilihan itu. Tahun baru muncul sendiri. Di ponsel, tekan *Pilih bulan, tahun, dan lainnya* lebih dulu.
+
 ## Anggota Satlinmas
 
 **Mengirim laporan**

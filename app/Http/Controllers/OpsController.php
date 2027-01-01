@@ -44,10 +44,12 @@ class OpsController extends Controller
 
     public function schedules(Request $r)
     {
-        $v = $r->validate(['kind' => ['nullable', Rule::in(array_keys(self::SCHEDULE_KINDS))], 'village' => 'nullable|integer']);
+        $v = $r->validate(['kind' => ['nullable', Rule::in(array_keys(self::SCHEDULE_KINDS))], 'village' => 'nullable|integer', 'from' => 'nullable|date_format:Y-m-d', 'to' => 'nullable|date_format:Y-m-d|after_or_equal:from']);
         $items = Access::scoped('silisda_schedules')->join('villages', 'villages.id', '=', 'silisda_schedules.village_id')
             ->leftJoin('silisda_records', 'silisda_records.id', '=', 'silisda_schedules.record_id')->leftJoin('silisda_posyandu', 'silisda_posyandu.id', '=', 'silisda_schedules.posyandu_id')
             ->when($v['kind'] ?? null, fn ($q, $k) => $q->where('kind', $k))->when($v['village'] ?? null, fn ($q, $k) => $q->where('silisda_schedules.village_id', $k))
+            // Jadwal mingguan berlaku terus, jadi selalu tampil.
+            ->when($v['from'] ?? null, fn ($q, $d) => $q->where(fn ($q) => $q->whereNull('on_date')->orWhere('on_date', '>=', $d)))->when($v['to'] ?? null, fn ($q, $d) => $q->where(fn ($q) => $q->whereNull('on_date')->orWhere('on_date', '<=', $d)))
             ->orderBy('weekday')->orderBy('on_date')->orderBy('start_time')->paginate(30, ['silisda_schedules.*', 'villages.name as village_name', 'silisda_records.title as post_name', 'silisda_posyandu.name as posyandu_name'])->withQueryString();
         $names = DB::table('silisda_schedule_members')->join('members', 'members.id', '=', 'member_id')->whereIn('schedule_id', $items->pluck('id'))->get(['schedule_id', 'members.name'])->groupBy('schedule_id');
 
@@ -143,13 +145,15 @@ class OpsController extends Controller
     /** Pemerataan pembinaan: desa dengan anggota yang belum pernah tercatat hadir pada pelatihan terverifikasi. */
     public function training(Request $r)
     {
-        $trained = DB::table('silisda_participants')->join('silisda_records', 'silisda_records.id', '=', 'record_id')->where('module', 'kapasitas')->where('verify_status', 'terverifikasi')->where('presence', 'hadir')->select('silisda_participants.member_id')->distinct();
+        $v = $r->validate(['from' => 'nullable|date_format:Y-m-d', 'to' => 'nullable|date_format:Y-m-d|after_or_equal:from']);
+        $range = fn ($q) => $q->when($v['from'] ?? null, fn ($q, $d) => $q->where('record_date', '>=', $d))->when($v['to'] ?? null, fn ($q, $d) => $q->where('record_date', '<=', $d));
+        $trained = DB::table('silisda_participants')->join('silisda_records', 'silisda_records.id', '=', 'record_id')->where('module', 'kapasitas')->where('verify_status', 'terverifikasi')->where('presence', 'hadir')->tap($range)->select('silisda_participants.member_id')->distinct();
         $rows = DB::table('villages')->whereIn('villages.id', Access::villageIds())->join('districts', 'districts.id', '=', 'villages.district_id')
             ->leftJoin('members', fn ($j) => $j->on('members.village_id', '=', 'villages.id')->where('members.active', true))->leftJoinSub($trained, 't', 't.member_id', '=', 'members.id')
             ->groupBy('villages.id', 'villages.name', 'districts.name')->orderBy('districts.name')->orderBy('villages.name')->get(['villages.name', 'districts.name as district', DB::raw('count(members.id) as members'), DB::raw('count(t.member_id) as trained')]);
-        $themes = Access::scoped('silisda_records')->where('module', 'kapasitas')->whereNull('archived_at')->where('verify_status', 'terverifikasi')->select('details->jenis as jenis', DB::raw('count(*) as n'))->groupBy('details->jenis')->pluck('n', 'jenis');
+        $themes = Access::scoped('silisda_records')->where('module', 'kapasitas')->whereNull('archived_at')->where('verify_status', 'terverifikasi')->tap($range)->select('details->jenis as jenis', DB::raw('count(*) as n'))->groupBy('details->jenis')->pluck('n', 'jenis');
 
-        $scores = Access::scoped('silisda_records')->join('silisda_participants', 'record_id', '=', 'silisda_records.id')->where('module', 'kapasitas')->whereNull('archived_at')->where('verify_status', 'terverifikasi')->whereNotNull('score_after')
+        $scores = Access::scoped('silisda_records')->join('silisda_participants', 'record_id', '=', 'silisda_records.id')->where('module', 'kapasitas')->whereNull('archived_at')->where('verify_status', 'terverifikasi')->whereNotNull('score_after')->tap($range)
             ->first([DB::raw('count(*) as n'), DB::raw('avg(score_before) as sebelum'), DB::raw('avg(score_after) as sesudah')]);
 
         return view('ops.training', compact('rows', 'themes', 'scores'));

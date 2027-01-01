@@ -35,8 +35,24 @@
   });
   if (matchMedia('(max-width:860px)').matches) $$('main form.filters').forEach(f => {
     if (f.method !== 'get' || f.querySelectorAll('input:not([type=hidden]),select').length < 3) return;
-    const d = el('details', undefined, 'folded'), s = el('summary', 'Saring data'); f.before(d); d.append(s, f);
+    const d = el('details', undefined, 'folded'), s = el('summary', $('select[name=tahun]', f) ? 'Pilih bulan, tahun, dan lainnya' : 'Saring data'); f.before(d); d.append(s, f);
   });
+  // Pilihan bulan dan tahun mengisi rentang tanggal; mengubah tanggal sendiri mengosongkan pilihan itu.
+  $$('select[name=tahun]').forEach(y => {
+    const m = $('select[name=bulan]', y.form), a = $('input[name=from]', y.form), b = $('input[name=to]', y.form); if (!m || !a || !b) return;
+    const pad = n => String(n).padStart(2, '0');
+    const fill = () => {
+      if (m.value && !y.value) y.value = new Date().getFullYear();
+      if (!y.value) { a.value = b.value = ''; return; }
+      const from = m.value || 1, to = m.value || 12; a.value = `${y.value}-${pad(from)}-01`; b.value = `${y.value}-${pad(to)}-${pad(new Date(y.value, to, 0).getDate())}`;
+    };
+    y.addEventListener('change', () => { if (!y.value) m.value = ''; fill(); }); m.addEventListener('change', fill);
+    [a, b].forEach(i => i.addEventListener('change', () => { y.value = m.value = ''; }));
+  });
+  const per = $('select[name=period]'); if (per && $('[data-periode]')) per.addEventListener('change', () => {
+    const daily = ['harian', 'mingguan'].includes(per.value); $$('[data-periode]').forEach(d => { d.hidden = d.dataset.periode === 'tanggal' ? !daily : daily || (d.dataset.periode === 'bulan' && per.value === 'tahunan'); });
+  });
+
   // Menu aktif langsung terlihat pada bilah samping.
   const side = $('.side'), on = $('.side a.active'); if (side && on && on.offsetTop > side.clientHeight - 60) side.scrollTop = on.offsetTop - side.clientHeight / 2;
 

@@ -31,12 +31,13 @@ class MemberController extends Controller
         ]);
     }
 
-    public static function history(int $id): array
+    public static function history(int $id, ?string $from = null, ?string $to = null): array
     {
         return [
             'events' => DB::table('silisda_member_events')->where('member_id', $id)->orderByDesc('event_date')->get(),
             'cards' => DB::table('silisda_cards')->where('member_id', $id)->orderByDesc('id')->get(),
-            'activities' => DB::table('silisda_records')->whereNull('archived_at')->where(fn ($q) => $q->where('member_id', $id)->orWhereIn('id', DB::table('silisda_participants')->where('member_id', $id)->select('record_id')))->orderByDesc('record_date')->limit(50)->get(['id', 'report_no', 'title', 'module', 'record_date', 'verify_status']),
+            'activities' => DB::table('silisda_records')->whereNull('archived_at')->where(fn ($q) => $q->where('member_id', $id)->orWhereIn('id', DB::table('silisda_participants')->where('member_id', $id)->select('record_id')))
+                ->when($from, fn ($q) => $q->where('record_date', '>=', $from))->when($to, fn ($q) => $q->where('record_date', '<=', $to))->orderByDesc('record_date')->limit(50)->get(['id', 'report_no', 'title', 'module', 'record_date', 'verify_status']),
             'certificates' => DB::table('silisda_participants')->join('silisda_records', 'silisda_records.id', '=', 'record_id')->where('silisda_participants.member_id', $id)->where('module', 'kapasitas')->orderByDesc('record_date')->get(['title', 'record_date', 'presence', 'competency', 'certificate_no', 'valid_until']),
             'duties' => DB::table('silisda_attendance')->join('silisda_assignments', 'silisda_assignments.id', '=', 'assignment_id')->where('member_id', $id)->where('status', '<>', 'draft')->orderByDesc('duty_date')->limit(50)->get(['title', 'duty_date', 'presence', 'status']),
             'positions' => DB::table('silisda_positions')->where('member_id', $id)->orderByDesc('start_on')->get(),

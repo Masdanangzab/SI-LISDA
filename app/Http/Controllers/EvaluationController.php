@@ -86,13 +86,14 @@ class EvaluationController extends Controller
     }
 
     /** Hasil hanya berupa agregat; nama pengisi tidak pernah ditampilkan. */
-    public function surveyResult()
+    public function surveyResult(Request $r)
     {
-        $rows = DB::table('silisda_surveys')->groupBy('period')->orderByDesc('period')->limit(8)->get(array_merge(['period', DB::raw('count(*) as n')], array_map(fn ($k) => DB::raw("avg($k) as $k"), array_keys(self::QUESTIONS))))
+        $year = (int) ($r->validate(['year' => 'nullable|integer|between:2000,9999'])['year'] ?? 0) ?: null;
+        $rows = DB::table('silisda_surveys')->when($year, fn ($q) => $q->where('period', 'like', $year.'-%'))->groupBy('period')->orderByDesc('period')->limit(8)->get(array_merge(['period', DB::raw('count(*) as n')], array_map(fn ($k) => DB::raw("avg($k) as $k"), array_keys(self::QUESTIONS))))
             ->map(fn ($x) => $x->n < self::MIN_ANSWERS ? (object) ['period' => $x->period, 'n' => $x->n, 'hidden' => true] : (object) ((array) $x + ['hidden' => false]));
         $latest = $rows->first(fn ($x) => ! $x->hidden);
 
-        return view('evaluation.result', ['questions' => self::QUESTIONS, 'rows' => $rows, 'min' => self::MIN_ANSWERS,
+        return view('evaluation.result', ['year' => $year, 'questions' => self::QUESTIONS, 'rows' => $rows, 'min' => self::MIN_ANSWERS,
             'comments' => $latest ? DB::table('silisda_surveys')->where('period', $latest->period)->whereNotNull('comment')->orderBy('comment')->limit(50)->pluck('comment') : collect()]);
     }
 }

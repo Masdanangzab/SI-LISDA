@@ -20,13 +20,14 @@ class TrantibController extends Controller
 {
     public function index(Request $r)
     {
-        $v = $r->validate(['q' => 'nullable|string|max:100', 'village' => 'nullable|integer', 'stage' => ['nullable', Rule::in(array_keys(config('trantib.stages')))], 'state' => 'nullable|in:berjalan,lewat,selesai']);
+        $v = $r->validate(['q' => 'nullable|string|max:100', 'village' => 'nullable|integer', 'stage' => ['nullable', Rule::in(array_keys(config('trantib.stages')))], 'state' => 'nullable|in:berjalan,lewat,selesai', 'from' => 'nullable|date_format:Y-m-d', 'to' => 'nullable|date_format:Y-m-d|after_or_equal:from']);
         $today = now()->toDateString();
         $base = fn () => Access::scoped('silisda_cases');
         $items = $base()->join('villages', 'villages.id', '=', 'silisda_cases.village_id')
             ->when($v['q'] ?? null, fn ($q, $t) => $q->where(fn ($q) => $q->where('case_no', $t)->orWhere('location', 'like', '%'.addcslashes($t, '%_\\').'%')->orWhere('regulation', 'like', '%'.addcslashes($t, '%_\\').'%')))
             ->when($v['village'] ?? null, fn ($q, $t) => $q->where('village_id', $t))
             ->when($v['stage'] ?? null, fn ($q, $t) => $q->where('stage', $t))
+            ->when($v['from'] ?? null, fn ($q, $d) => $q->where('found_on', '>=', $d))->when($v['to'] ?? null, fn ($q, $d) => $q->where('found_on', '<=', $d))
             ->when(($v['state'] ?? null) === 'berjalan', fn ($q) => $q->whereNull('outcome'))
             ->when(($v['state'] ?? null) === 'lewat', fn ($q) => $q->whereNull('outcome')->where('due_on', '<', $today))
             ->when(($v['state'] ?? null) === 'selesai', fn ($q) => $q->whereNotNull('outcome'))

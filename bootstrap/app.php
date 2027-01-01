@@ -11,6 +11,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(\App\Http\Middleware\CanonicalHost::class);
         $middleware->appendToGroup('web',\App\Http\Middleware\PrivateResponse::class);
         $middleware->appendToGroup('web',\App\Http\Middleware\AccountReady::class);
+        $middleware->appendToGroup('web',\App\Http\Middleware\PilihanPeriode::class);
         $middleware->alias(['abilities'=>\Laravel\Sanctum\Http\Middleware\CheckAbilities::class]); })
     ->withExceptions(function (Exceptions $exceptions): void { $exceptions->dontFlash(['current_password','password','password_confirmation','nik','address','phone','description','token','summary','contact','reporter','code','text']); })
     ->create();

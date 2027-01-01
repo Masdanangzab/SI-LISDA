@@ -15,11 +15,12 @@ use Illuminate\Validation\Rule;
 /** Portal anggota: hanya data milik anggota yang sedang masuk. */
 class PortalController extends Controller
 {
-    public function home()
+    public function home(Request $r)
     {
+        $v = $r->validate(['from' => 'nullable|date_format:Y-m-d', 'to' => 'nullable|date_format:Y-m-d|after_or_equal:from']);
         $m = $this->member();
 
-        return view('portal.home', ['m' => $m, 'nik' => Members::maskNik($m->nik), ...MemberController::history($m->id),
+        return view('portal.home', ['m' => $m, 'nik' => Members::maskNik($m->nik), ...MemberController::history($m->id, $v['from'] ?? null, $v['to'] ?? null),
             'upcoming' => DB::table('silisda_attendance')->join('silisda_assignments', 'silisda_assignments.id', '=', 'assignment_id')->where('member_id', $m->id)->where('status', 'issued')->orderBy('duty_date')->get(['silisda_assignments.*', 'presence', 'checkin_at'])]);
     }
 

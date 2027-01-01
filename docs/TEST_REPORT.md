@@ -1,16 +1,18 @@
 # Laporan pengujian
 
-1 Januari 2027, versi 3.0.0-rc.27. PHP 8.3.6, MySQL 8.4.13, MariaDB 11.4.14 (juga 10.6 dan 10.11), SQLite, Chromium. Semua data sintetis. Kontainer uji 4 inti dan 15 GB memori, bukan server produksi.
+1 Januari 2027, versi 3.0.0-rc.28. PHP 8.3.6, MySQL 8.4.13, MariaDB 11.4.14 (juga 10.6 dan 10.11), SQLite, Chromium. Semua data sintetis. Kontainer uji 4 inti dan 15 GB memori, bukan server produksi.
 
 ## Tes otomatis
 
 | Basis data | Tes | Lulus | Dilewati | Gagal | Pemeriksaan |
 |---|---|---|---|---|---|
-| SQLite | 100 | 100 | 0 | 0 | 1.109 |
-| MySQL 8.4.13 | 100 | 99 | 1 | 0 | 1.100 |
-| MariaDB 11.4.14 | 100 | 99 | 1 | 0 | 1.100 |
+| SQLite | 104 | 104 | 0 | 0 | 1.176 |
+| MySQL 8.4.13 | 104 | 103 | 1 | 0 | 1.224 |
+| MariaDB 11.4.14 | 104 | 103 | 1 | 0 | 1.224 |
 
-MariaDB 10.6 dan 10.11, versi yang umum di hosting bersama, juga lulus dengan 99 tes yang ada saat itu (98 lulus, 1 dilewati).
+MariaDB 10.6 dan 10.11, versi yang umum di hosting bersama, juga lulus pada rc.27 dengan 99 tes yang ada saat itu (98 lulus, 1 dilewati).
+
+Pada MySQL dan MariaDB, satu tes menyimpan laporan, sesi, dan cache bertanggal 2045 untuk memastikan batas 2038 tidak berlaku lagi. Peningkatan basis data berisi 460 baris ke rc.28 mempertahankan seluruh isinya (sidik isi sama sebelum dan sesudah). Pilihan bulan dan tahun diuji di Chromium pada 19 menu.
 
 Yang dilewati adalah `NikMigrationTest`, yang hanya dirancang untuk SQLite. Sebagai pembanding, RC22 asli meluluskan 18 dari 26 tes.
 
@@ -34,7 +36,7 @@ Diuji dengan PHP 8.3.38 resmi untuk Windows di Wine 9. **Windows 10 atau 11 yang
 
 ## Paket hosting
 
-Dipasang mengikuti [HOSTING](HOSTING.md) di Apache 2.4, PHP 8.3, dan MySQL 8.4 dengan HTTPS. Login admin berhasil dan halaman lain terkunci sampai verifikasi dua langkah aktif. `/.env`, log, `vendor`, dan `composer.json` menjawab 404, juga bila domain keliru diarahkan ke akar proyek. Verifikasi dua langkah admin diuji pada versi sebelumnya dan tidak diulang. Pada rc.27 yang diulang adalah pemasangan dengan basis data kosong, halaman publik, penutupan berkas sensitif, dan penjadwal. Peningkatan basis data rc.26 ke rc.27 berhasil, dan pembuatan 157 akun Posyandu sekaligus selesai dalam 2,7 detik. Pada rc.26, 60 operator desa sintetis yang masuk serempak lalu membuka empat halaman selesai tanpa galat dalam 8,3 detik (median proses masuk 4,6 detik, daftar laporan 0,7 detik) pada mesin 4 inti. Penyedia hosting yang sebenarnya belum diuji.
+Dipasang mengikuti [HOSTING](HOSTING.md) di Apache 2.4, PHP 8.3, dan MySQL 8.4 dengan HTTPS. Login admin berhasil dan halaman lain terkunci sampai verifikasi dua langkah aktif. `/.env`, log, `vendor`, dan `composer.json` menjawab 404, juga bila domain keliru diarahkan ke akar proyek. Verifikasi dua langkah admin diuji pada versi sebelumnya dan tidak diulang. Pada rc.27 dan rc.28 yang diulang adalah pemasangan dengan basis data kosong, halaman publik, penutupan berkas sensitif, dan penjadwal. Peningkatan basis data rc.26 ke rc.27 berhasil, dan pembuatan 157 akun Posyandu sekaligus selesai dalam 2,7 detik. Pada rc.26, 60 operator desa sintetis yang masuk serempak lalu membuka empat halaman selesai tanpa galat dalam 8,3 detik (median proses masuk 4,6 detik, daftar laporan 0,7 detik) pada mesin 4 inti. Penyedia hosting yang sebenarnya belum diuji.
 
 ## Pemindahan data RC22
 

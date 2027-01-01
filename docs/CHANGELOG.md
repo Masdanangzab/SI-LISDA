@@ -1,5 +1,15 @@
 # Catatan perubahan
 
+## 3.0.0-rc.28 (1 Januari 2027)
+
+### Ditambahkan
+- Pilihan *Bulan* dan *Tahun* yang seragam pada dashboard, semua daftar laporan, peta, rekap, penertiban, capaian layanan, jadwal, penugasan, pemerataan pelatihan, indeks keaktifan, kualitas data, calon bukti IPM, log audit, dan portal anggota. Daftar tahun dimulai dari data tertua sampai lima tahun ke depan dan bertambah sendiri.
+- Pilihan tahun pada Pusat bukti, Sasaran kinerja, dan Hasil survei.
+- Ekspor CSV mengikuti saringan yang sedang dipakai.
+
+### Diperbaiki
+- Pada MySQL dan MariaDB, aplikasi tidak lagi berhenti menyimpan data setelah 19 Januari 2038. Kolom waktu diubah menjadi `DATETIME` dan `BIGINT` tanpa mengubah isinya.
+
 ## 3.0.0-rc.27 (1 Januari 2027)
 
 ### Ditambahkan
