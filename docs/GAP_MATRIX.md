@@ -16,8 +16,8 @@ Semua modul masih memerlukan UAT oleh pengguna sebenarnya.
 | 4 | Poskamling | Register, GeoJSON | Koordinat, peta, kondisi, jadwal ronda, laporan kondisi terkait | Selesai, diuji | |
 | 5 | Dukungan Posyandu | Register | Daftar Posyandu dan dukungan enam bidang SPM | Selesai, diuji | Rubrik layanan resmi |
 | 6 | IPM Satlinmas | 28 indikator | Calon bukti dari laporan; perkiraan menurut rumus dan bobot paparan Kemendagri | Sebagian | Skala Likert (k) dan rubrik resmi; pengesahan nilai |
-| 7 | Peningkatan kapasitas | Register | Peserta, sertifikat, peta pemerataan pelatihan | Selesai, diuji | Evaluasi pascapelatihan terstruktur |
-| 8 | Sarana prasarana | Register | Kategori, kondisi, laporan kerusakan terkait, distribusi, mutasi antardesa, persediaan per desa | Selesai | |
+| 7 | Peningkatan kapasitas | Register | Peserta, sertifikat, peta pemerataan pelatihan | Selesai, diuji | |
+| 8 | Sarana prasarana | Register | Kategori, kondisi, laporan kerusakan terkait, distribusi, mutasi antardesa, persediaan per desa | Selesai, diuji | |
 | 9 | Organisasi dan regu | Regu dasar | Struktur, pejabat, riwayat jabatan, regu | Selesai, diuji | |
 | 10 | Penugasan dan absensi | Dasar | Surat tugas PDF, absensi mandiri, bukti penutupan, jadwal piket | Selesai, diuji | |
 | 11 | Pusat bukti | Unggah | SHA-256, pemeriksaan, pemusnahan beralasan, tinjauan retensi | Selesai, diuji | Pemindaian antivirus |
@@ -29,7 +29,7 @@ Semua modul masih memerlukan UAT oleh pengguna sebenarnya.
 | 17 | IKS internal | Rubrik tetap | Bobot dapat diusulkan dan disetujui orang lain | Selesai, diuji | Pengesahan bobot oleh instansi |
 | 18 | PWA | Cache statis | Laporan luring dengan foto, sinkronisasi otomatis, tanpa duplikasi | Selesai, diuji | Uji pada ponsel sungguhan |
 | 19 | AI pendukung | Opsional | Dipertahankan; hanya agregat; asisten berbasis aturan | Terhambat | Uji penyedia: perlu kunci, biaya, dan persetujuan |
-| 20 | Pelaporan dan inovasi | CSV | PDF dan Excel, harian sampai tahunan, sasaran kinerja, survei kepuasan internal per triwulan | Selesai | |
+| 20 | Pelaporan dan inovasi | CSV | PDF dan Excel, harian sampai tahunan, sasaran kinerja, survei kepuasan internal per triwulan | Selesai, diuji | |
 
 ## Smart Reporting (proposal 4.1 sampai 4.3)
 
