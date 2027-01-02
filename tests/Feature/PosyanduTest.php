@@ -120,8 +120,8 @@ class PosyanduTest extends TestCase
         $file = $this->get('/posyandu/rekap/xlsx?month=2031-03')->assertOk()->baseResponse->getFile()->getPathname();
         $book = IOFactory::load($file);
         $this->assertSame(['Rekap desa', 'Kegiatan kader', 'Kapasitas kader', 'Per kader'], $book->getSheetNames());
-        $this->assertSame('Maret 2031', substr((string) $book->getSheet(0)->getCell('A5')->getValue(), -10));
-        $this->assertSame(3, $book->getSheet(1)->getHighestRow() - 7);
+        $this->assertSame('Maret 2031', substr((string) $book->getSheet(0)->getCell('A8')->getValue(), -10));
+        $this->assertSame(3, $book->getSheet(1)->getHighestRow() - 10);
         $this->get('/posyandu/rekap/pdf?month=2031-03')->assertOk()->assertHeader('Content-Type', 'application/pdf');
 
         $this->actingAs($this->user('desa', $this->b));

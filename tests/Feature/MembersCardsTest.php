@@ -191,7 +191,9 @@ class MembersCardsTest extends TestCase
         $file = $this->get('/rekap/unduh/xlsx?kind=desa&period=bulanan')->assertOk()->baseResponse->getFile()->getPathname();
         $sheet = IOFactory::load($file)->getActiveSheet();
         $this->assertSame('Lambang Kabupaten Tanah Bumbu', $sheet->getDrawingCollection()[0]->getName());
-        $this->assertSame('PEMERINTAH KABUPATEN TANAH BUMBU', $sheet->getCell('B1')->getValue());
+        $this->assertSame('PEMERINTAH KABUPATEN TANAH BUMBU', $sheet->getCell('A1')->getValue());
+        $this->assertSame('Prov. Kalimantan Selatan - Kode Pos 72714', $sheet->getCell('A5')->getValue());
+        $this->assertSame('Laman : satpolppdamkar.tanahbumbukab.go.id Email : satpolppdamkar@tanahbumbukab.go.id', $sheet->getCell('A6')->getValue()->getPlainText());
         $rows = $sheet->toArray();
         $row = collect($rows)->first(fn ($x) => in_array('Desa UJI-1A', $x, true));
         $this->assertSame([1, 1], [(int) $row[3], (int) $row[8]], 'satu terverifikasi, satu menunggu');

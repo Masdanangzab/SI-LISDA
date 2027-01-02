@@ -1,6 +1,6 @@
 # Laporan pengujian
 
-2 Januari 2027, versi 3.0.0-rc.31. PHP 8.3.6, MySQL 8.4.13, MariaDB 11.4.14 (juga 10.6 dan 10.11), SQLite, Chromium. Semua data sintetis. Kontainer uji 4 inti dan 15 GB memori, bukan server produksi.
+2 Januari 2027, versi 3.0.0-rc.32. PHP 8.3.6, MySQL 8.4.13, MariaDB 11.4.14 (juga 10.6 dan 10.11), SQLite, Chromium. Semua data sintetis. Kontainer uji 4 inti dan 15 GB memori, bukan server produksi.
 
 ## Tes otomatis
 
@@ -124,3 +124,7 @@ Kode 12 kecamatan dan 157 desa/kelurahan pada master aplikasi dibandingkan denga
 ## Menu ringkas (rc.31)
 
 Semua alamat pada menu rc.30 dibandingkan dengan menu baru untuk 10 peran. Tidak ada alamat yang hilang. Jumlah menu utama administrator turun dari 56 menjadi 19, operator desa dari 43 menjadi 18.
+
+## Kop surat (rc.32)
+
+PDF dari aplikasi dibandingkan dengan berkas Word yang diubah ke PDF oleh LibreOffice. Jarak mendatar antarkata sama, susunan, ukuran huruf, dan garis sama. Excel rekap dengan 3, 5, dan 12 kolom diperiksa melalui LibreOffice. BELUM DIUJI: Microsoft Excel dan pencetakan di kertas.

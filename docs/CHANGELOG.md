@@ -1,5 +1,12 @@
 # Catatan perubahan
 
+## 3.0.0-rc.32 (2 Januari 2027)
+
+### Berubah
+- Kop surat mengikuti berkas Word resmi Satuan Polisi Pamong Praja dan Pemadam Kebakaran (versi 06.02.2026): lambang, susunan baris, alamat, laman, email, dan garis. Berlaku untuk PDF rekap, rekap Posyandu, laporan, laporan kegiatan, surat tugas, jadwal piket, dan surat penertiban, serta Excel rekap.
+- Isi kop disimpan di satu tempat, `config/silisda.php` bagian `kop`. Lambangnya `resources/brand/kop-lambang.png`.
+- Excel rekap dicetak mendatar selebar satu halaman.
+
 ## 3.0.0-rc.31 (2 Januari 2027)
 
 ### Berubah

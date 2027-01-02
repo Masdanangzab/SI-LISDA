@@ -2,7 +2,15 @@
 return [
   // Peran yang wajib verifikasi dua langkah, mis. SILISDA_MFA_ROLES=admin,kabupaten (wajib diisi untuk produksi).
  'mfa_roles'=>array_values(array_filter(array_map('trim',explode(',',(string)env('SILISDA_MFA_ROLES','')))) ),
- 'version'=>'3.0.0-rc.31',
+ 'version'=>'3.0.0-rc.32',
+ // Kop surat resmi dari berkas Word Satpol PP dan Damkar (06.02.2026). Dipakai semua PDF dan Excel.
+ 'kop'=>[
+  'pemkab'=>'PEMERINTAH KABUPATEN TANAH BUMBU',
+  'instansi'=>['SATUAN POLISI PAMONG PRAJA','DAN PEMADAM KEBAKARAN'],
+  'alamat'=>['Alamat : Jl. Dharma Praja No. 21 - Kel. Gunung Tinggi - Kec. Batulicin - Kab. Tanah Bumbu','Prov. Kalimantan Selatan - Kode Pos 72714'],
+  'laman'=>'satpolppdamkar.tanahbumbukab.go.id',
+  'email'=>'satpolppdamkar@tanahbumbukab.go.id',
+ ],
  'credit'=>'Dev App - Masdan',
  'nik_index_key'=>env('SILISDA_NIK_INDEX_KEY'),
  'maps_key'=>env('GOOGLE_MAPS_BROWSER_KEY'),
