@@ -39,7 +39,7 @@ class RecapController extends Controller
         }
         $path = ExportTemp::create(storage_path('app/silisda-exports'));
         try {
-            Reporting::writeSheet($d['head'], $d['rows'], $path, 'Rekap', $d['title'].' · '.$d['scope'].' · '.$d['from'].' s.d. '.$d['to']);
+            Reporting::writeSheet($d['head'], $d['rows'], $path, 'Rekap', $d['title'].' · '.$d['scope'].' · '.$d['from'].' s.d. '.$d['to'], true);
         } catch (\Throwable $e) {
             @unlink($path);
             throw $e;

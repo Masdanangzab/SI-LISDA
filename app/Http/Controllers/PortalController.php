@@ -6,7 +6,6 @@ use App\Services\ReportService;
 use App\Support\Audit;
 use App\Support\Cards;
 use App\Support\Members;
-use App\Support\Pdf;
 use App\Support\ReportEvidence;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -20,7 +19,7 @@ class PortalController extends Controller
         $v = $r->validate(['from' => 'nullable|date_format:Y-m-d', 'to' => 'nullable|date_format:Y-m-d|after_or_equal:from']);
         $m = $this->member();
 
-        return view('portal.home', ['m' => $m, 'nik' => Members::maskNik($m->nik), ...MemberController::history($m->id, $v['from'] ?? null, $v['to'] ?? null),
+        return view('portal.home', ['m' => $m, 'nik' => Members::maskNik($m->nik), 'face' => Cards::preview($m->id), ...MemberController::history($m->id, $v['from'] ?? null, $v['to'] ?? null),
             'upcoming' => DB::table('silisda_attendance')->join('silisda_assignments', 'silisda_assignments.id', '=', 'assignment_id')->where('member_id', $m->id)->where('status', 'issued')->orderBy('duty_date')->get(['silisda_assignments.*', 'presence', 'checkin_at'])]);
     }
 
@@ -78,7 +77,7 @@ class PortalController extends Controller
         $id = DB::table('silisda_cards')->where('member_id', $this->member()->id)->where('status', 'aktif')->value('id') ?? abort(404, 'KTA belum diterbitkan.');
         Audit::log('printed', 'card', $id);
 
-        return Pdf::response('pdf.cards', ['cards' => Cards::rows([$id])], 'kta-saya');
+        return Cards::pdf([$id], 'e-kta-saya');
     }
 
     public function checkin(Request $r, int $assignment)

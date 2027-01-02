@@ -67,7 +67,7 @@ class SilisdaController extends Controller {
   if($id&&isset($v['nik'])&&!Gate::allows('manage-silisda'))throw ValidationException::withMessages(['nik'=>'Koreksi NIK hanya oleh administrator.']);
   unset($v['photo']);$key=\App\Support\Members::save($v,$old,$r->file('photo'));
   return redirect()->route('members.show',$key)->with('ok','Data anggota tersimpan.'); }
- public function card(int $id){$item=$this->members()->where('id',$id)->first()??abort(404);abort_unless($item->active,409,'Anggota tidak aktif.');$village=$this->village($item->village_id);$qr=(new \BaconQrCode\Writer(new \BaconQrCode\Renderer\ImageRenderer(new \BaconQrCode\Renderer\RendererStyle\RendererStyle(150),new \BaconQrCode\Renderer\Image\SvgImageBackEnd())))->writeString(route('card.verify',$item->card_token));$this->audit('printed','member',$id);return view('silisda.card',compact('item','village','qr')); }
+ public function card(int $id){$item=$this->members()->where('id',$id)->first()??abort(404);abort_unless($item->active,409,'Anggota tidak aktif.');$this->audit('viewed','card',$id);return view('silisda.card',['item'=>$item,'c'=>\App\Support\Cards::preview($id)]); }
  public function verify(string $token){$state=\App\Support\Cards::status($token);return response()->view('silisda.verify',['valid'=>$state==='aktif','state'=>$state])->header('Cache-Control','no-store')->header('X-Robots-Tag','noindex, nofollow');}
  public function recordList(Request $r,string $module){$meta=$this->module($module);
   $v=$r->validate(['q'=>'nullable|string|max:100','village'=>'nullable|integer','status'=>['nullable',Rule::in(array_keys(config('laporan.verify')))],'from'=>'nullable|date_format:Y-m-d','to'=>'nullable|date_format:Y-m-d']);

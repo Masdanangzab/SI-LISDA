@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Support\Cards;
 use App\Support\MemberImport;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -76,6 +77,62 @@ class MembersCardsTest extends TestCase
         $this->post('/kta/pdf', ['cards' => [$second->id]])->assertNotFound();
     }
 
+    public function test_registration_number_follows_region_code_year_and_village_order(): void
+    {
+        $this->region();
+        DB::table('villages')->where('id', $this->a)->update(['code' => '63.10.11.2003']);
+        $reg = fn (int $m) => DB::table('members')->where('id', $m)->value('reg_no');
+        $this->travelTo('2027-06-01 08:00:00');
+        [$m1, $other, $m2] = [$this->member($this->a), $this->member($this->b), $this->member($this->a)];
+        $this->assertSame(['63.10.11.2003.2027.0001', 'UJI-1B.2027.0001', '63.10.11.2003.2027.0002'], [$reg($m1), $reg($other), $reg($m2)]);
+        // Tahun berganti, nomor urut terus berlanjut.
+        $this->travelTo('2028-01-02 08:00:00');
+        $this->assertSame('63.10.11.2003.2028.0003', $reg($this->member($this->a)));
+        // Pindah wilayah: nomor baru, kartu lama dicabut, nomor lama tercatat dan tidak dipakai ulang.
+        $this->actingAs($this->user('kabupaten'))->post('/kta/terbitkan', ['members' => [$m2], 'valid_until' => '2030-01-01'])->assertSessionHasNoErrors();
+        $this->post("/anggota/simpan/$m2", ['village_id' => $this->b, 'name' => 'Pindah', 'gender' => 'L', 'active' => 1])->assertSessionHasNoErrors();
+        $this->assertSame('UJI-1B.2028.0002', $reg($m2));
+        $this->assertDatabaseHas('silisda_cards', ['member_id' => $m2, 'status' => 'dicabut']);
+        $this->assertDatabaseHas('silisda_member_events', ['member_id' => $m2, 'note' => 'Nomor registrasi sebelumnya: 63.10.11.2003.2027.0002']);
+        $this->assertSame('63.10.11.2003.2028.0004', $reg($this->member($this->a)));
+        $this->travelBack();
+    }
+
+    public function test_existing_members_are_renumbered_once_and_numbering_continues(): void
+    {
+        $this->region();
+        $ids = [$this->member($this->a), $this->member($this->b), $this->member($this->a)];
+        $migration = require database_path('migrations/2027_01_06_000018_member_registration_numbers.php');
+        $migration->down();
+        $this->assertStringStartsWith('SLM-', DB::table('members')->value('reg_no'));
+        DB::table('members')->where('id', $ids[0])->update(['created_at' => '2025-03-01 00:00:00']);
+        $migration->up();
+        $y = now()->year;
+        $this->assertSame(['UJI-1A.2025.0001', "UJI-1B.$y.0001", "UJI-1A.$y.0002"], DB::table('members')->orderBy('id')->pluck('reg_no')->all());
+        $this->assertSame("UJI-1A.$y.0003", DB::table('members')->where('id', $this->member($this->a))->value('reg_no'));
+    }
+
+    public function test_card_face_masks_nik_on_screen_and_prints_it_in_pdf(): void
+    {
+        $this->region();
+        $m = $this->member($this->a, ['name' => 'Nama Kartu Uji', 'nik' => '9900000000004321', 'address' => 'Jalan Contoh Nomor 1']);
+        $county = $this->user('kabupaten');
+        $this->actingAs($county)->get("/anggota/$m/kta")->assertOk()->assertSee('belum diterbitkan')->assertSee('4321')->assertDontSee('9900000000004321')
+            ->assertSee('SUMPAH/JANJI ANGGOTA LINMAS')->assertSee('Jalan Contoh Nomor 1')->assertSee('No Registrasi : UJI-1A.'.now()->year.'.0001');
+        $this->post('/kta/terbitkan', ['members' => [$m], 'valid_until' => now()->addYear()->toDateString()]);
+        $card = DB::table('silisda_cards')->sole();
+        $row = Cards::rows([$card->id])[0];
+        $this->assertSame('9900000000004321', $row->baris[1][4]);
+        $this->assertStringNotContainsString('9900000000004321', base64_decode(substr($row->qr, strlen('data:image/svg+xml;base64,'))));
+        foreach (['kartu' => 2, 'a4' => 1] as $format => $pages) {
+            $pdf = $this->post('/kta/pdf', ['cards' => [$card->id], 'format' => $format])->assertOk()->getContent();
+            $this->assertSame($pages, preg_match_all('#/Type /Page\b(?!s)#', $pdf), $format);
+        }
+        $this->actingAs($this->memberUser($m))->get('/portal')->assertOk()->assertSee('KARTU TANDA ANGGOTA')->assertDontSee('9900000000004321');
+        $this->get('/portal/kta')->assertOk()->assertHeader('Content-Type', 'application/pdf');
+        $this->actingAs($this->user('desa', $this->b))->get("/anggota/$m/kta")->assertNotFound();
+    }
+
     private function sheet(array $rows): UploadedFile
     {
         $book = new Spreadsheet;
@@ -132,7 +189,10 @@ class MembersCardsTest extends TestCase
         $this->actingAs($county)->post("/laporan/$r1->id/verifikasi", ['status' => 'terverifikasi', 'note' => 'Sesuai']);
         $this->get('/rekap?kind=desa&period=bulanan')->assertOk()->assertSee('Desa UJI-1A');
         $file = $this->get('/rekap/unduh/xlsx?kind=desa&period=bulanan')->assertOk()->baseResponse->getFile()->getPathname();
-        $rows = IOFactory::load($file)->getActiveSheet()->toArray();
+        $sheet = IOFactory::load($file)->getActiveSheet();
+        $this->assertSame('Lambang Kabupaten Tanah Bumbu', $sheet->getDrawingCollection()[0]->getName());
+        $this->assertSame('PEMERINTAH KABUPATEN TANAH BUMBU', $sheet->getCell('B1')->getValue());
+        $rows = $sheet->toArray();
         $row = collect($rows)->first(fn ($x) => in_array('Desa UJI-1A', $x, true));
         $this->assertSame([1, 1], [(int) $row[3], (int) $row[8]], 'satu terverifikasi, satu menunggu');
         $this->actingAs($this->user('desa', $this->b))->get('/rekap?kind=desa&village='.$this->a)->assertDontSee('<td>Desa UJI-1A', false);

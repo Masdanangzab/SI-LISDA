@@ -48,7 +48,7 @@ Belum dijalankan. Kerjakan di staging dengan data sintetis. Hasil diisi **Lulus*
 
 | No | Skenario dan hasil yang diharapkan | Hasil | Penguji dan tanggal |
 |---|---|---|---|
-| 18 | Terbitkan, cetak, dan cabut KTA | | |
+| 18 | Terbitkan, cetak (ukuran kartu dan A4), dan cabut e-KTA; tampilan serta nomor registrasi sesuai contoh | | |
 | 19 | Buat penugasan, unduh surat tugas, tutup dengan bukti | | |
 | 20 | Angka dashboard, rekap layar, PDF, dan Excel sama | | |
 | 21 | Usulkan bobot indeks; tidak dapat menyetujui sendiri | | |

@@ -18,7 +18,7 @@ Master berisi 12 kecamatan dan 157 desa/kelurahan dari paket awal. Cocokkan deng
 
 ## KTA
 
-*Satlinmas > KTA digital*. Pilih anggota dan masa berlaku, terbitkan, lalu cetak PDF. Menerbitkan ulang otomatis mencabut kartu lama. Kartu hilang: cabut dengan alasan. QR membuka halaman status tanpa nama atau NIK. Desain resmi dan tanda tangan pejabat belum ada karena menunggu pengesahan.
+*Satlinmas > e-KTA Satlinmas*. Pilih anggota dan masa berlaku, terbitkan, lalu cetak PDF dalam ukuran kartu atau A4. PDF memuat NIK lengkap, jadi perlakukan sebagai dokumen rahasia. Menerbitkan ulang otomatis mencabut kartu lama. Kartu hilang: cabut dengan alasan. QR membuka halaman status tanpa nama atau NIK. Desain resmi dan tanda tangan pejabat belum ada karena menunggu pengesahan.
 
 ## Aduan masyarakat
 

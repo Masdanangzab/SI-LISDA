@@ -1,0 +1,15 @@
+/* Kartu Tanda Anggota Satlinmas, 85 x 55 mm (Permendagri 11/2023). Dipakai halaman web dan PDF, jadi hanya ukuran mm dan posisi absolut. */
+.kta-muka{position:relative;width:85mm;height:55mm;background:#afafaf;border-radius:2.6mm;overflow:hidden;color:#000;font-family:kta;font-weight:normal;font-size:2.1mm;line-height:1}
+.kta-muka div,.kta-muka img{position:absolute;margin:0;padding:0;border:0}
+.kta-muka .tepat{white-space:nowrap}
+.kta-muka .air{left:25.4mm;width:30.6mm;height:27.54mm}
+.kta-muka .kiri{left:3.38mm;top:2.82mm;width:10.22mm;height:13.12mm}
+.kta-muka .kanan{left:71.47mm;top:2.9mm;width:10.45mm;height:13mm}
+.kta-muka .judul{left:14mm;width:57mm;top:3.2mm;text-align:center;font-family:kta;font-weight:bold;font-size:3.3mm;line-height:3.45mm}
+.kta-muka .foto{left:1.7mm;top:17.3mm;width:15.6mm;height:20.8mm}
+.kta-muka .kosong{background:#c9c9c9;text-align:center;font-size:1.9mm;height:11.8mm;padding-top:9mm}
+.kta-muka .qr{left:70.3mm;top:40.4mm;width:11.8mm;height:11.8mm;background:#fff;border-radius:1.2mm}
+.kta-muka .qr img{left:.9mm;top:.9mm;width:10mm;height:10mm}
+.kta-muka .noreg{left:4.2mm;top:47.6mm;font-weight:bold;font-size:2.15mm}
+.kta-muka .sumpah-judul{left:0;width:85mm;top:3.1mm;text-align:center;font-weight:bold;font-size:2.55mm}
+.kta-muka .sumpah{left:2.9mm;width:79.2mm;text-align:justify;font-family:kta-isi;font-size:1.93mm;line-height:2.5mm}

@@ -1,5 +1,17 @@
 # Catatan perubahan
 
+## 3.0.0-rc.30 (2 Januari 2027)
+
+### Ditambahkan
+- e-KTA Satlinmas dengan format, warna, dan tampilan sesuai contoh dari pengguna: sisi depan dan belakang, ukuran 85 x 55 mm. Tampil di menu *e-KTA Satlinmas*, profil anggota, dan portal anggota. PDF tersedia dalam ukuran kartu (depan dan belakang) atau kertas A4 berisi lima kartu.
+- Kop rekap Excel beserta lambang Kabupaten Tanah Bumbu.
+
+### Berubah
+- Nomor registrasi anggota mengikuti susunan Permendagri 11/2023: kode wilayah Kemendagri sampai desa/kelurahan, tahun pendaftaran, lalu nomor urut per desa/kelurahan. Contoh: `63.10.11.2003.2027.0001`. Nomor urut terus berlanjut setelah tahun berganti dan tidak dipakai ulang. Anggota yang sudah ada dinomori ulang otomatis menurut urutan pendaftaran.
+- Anggota yang pindah desa/kelurahan mendapat nomor baru. Nomor lamanya tercatat pada riwayat dan kartu lamanya dicabut.
+- Kop semua PDF memakai lambang Kabupaten Tanah Bumbu, menggantikan logo aplikasi.
+- NIK tertulis lengkap pada PDF e-KTA dan tetap disamarkan di layar. QR tidak memuat nama maupun NIK.
+
 ## 3.0.0-rc.29 (1 Januari 2027)
 
 ### Ditambahkan

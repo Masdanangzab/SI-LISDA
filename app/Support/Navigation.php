@@ -34,7 +34,7 @@ final class Navigation
                 ['Dashboard', 'home', 'home'], ['Ruang kendali', 'screen', 'screen'], ['Semua laporan', 'inbox', 'reports.index', [], ['reports.*']], ['Peta', 'map', 'gis', [], ['gis', 'gis.*']], ['Notifikasi', 'bell', 'notifications'],
             ],
             'Satlinmas' => [
-                ['Data anggota', 'users', 'members', [], ['members', 'members.show', 'members.new', 'members.edit', 'members.import'], 'view-members'], ['Usulan perubahan data', 'inbox', 'members.requests', [], [], 'edit-members'], ['KTA digital', 'card', 'cards', [], ['cards', 'card'], 'view-members'],
+                ['Data anggota', 'users', 'members', [], ['members', 'members.show', 'members.new', 'members.edit', 'members.import'], 'view-members'], ['Usulan perubahan data', 'inbox', 'members.requests', [], [], 'edit-members'], ['e-KTA Satlinmas', 'card', 'cards', [], ['cards', 'card'], 'view-members'],
                 ['Organisasi', 'org', 'ops.organization'], ['Struktur regu', 'team', 'v3.teams'], ['Jadwal dan piket', 'calendar', 'ops.schedules'],
                 ['Penugasan dan absensi', 'check', 'ultimate.assignments', [], ['ultimate.assignments', 'ultimate.assignment']],
             ],
