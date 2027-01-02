@@ -70,10 +70,18 @@ class ReportController extends Controller
 
     public function verify(Request $r, int $id, ReportService $service)
     {
-        $v = $r->validate(['status' => 'required|in:terverifikasi,perbaikan,ditolak', 'note' => 'required|string|min:3|max:500']);
-        $service->verify($id, $v['status'], $v['note'], $r->user());
+        $v = $r->validate(['status' => 'required|in:terverifikasi,perbaikan,ditolak', 'note' => 'nullable|required_unless:status,terverifikasi|string|min:3|max:500', 'lanjut' => 'nullable|boolean'], ['note.required_unless' => 'Tulis alasan agar pelapor tahu yang harus diperbaiki.']);
+        $service->verify($id, $v['status'], $v['note'] ?? 'Diperiksa dan disetujui.', $r->user());
+        if (! ($v['lanjut'] ?? false)) {
+            return back()->with('ok', 'Hasil pemeriksaan tersimpan.');
+        }
+        $u = $r->user();
+        $next = Access::scoped('silisda_records')->whereNull('archived_at')->where('verify_status', 'menunggu')->where('silisda_records.id', '<>', $id)->when($u->role === 'posyandu', fn ($q) => $q->whereIn('module', Cadres::MODULES))
+            ->where(fn ($q) => $q->whereNull('created_by')->orWhere('created_by', '<>', $u->id))->orderBy('silisda_records.id')->value('silisda_records.id');
 
-        return back()->with('ok', 'Hasil pemeriksaan tersimpan.');
+        return $next
+            ? redirect()->route('reports.show', $next)->with('ok', 'Hasil pemeriksaan tersimpan. Ini laporan berikutnya yang menunggu.')
+            : redirect()->route('reports.index')->with('ok', 'Hasil pemeriksaan tersimpan. Semua laporan sudah diperiksa.');
     }
 
     public function followUp(Request $r, int $id, ReportService $service)

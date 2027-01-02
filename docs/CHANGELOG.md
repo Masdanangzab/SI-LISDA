@@ -1,5 +1,19 @@
 # Catatan perubahan
 
+## 3.0.0-rc.31 (2 Januari 2027)
+
+### Berubah
+- Menu diringkas tanpa menghapus halaman. Administrator melihat 19 menu utama, sebelumnya 56. Halaman sejenis menjadi tab di dalam menu utamanya.
+- Beranda menampilkan *Yang perlu dikerjakan*: laporan yang harus diperiksa atau diperbaiki, aduan terbuka, usulan data, anggota tanpa foto, dan anggota tanpa e-KTA.
+- Formulir laporan menampilkan isian wajib lebih dulu. Isian lain ada di *Isian tambahan*. Judul boleh dikosongkan dan akan disusun dari jenis, wilayah, dan tanggal. Akun satu desa tidak perlu memilih wilayah.
+- Pemeriksaan laporan cukup dengan tombol *Setujui*, *Minta perbaikan*, atau *Tolak*, lalu laporan berikutnya langsung terbuka. Catatan tetap wajib jika laporan dikembalikan atau ditolak.
+
+### Ditambahkan
+- *Buat laporan*: memilih jenis laporan dengan bahasa sehari-hari.
+- Pencarian menu dan halaman *Semua menu*.
+- *Buat laporan serupa* untuk menyalin isian laporan lama tanpa buktinya.
+- Saringan anggota yang belum memiliki foto.
+
 ## 3.0.0-rc.30 (2 Januari 2027)
 
 ### Ditambahkan

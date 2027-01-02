@@ -36,7 +36,7 @@ Jangan memakai `migrate:rollback` untuk kembali ke RC22. Migrasi v3 mengubah ben
 | WhatsApp | `WHATSAPP_ENABLED=false` |
 | Aduan publik | `SILISDA_PUBLIC_INTAKE=false` |
 | AI | `SILISDA_AI_ENABLED=false` |
-| Token API | Cabut di *Administrasi > Token API* |
+| Token API | Cabut di *Pengaturan aplikasi > Token API* |
 
 Jalankan `php artisan config:cache` setelah mengubah `.env`.
 

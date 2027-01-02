@@ -94,6 +94,8 @@ Belum dijalankan. Kerjakan di staging dengan data sintetis. Hasil diisi **Lulus*
 | 41 | Setelah diperiksa orang lain, angka muncul pada rekap bulanan serta unduhan PDF dan Excel | | |
 | 42 | Pilihan bulan dan tahun menyaring daftar, rekap, dan unduhan | | |
 | 43 | Usulan perubahan data anggota baru berlaku setelah disetujui operator desa | | |
+| 44 | Petugas desa mencatat kegiatan lewat *Buat laporan* tanpa bantuan | | |
+| 45 | Petugas menemukan menu yang dicari lewat tab atau *Cari menu* | | |
 
 ## Peta (setelah batas resmi aktif)
 

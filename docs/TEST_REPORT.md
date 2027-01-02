@@ -1,14 +1,14 @@
 # Laporan pengujian
 
-2 Januari 2027, versi 3.0.0-rc.30. PHP 8.3.6, MySQL 8.4.13, MariaDB 11.4.14 (juga 10.6 dan 10.11), SQLite, Chromium. Semua data sintetis. Kontainer uji 4 inti dan 15 GB memori, bukan server produksi.
+2 Januari 2027, versi 3.0.0-rc.31. PHP 8.3.6, MySQL 8.4.13, MariaDB 11.4.14 (juga 10.6 dan 10.11), SQLite, Chromium. Semua data sintetis. Kontainer uji 4 inti dan 15 GB memori, bukan server produksi.
 
 ## Tes otomatis
 
 | Basis data | Tes | Lulus | Dilewati | Gagal | Pemeriksaan |
 |---|---|---|---|---|---|
-| SQLite | 109 | 109 | 0 | 0 | 1.222 |
-| MySQL 8.4.13 | 109 | 108 | 1 | 0 | 1.270 |
-| MariaDB 11.4.14 | 109 | 108 | 1 | 0 | 1.270 |
+| SQLite | 114 | 114 | 0 | 0 | 1.273 |
+| MySQL 8.4.13 | 114 | 113 | 1 | 0 | 1.321 |
+| MariaDB 11.4.14 | 114 | 113 | 1 | 0 | 1.321 |
 
 MariaDB 10.6 dan 10.11, versi yang umum di hosting bersama, juga lulus pada rc.27 dengan 99 tes yang ada saat itu (98 lulus, 1 dilewati).
 
@@ -120,3 +120,7 @@ Halaman lain yang diukur di bawah 350 ms. Daya tampung banyak pengguna di server
 ## Kode wilayah untuk nomor registrasi (rc.30)
 
 Kode 12 kecamatan dan 157 desa/kelurahan pada master aplikasi dibandingkan dengan empat kumpulan data publik yang menyatakan bersumber dari Kemendagri. Semua kode sama; hanya ejaan tiga nama desa berbeda pada salah satunya. Lampiran asli Kepmendagri 300.2.2-2138/2025 dan perubahannya 300.2.2-2430/2025 tidak dapat dibuka dari lingkungan uji, jadi pencocokan dengan dokumen resmi masih perlu dilakukan petugas.
+
+## Menu ringkas (rc.31)
+
+Semua alamat pada menu rc.30 dibandingkan dengan menu baru untuk 10 peran. Tidak ada alamat yang hilang. Jumlah menu utama administrator turun dari 56 menjadi 19, operator desa dari 43 menjadi 18.

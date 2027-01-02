@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\EvaluationController as Evaluation;
 use App\Http\Controllers\CardController as Card;
+use App\Http\Controllers\MenuController;
 use App\Http\Controllers\DashboardController as Dash;
 use App\Http\Controllers\EducationController as Edu;
 use App\Http\Controllers\LaunchController as Launch;
@@ -39,6 +40,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/akun/verifikasi-dua-langkah', [Session::class, 'mfaEnable'])->middleware('throttle:5,1,web-akun-verifikasi-dua-langkah')->name('account.mfa');
     Route::get('/survei', [Evaluation::class, 'survey'])->name('survey');
     Route::post('/survei', [Evaluation::class, 'surveySave'])->middleware('throttle:10,1,web-survei')->name('survey.save');
+    Route::get('/menu', [MenuController::class, 'all'])->name('menu');
     Route::get('/notifikasi', [Sys::class, 'notifications'])->name('notifications');
     Route::get('/notifikasi/{id}', [Sys::class, 'openNotification'])->where(['id' => '[0-9]{1,18}'])->name('notifications.open');
     Route::post('/notifikasi/dibaca', [Sys::class, 'readAll'])->name('notifications.read');
@@ -65,6 +67,7 @@ Route::middleware(['auth', 'can:use-posyandu'])->group(function () {
     Route::get('/modul/{module}', [S::class, 'recordList'])->name('records');
     Route::get('/modul/{module}/ekspor', [S::class, 'export'])->name('records.export');
     Route::middleware('can:edit-records')->group(function () {
+        Route::get('/buat-laporan', [MenuController::class, 'start'])->name('report.start');
         Route::get('/modul/{module}/tambah', [S::class, 'recordForm'])->name('records.new');
         Route::get('/modul/{module}/{id}/edit', [S::class, 'recordForm'])->where(['id' => '[0-9]{1,18}'])->name('records.edit');
         Route::post('/modul/{module}/simpan/{id?}', [S::class, 'recordSave'])->where(['id' => '[0-9]{1,18}'])->name('records.save');

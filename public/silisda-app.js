@@ -53,6 +53,18 @@
     const daily = ['harian', 'mingguan'].includes(per.value); $$('[data-periode]').forEach(d => { d.hidden = d.dataset.periode === 'tanggal' ? !daily : daily || (d.dataset.periode === 'bulan' && per.value === 'tahunan'); });
   });
 
+  // Pencarian menu menampilkan semua halaman yang boleh dibuka akun ini.
+  const find = $('[data-menu-find]'); if (find) {
+    const all = $('[data-menu-all]'), links = $$('a', all);
+    const run = () => {
+      const words = find.value.toLowerCase().split(/\s+/).filter(Boolean); all.hidden = !words.length; $('[data-menu-main]').hidden = !!words.length;
+      const hits = links.filter(a => { a.hidden = !words.every(w => a.dataset.words.includes(w)); return !a.hidden; }); $('[data-menu-none]').hidden = hits.length > 0;
+    };
+    find.addEventListener('input', run); run();
+    find.addEventListener('keydown', e => { if (e.key === 'Enter') { const a = links.find(x => !x.hidden); if (a && find.value.trim()) location.href = a.href; } if (e.key === 'Escape') { find.value = ''; run(); } });
+  }
+  const tabOn = $('.subtabs a[aria-current]'); if (tabOn) tabOn.parentElement.scrollLeft = tabOn.offsetLeft - 60;
+
   // Menu aktif langsung terlihat pada bilah samping.
   const side = $('.side'), on = $('.side a.active'); if (side && on && on.offsetTop > side.clientHeight - 60) side.scrollTop = on.offsetTop - side.clientHeight / 2;
 
