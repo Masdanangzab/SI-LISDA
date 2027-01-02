@@ -1,6 +1,6 @@
 # Matriks kesenjangan: proposal terhadap implementasi
 
-Keadaan 1 Januari 2027, versi 3.0.0-rc.29.
+Keadaan 2 Januari 2027, versi 3.0.0-rc.32.
 
 - **Selesai, diuji**: ada di aplikasi dan dijalankan oleh tes otomatis atau uji peramban dengan data sintetis.
 - **Sebagian**: bagian yang kurang disebut di kolom terakhir.
@@ -11,7 +11,7 @@ Semua modul masih memerlukan UAT oleh pengguna sebenarnya.
 | No | Modul proposal | RC22 | Sekarang | Status | Yang belum |
 |---|---|---|---|---|---|
 | 1 | Dashboard eksekutif | Halaman galat 500 | Ringkasan, tren 12 bulan, saringan, antrean tertunda | Selesai, diuji | |
-| 2 | Anggota dan KTA | Data dasar, kartu draf | Foto, riwayat, mutasi, impor dan ekspor Excel, KTA bernomor, cetak, pencabutan, QR status | Sebagian | Desain dan pengesahan KTA resmi |
+| 2 | Anggota dan KTA | Data dasar, kartu draf | Foto, riwayat, mutasi, impor dan ekspor Excel, e-KTA sesuai contoh pengguna dengan nomor registrasi Permendagri 11/2023, cetak, pencabutan, QR status | Selesai, menunggu pengesahan | Pengesahan e-KTA oleh instansi |
 | 3 | Kegiatan | Register web | Laporan dari semua kanal, peserta, bukti, revisi | Selesai, diuji | |
 | 4 | Poskamling | Register, GeoJSON | Koordinat, peta, kondisi, jadwal ronda, laporan kondisi terkait | Selesai, diuji | |
 | 5 | Posyandu 6 SPM Bidang Trantibumlinmas | Register | Kader per desa, laporan kegiatan, pengembangan kapasitas, rekap bulanan, impor, pengingat, akun khusus tiap desa | Selesai, diuji | Format laporan resmi dinas |

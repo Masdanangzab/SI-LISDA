@@ -9,7 +9,7 @@
 <a class="card" href="tel:112"><span class="pic">@include('partials.icon',['name'=>'phone'])</span><div><h2>Keadaan darurat</h2><p>Kebakaran, bencana, atau ancaman keselamatan. Hubungi 112.</p></div></a>
 @if($intake)<a class="card" href="{{ route('public.intake') }}"><span class="pic">@include('partials.icon',['name'=>'alert'])</span><div><h2>Aduan ketertiban</h2><p>Laporkan gangguan di lingkungan Anda dan pantau penanganannya dengan kode pelacakan.</p></div></a>
 @else<div class="card"><span class="pic">@include('partials.icon',['name'=>'alert'])</span><div><h2>Aduan ketertiban</h2><p>Sampaikan kepada anggota Satlinmas atau kantor desa dan kelurahan setempat.</p></div></div>@endif
-<a class="card" href="{{ route('login') }}"><span class="pic">@include('partials.icon',['name'=>'users'])</span><div><h2>Anggota Satlinmas</h2><p>Masuk untuk mengirim laporan, melihat jadwal, dan membuka KTA digital.</p></div></a>
+<a class="card" href="{{ route('login') }}"><span class="pic">@include('partials.icon',['name'=>'users'])</span><div><h2>Anggota Satlinmas</h2><p>Masuk untuk mengirim laporan, melihat jadwal, dan membuka e-KTA.</p></div></a>
 </div>
 @if($articles->isNotEmpty())<section class="pub-edu"><div class="head"><h2>Edukasi Trantibumlinmas</h2><a href="{{ route('education') }}">Semua materi</a></div>@include('publik.cards',['items'=>$articles])</section>@endif
 <section class="pub-fields"><h2>Yang dikerjakan bersama</h2><dl>

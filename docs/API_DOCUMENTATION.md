@@ -4,7 +4,7 @@ Alamat dasar: `https://<alamat>/api/v1`. Kirim `Accept: application/json` dan `A
 
 ## Token
 
-- **Petugas atau sistem lain:** administrator membuat token di *Administrasi > Token API*, memilih akun pemilik, cakupan, dan masa berlaku. Token hanya ditampilkan sekali.
+- **Petugas atau sistem lain:** administrator membuat token di *Pengaturan aplikasi > Token API*, memilih akun pemilik, cakupan, dan masa berlaku. Token hanya ditampilkan sekali.
 - **Anggota:** `POST /masuk`.
 
 Setiap permintaan diperiksa menurut cakupan token **dan** wilayah akun pemiliknya. Menonaktifkan akun langsung menghentikan tokennya. Pembacaan tercatat di log audit. Batas laju 60 permintaan per menit per akun; login 5 kali per menit per email.

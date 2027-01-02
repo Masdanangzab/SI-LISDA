@@ -38,13 +38,41 @@ class DashboardController extends Controller
         $byDistrict = in_array($r->user()->role, ['desa', 'kepala_pelaksana'], true) || $filter['village'] || $filter['district'] ? 'village' : 'district';
 
         return view('dashboard', [
-            's' => $stats->summary(), 'monthly' => $stats->monthly(), 'regions' => $stats->regions($byDistrict), 'byDistrict' => $byDistrict, 'filter' => $filter,
+            's' => $stats->summary(), 'todo' => $this->todo(), 'monthly' => $stats->monthly(), 'regions' => $stats->regions($byDistrict), 'byDistrict' => $byDistrict, 'filter' => $filter,
             'cases' => [(clone $open = Access::scoped('silisda_cases')->whereNull('outcome'))->count(), $open->where('due_on', '<', now()->toDateString())->count()],
             'ipm' => Gate::allows('view-ipm') ? $this->ipm() : null,
             'iks' => $scores->isNotEmpty() ? ['avg' => round($scores->avg(), 1), 'n' => $scores->count(), 'period' => substr($latest, 0, 7)] : null,
             'recent' => $stats->records()->join('villages', 'villages.id', '=', 'silisda_records.village_id')->orderByDesc('silisda_records.id')->limit(8)->get(['silisda_records.id', 'report_no', 'title', 'verify_status', 'source', 'villages.name as village_name', 'silisda_records.created_at']),
             'districts' => Access::villages()->get()->unique('district_id')->sortBy('district_name')->values(), 'villages' => Access::options(),
         ]);
+    }
+
+    /** Pekerjaan yang menunggu akun ini, lintas periode. Hanya yang jumlahnya lebih dari nol. */
+    private function todo(): array
+    {
+        $records = fn () => Access::scoped('silisda_records')->whereNull('archived_at');
+        $people = fn () => Access::scoped('members')->where('members.active', true);
+        $me = auth()->id();
+        $rows = [];
+        if (Gate::allows('verify-reports')) {
+            $rows[] = ['laporan menunggu Anda periksa', $records()->where('verify_status', 'menunggu')->where(fn ($q) => $q->whereNull('created_by')->orWhere('created_by', '<>', $me))->count(), route('reports.index', ['status' => 'menunggu']), false];
+        }
+        if (Gate::allows('edit-silisda')) {
+            $rows[] = ['laporan perlu diperbaiki', $records()->where('verify_status', 'perbaikan')->count(), route('reports.index', ['status' => 'perbaikan']), true];
+            $rows[] = ['aduan belum selesai ditangani', $records()->where('module', 'aduan')->where('handling_status', '<>', 'selesai')->where('verify_status', '<>', 'ditolak')->count(), route('records', 'aduan'), false];
+        }
+        if (Gate::allows('edit-cases')) {
+            $rows[] = ['kasus penertiban lewat tenggat', Access::scoped('silisda_cases')->whereNull('outcome')->where('due_on', '<', now()->toDateString())->count(), route('cases', ['state' => 'berjalan']), true];
+        }
+        if (Gate::allows('edit-members')) {
+            $rows[] = ['usulan perubahan data anggota', DB::table('silisda_profile_requests')->where('status', 'menunggu')->whereIn('member_id', Access::scoped('members')->select('members.id'))->count(), route('members.requests'), false];
+            $rows[] = ['anggota belum memiliki foto', $people()->whereNull('photo_path')->count(), route('members', ['status' => 'aktif', 'foto' => 'belum']), false];
+        }
+        if (Gate::allows('issue-cards')) {
+            $rows[] = ['anggota belum memiliki e-KTA', $people()->whereNotExists(fn ($q) => $q->from('silisda_cards')->whereColumn('silisda_cards.member_id', 'members.id'))->count(), route('cards', ['filter' => 'belum']), false];
+        }
+
+        return array_values(array_filter($rows, fn ($r) => $r[1] > 0));
     }
 
     /** Layar besar ruang kendali; datanya diperbarui berkala oleh silisda-app.js. */

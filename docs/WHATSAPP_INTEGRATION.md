@@ -45,7 +45,7 @@ Periksa versi Graph API yang masih didukung Meta saat pemasangan; bawaannya `v23
 | Nomor bisnis lain | `phone_number_id` dan akun dicocokkan |
 | Webhook berulang | ID pesan unik di basis data; tidak ada laporan ganda |
 | Kebanjiran pesan | Batas per alamat dan per pengirim |
-| Foto gagal diunduh | Diulang otomatis, dapat diproses ulang dari *Administrasi > WhatsApp* |
+| Foto gagal diunduh | Diulang otomatis, dapat diproses ulang dari *Pengaturan aplikasi > WhatsApp* |
 | Token bocor ke host lain | Token hanya dikirim ke host Meta melalui HTTPS |
 | Isi pesan | Terenkripsi, dihapus setelah 30 hari |
 

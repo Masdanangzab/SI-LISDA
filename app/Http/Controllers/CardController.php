@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Support\Access;
 use App\Support\Audit;
 use App\Support\Cards;
-use App\Support\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -25,7 +24,7 @@ class CardController extends Controller
             'dicabut' => $scope->where('silisda_cards.status', 'dicabut'),
             default => null,
         };
-        $items = $scope->orderBy('members.name')->orderBy('members.id')->paginate(50, ['members.id as member_id', 'members.name', 'members.active', 'members.photo_path', 'villages.name as village_name', 'silisda_cards.id as card_id', 'card_no', 'valid_until', 'silisda_cards.status'])->withQueryString();
+        $items = $scope->orderBy('members.name')->orderBy('members.id')->paginate(50, ['members.id as member_id', 'members.name', 'members.active', 'members.photo_path', 'members.reg_no', 'villages.name as village_name', 'silisda_cards.id as card_id', 'card_no', 'valid_until', 'silisda_cards.status'])->withQueryString();
 
         return view('cards.index', ['items' => $items, 'villages' => Access::options()]);
     }
@@ -49,7 +48,7 @@ class CardController extends Controller
             }
         });
 
-        return back()->with('ok', $members->count().' KTA diterbitkan.');
+        return back()->with('ok', $members->count().' e-KTA diterbitkan.');
     }
 
     public function revoke(Request $r, int $id)
@@ -68,13 +67,13 @@ class CardController extends Controller
 
     public function pdf(Request $r)
     {
-        $v = $r->validate(['cards' => 'required|array|min:1|max:50', 'cards.*' => 'integer|distinct']);
+        $v = $r->validate(['cards' => 'required|array|min:1|max:50', 'cards.*' => 'integer|distinct', 'format' => 'nullable|in:kartu,a4']);
         $ids = DB::table('silisda_cards')->whereIn('id', $v['cards'])->where('status', 'aktif')->whereIn('member_id', Access::scoped('members')->where('members.active', true)->select('members.id'))->pluck('id');
         abort_unless($ids->count() === count($v['cards']), 404);
         foreach ($ids as $id) {
             Audit::log('printed', 'card', $id);
         }
 
-        return Pdf::response('pdf.cards', ['cards' => Cards::rows($ids->all())], 'kta-satlinmas');
+        return Cards::pdf($ids->all(), 'e-kta-satlinmas', $v['format'] ?? 'a4');
     }
 }

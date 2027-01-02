@@ -46,7 +46,10 @@ final class Members
                         // Regu berlaku per desa; anggota yang pindah harus ditempatkan ulang.
                         DB::table('silisda_team_members')->where('member_id', $id)->delete();
                         $name = DB::table('villages')->where('id', $v['village_id'])->value('name');
-                        self::event($id, 'penempatan', 'Pindah wilayah ke '.$name, now()->toDateString());
+                        // Nomor registrasi memuat kode wilayah, jadi anggota pindah mendapat nomor baru dan kartu lamanya dicabut.
+                        DB::table('members')->where('id', $id)->update(['reg_no' => self::nextRegNo((int) $v['village_id'])]);
+                        DB::table('silisda_cards')->where('member_id', $id)->where('status', 'aktif')->update(['status' => 'dicabut', 'revoked_at' => now(), 'revoked_reason' => 'Pindah wilayah, nomor registrasi berubah', 'revoked_by' => auth()->id(), 'updated_at' => now()]);
+                        self::event($id, 'penempatan', 'Pindah wilayah ke '.$name, now()->toDateString(), null, $old->reg_no ? 'Nomor registrasi sebelumnya: '.$old->reg_no : null);
                     }
                     if (! $v['active']) {
                         DB::table('users')->where('member_id', $id)->update(['active' => false]);
@@ -57,8 +60,7 @@ final class Members
                     return $id;
                 }
                 $key = DB::table('members')->insertGetId($v + ['card_token' => (string) Str::uuid(), 'created_at' => now(), 'updated_at' => now()]);
-                $code = DB::table('villages')->where('id', $v['village_id'])->value('code');
-                DB::table('members')->where('id', $key)->update(['reg_no' => 'SLM-'.str_replace('.', '', substr($code, 0, 13)).'-'.str_pad((string) $key, 6, '0', STR_PAD_LEFT)]);
+                DB::table('members')->where('id', $key)->update(['reg_no' => self::nextRegNo((int) $v['village_id'])]);
                 if (! empty($v['appointed_on'])) {
                     self::event($key, 'pengangkatan', 'Pengangkatan anggota Satlinmas', $v['appointed_on'], $v['sk_number'] ?? null);
                 }
@@ -81,6 +83,20 @@ final class Members
         }
 
         return $key;
+    }
+
+    /**
+     * Susunan Permendagri 11/2023: kode wilayah Kemendagri (provinsi.kabupaten.kecamatan.desa), tahun pendaftaran,
+     * lalu nomor urut per desa/kelurahan yang terus berlanjut dan tidak dipakai ulang. Panggil di dalam transaksi.
+     */
+    public static function nextRegNo(int $village, ?int $year = null): string
+    {
+        $name = 'reg:'.$village;
+        DB::table('silisda_sequences')->insertOrIgnore(['name' => $name, 'value' => 0]);
+        $n = (int) DB::table('silisda_sequences')->where('name', $name)->lockForUpdate()->value('value') + 1;
+        DB::table('silisda_sequences')->where('name', $name)->update(['value' => $n]);
+
+        return sprintf('%s.%d.%04d', DB::table('villages')->where('id', $village)->value('code'), $year ?? now()->year, $n);
     }
 
     public static function event(int $member, string $kind, string $title, string $date, ?string $number = null, ?string $note = null): int

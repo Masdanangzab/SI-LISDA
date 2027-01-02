@@ -6,6 +6,10 @@ Dalam keadaan darurat, **hubungi 112**. Aplikasi ini tidak dipantau setiap saat.
 
 Buka alamat aplikasi, isi email dan kata sandi. Pada login pertama Anda diminta mengganti kata sandi. Bila verifikasi dua langkah aktif, masukkan 6 angka dari aplikasi autentikator. Lupa kata sandi: hubungi administrator.
 
+## Mencari menu
+
+Menu di kiri berisi menu utama. Halaman yang sejenis ada di tab bagian atas. Ketik di *Cari menu*, misalnya "patroli" atau "kartu", atau buka *Semua menu*. Di ponsel, tekan *Menu*.
+
 ## Memilih bulan dan tahun
 
 Pilih *Bulan* dan *Tahun*, lalu tekan tombol di sebelahnya. Pilih *Semua bulan* untuk melihat setahun penuh. Untuk rentang lain, isi *Dari* dan *Sampai*. Unduhan PDF, Excel, dan CSV mengikuti pilihan itu. Tahun baru muncul sendiri. Di ponsel, tekan *Pilih bulan, tahun, dan lainnya* lebih dulu.
@@ -29,11 +33,13 @@ Di beranda juga ada tugas hari ini dengan tombol *Catat hadir*, KTA, riwayat kea
 
 ## Operator desa/kelurahan
 
-- *Satlinmas > Data anggota* untuk menambah anggota atau mengimpor Excel. Unduh templat, unggah untuk diperiksa, perbaiki baris yang ditolak, lalu simpan. Tidak ada data tersimpan selama masih ada baris salah.
-- *Operasional* untuk mencatat kegiatan, poskamling, sarana, kelompok rentan, dan pengamanan pemilihan. Setiap catatan perlu bukti.
+- *Beranda > Yang perlu dikerjakan* menunjukkan pekerjaan yang tertunda. Tekan barisnya untuk membuka daftarnya.
+- *Buat laporan* untuk mencatat kegiatan, pelatihan, aduan, poskamling, sarana, dan lainnya. Isi bagian wajib, lampirkan bukti, lalu simpan. *Isian tambahan* boleh dilewati, dan judul dibuat otomatis bila dikosongkan.
+- *Buat laporan serupa* pada sebuah laporan menyalin isiannya untuk kegiatan rutin.
+- *Anggota dan regu > Data anggota* untuk menambah anggota atau mengimpor Excel. Unduh templat, unggah untuk diperiksa, perbaiki baris yang ditolak, lalu simpan. Tidak ada data tersimpan selama masih ada baris salah.
 - Mengubah laporan yang sudah diperiksa mengembalikannya ke antrean verifikasi.
-- *Satlinmas > Usulan perubahan data* untuk menyetujui data yang diubah anggota dari portalnya.
-- *Trantibum > Penertiban Perda > Catat temuan* untuk pelanggaran Perda atau Perkada. Kabupaten melanjutkan surat peringatan dan penertiban.
+- *Anggota dan regu > Usulan perubahan data* untuk menyetujui data yang diubah anggota dari portalnya.
+- *Penertiban dan edukasi > Penertiban Perda > Catat temuan* untuk pelanggaran Perda atau Perkada. Kabupaten melanjutkan surat peringatan dan penertiban.
 
 ## Operator Posyandu desa/kelurahan
 
@@ -46,19 +52,19 @@ Akun Posyandu hanya membuka menu *Posyandu 6 SPM Bidang Trantibumlinmas*.
 
 ## Petugas pemeriksa
 
-1. Buka *Utama > Semua laporan*, saring status *Menunggu verifikasi*.
+1. Buka *Semua laporan*, saring status *Menunggu verifikasi*.
 2. Periksa uraian, foto, lokasi, dan tanda batas desa.
-3. Pilih hasil dan tulis catatan. Pengirim menerima pemberitahuan.
+3. Tekan *Setujui*, *Minta perbaikan*, atau *Tolak*. Catatan wajib untuk dua pilihan terakhir. Laporan berikutnya langsung terbuka, dan pengirim menerima pemberitahuan.
 
 Anda tidak dapat memeriksa laporan yang Anda buat sendiri. Aduan dan kejadian darurat baru dapat diverifikasi setelah ada bukti.
 
 ## Pimpinan
 
-- *Dashboard*: ringkasan, tren 12 bulan, dan laporan tertunda.
+- *Beranda*: ringkasan, tren 12 bulan, dan laporan tertunda.
 - *Ruang kendali*: layar penuh untuk pemantauan, diperbarui otomatis.
-- *Evaluasi > Rekap laporan*: harian sampai tahunan, unduh PDF atau Excel.
-- *Trantibum > Capaian layanan*: waktu tanggap, laporan selesai, dan hasil penertiban.
-- *Evaluasi > Sasaran kinerja*: capaian terhadap sasaran dan desa prioritas pembinaan.
+- *Rekap > Rekap laporan*: harian sampai tahunan, unduh PDF atau Excel.
+- *Penertiban dan edukasi > Capaian layanan*: waktu tanggap, laporan selesai, dan hasil penertiban.
+- *Indeks dan kinerja > Sasaran kinerja*: capaian terhadap sasaran dan desa prioritas pembinaan.
 
 Nol berarti belum ada laporan, bukan bukti bahwa tidak ada kegiatan.
 

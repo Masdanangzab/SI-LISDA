@@ -2,7 +2,7 @@
 
 ## Akun
 
-*Administrasi > Wilayah dan akun*. Pilih peran dan wilayah; kecamatan untuk admin kecamatan, desa untuk admin desa, kepala pelaksana, dan operator Posyandu. Akun anggota dibuat dari profil anggota.
+*Pengaturan aplikasi > Wilayah dan akun*. Pilih peran dan wilayah; kecamatan untuk admin kecamatan, desa untuk admin desa, kepala pelaksana, dan operator Posyandu. Akun anggota dibuat dari profil anggota.
 
 - Pegawai pindah atau berhenti: nonaktifkan akun, jangan dihapus. Token API ikut berhenti.
 - Lupa kata sandi atau ponsel MFA hilang: *Atur ulang akses*. Pastikan identitas pemohon dahulu. Pengguna wajib mengganti kata sandi saat masuk.
@@ -18,7 +18,7 @@ Master berisi 12 kecamatan dan 157 desa/kelurahan dari paket awal. Cocokkan deng
 
 ## KTA
 
-*Satlinmas > KTA digital*. Pilih anggota dan masa berlaku, terbitkan, lalu cetak PDF. Menerbitkan ulang otomatis mencabut kartu lama. Kartu hilang: cabut dengan alasan. QR membuka halaman status tanpa nama atau NIK. Desain resmi dan tanda tangan pejabat belum ada karena menunggu pengesahan.
+*e-KTA Satlinmas*. Pilih anggota dan masa berlaku, terbitkan, lalu cetak PDF dalam ukuran kartu atau A4. PDF memuat NIK lengkap, jadi perlakukan sebagai dokumen rahasia. Menerbitkan ulang otomatis mencabut kartu lama. Kartu hilang: cabut dengan alasan. QR membuka halaman status tanpa nama atau NIK. Desain resmi dan tanda tangan pejabat belum ada karena menunggu pengesahan.
 
 ## Aduan masyarakat
 
@@ -26,7 +26,7 @@ Aktif bila `SILISDA_PUBLIC_INTAKE=true`. Di *Moderasi aduan publik*, baca aduan,
 
 ## WhatsApp
 
-*Administrasi > WhatsApp* menampilkan kelengkapan konfigurasi, jumlah pesan, dan kegagalan. Tekan proses ulang pada foto atau pesan yang gagal. Cara mengaktifkan: [WHATSAPP_INTEGRATION](WHATSAPP_INTEGRATION.md).
+*Pengaturan aplikasi > WhatsApp* menampilkan kelengkapan konfigurasi, jumlah pesan, dan kegagalan. Tekan proses ulang pada foto atau pesan yang gagal. Cara mengaktifkan: [WHATSAPP_INTEGRATION](WHATSAPP_INTEGRATION.md).
 
 ## Indeks keaktifan dan IPM
 
@@ -48,7 +48,7 @@ Pengingat bulanan memerlukan cron server.
 
 ## Edukasi warga
 
-*Trantibum > Edukasi warga*. Materi draf tidak terlihat masyarakat. Periksa isinya, pilih *Terbitkan untuk masyarakat*, lalu simpan.
+*Penertiban dan edukasi > Edukasi warga*. Materi draf tidak terlihat masyarakat. Periksa isinya, pilih *Terbitkan untuk masyarakat*, lalu simpan.
 
 ## Token API
 

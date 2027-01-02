@@ -1,5 +1,38 @@
 # Catatan perubahan
 
+## 3.0.0-rc.32 (2 Januari 2027)
+
+### Berubah
+- Kop surat mengikuti berkas Word resmi Satuan Polisi Pamong Praja dan Pemadam Kebakaran (versi 06.02.2026): lambang, susunan baris, alamat, laman, email, dan garis. Berlaku untuk PDF rekap, rekap Posyandu, laporan, laporan kegiatan, surat tugas, jadwal piket, dan surat penertiban, serta Excel rekap.
+- Isi kop disimpan di satu tempat, `config/silisda.php` bagian `kop`. Lambangnya `resources/brand/kop-lambang.png`.
+- Excel rekap dicetak mendatar selebar satu halaman.
+
+## 3.0.0-rc.31 (2 Januari 2027)
+
+### Berubah
+- Menu diringkas tanpa menghapus halaman. Administrator melihat 19 menu utama, sebelumnya 56. Halaman sejenis menjadi tab di dalam menu utamanya.
+- Beranda menampilkan *Yang perlu dikerjakan*: laporan yang harus diperiksa atau diperbaiki, aduan terbuka, usulan data, anggota tanpa foto, dan anggota tanpa e-KTA.
+- Formulir laporan menampilkan isian wajib lebih dulu. Isian lain ada di *Isian tambahan*. Judul boleh dikosongkan dan akan disusun dari jenis, wilayah, dan tanggal. Akun satu desa tidak perlu memilih wilayah.
+- Pemeriksaan laporan cukup dengan tombol *Setujui*, *Minta perbaikan*, atau *Tolak*, lalu laporan berikutnya langsung terbuka. Catatan tetap wajib jika laporan dikembalikan atau ditolak.
+
+### Ditambahkan
+- *Buat laporan*: memilih jenis laporan dengan bahasa sehari-hari.
+- Pencarian menu dan halaman *Semua menu*.
+- *Buat laporan serupa* untuk menyalin isian laporan lama tanpa buktinya.
+- Saringan anggota yang belum memiliki foto.
+
+## 3.0.0-rc.30 (2 Januari 2027)
+
+### Ditambahkan
+- e-KTA Satlinmas dengan format, warna, dan tampilan sesuai contoh dari pengguna: sisi depan dan belakang, ukuran 85 x 55 mm. Tampil di menu *e-KTA Satlinmas*, profil anggota, dan portal anggota. PDF tersedia dalam ukuran kartu (depan dan belakang) atau kertas A4 berisi lima kartu.
+- Kop rekap Excel beserta lambang Kabupaten Tanah Bumbu.
+
+### Berubah
+- Nomor registrasi anggota mengikuti susunan Permendagri 11/2023: kode wilayah Kemendagri sampai desa/kelurahan, tahun pendaftaran, lalu nomor urut per desa/kelurahan. Contoh: `63.10.11.2003.2027.0001`. Nomor urut terus berlanjut setelah tahun berganti dan tidak dipakai ulang. Anggota yang sudah ada dinomori ulang otomatis menurut urutan pendaftaran.
+- Anggota yang pindah desa/kelurahan mendapat nomor baru. Nomor lamanya tercatat pada riwayat dan kartu lamanya dicabut.
+- Kop semua PDF memakai lambang Kabupaten Tanah Bumbu, menggantikan logo aplikasi.
+- NIK tertulis lengkap pada PDF e-KTA dan tetap disamarkan di layar. QR tidak memuat nama maupun NIK.
+
 ## 3.0.0-rc.29 (1 Januari 2027)
 
 ### Ditambahkan

@@ -108,7 +108,7 @@ class PosyanduController extends Controller
         }
         $path = ExportTemp::create(storage_path('app/silisda-exports'));
         try {
-            Reporting::writeBook($sheets, $path);
+            Reporting::writeBook($sheets, $path, true);
         } catch (\Throwable $e) {
             @unlink($path);
             throw $e;

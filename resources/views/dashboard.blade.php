@@ -1,11 +1,12 @@
 @extends('silisda.layout')
-@section('title','Dashboard')
+@section('title','Beranda')
 @section('content')
 @php($fmt = fn ($n) => number_format($n, 0, ',', '.'))
 @php($hour = now()->hour)
 <div class="welcome"><h1>Selamat {{ $hour < 11 ? 'pagi' : ($hour < 15 ? 'siang' : ($hour < 18 ? 'sore' : 'malam')) }}, {{ auth()->user()->name }}</h1><p>{{ $s['pending'] ? $fmt($s['pending']).' laporan menunggu diperiksa.' : 'Semua laporan sudah diperiksa.' }} Ringkasan {{ \Carbon\Carbon::parse($filter['from'])->translatedFormat('d F Y') }} sampai {{ \Carbon\Carbon::parse($filter['to'])->translatedFormat('d F Y') }}.</p>
-<div>@can('edit-silisda')<a class="btn" href="{{ route('records.new','kegiatan') }}">Catat kegiatan</a>@endcan <a class="btn secondary" href="{{ route('reports.index',['status'=>'menunggu']) }}">Lihat laporan</a></div></div>
-<section><form class="filters" method="get">@include('partials.periode',['from'=>$filter['from'],'to'=>$filter['to'],'blank'=>'Pilih tahun'])@include('partials.region-filter')<button>Terapkan</button></form></section>
+<div>@can('edit-silisda')<a class="btn" href="{{ route('report.start') }}">Buat laporan</a>@endcan <a class="btn secondary" href="{{ route('recap') }}">Unduh rekap</a></div></div>
+@if($todo)<section><h2>Yang perlu dikerjakan</h2><ul class="todo">@foreach($todo as [$text,$n,$url,$late])<li><a href="{{ $url }}"><b @class(['late'=>$late])>{{ $fmt($n) }}</b><span>{{ $text }}</span></a></li>@endforeach</ul></section>@endif
+<section><details @if(request()->hasAny(['from','to','district','village','bulan','tahun'])) open @endif><summary>Ganti periode atau wilayah</summary><form class="filters" method="get">@include('partials.periode',['from'=>$filter['from'],'to'=>$filter['to'],'blank'=>'Pilih tahun'])@include('partials.region-filter')<button>Terapkan</button></form></details></section>
 <div class="grid kpi">
 @foreach(array_filter([
  ['users','Anggota aktif',$s['active'],$fmt($s['inactive']).' nonaktif', auth()->user()->can('view-members') ? route('members',['status'=>'aktif']) : null],

@@ -1,14 +1,15 @@
 @php($nav = auth()->check() ? \App\Support\Navigation::groups() : [])
 @php($current = collect($nav)->map(fn ($g) => ($i = collect($g['items'])->firstWhere('active', true)) ? ['group' => $g['title']] + $i : null)->filter()->first())
+@php($tab = $current ? collect($current['tabs'])->firstWhere('active', true) : null)
 @php($unread = auth()->check() ? \Illuminate\Support\Facades\DB::table('silisda_notifications')->where('user_id', auth()->id())->whereNull('read_at')->count() : 0)
 <!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="@yield('robots','noindex,nofollow')">
 <meta name="theme-color" content="#0b74b8">
-<title>@yield('title', $current['label'] ?? 'SI-LISDA') · SI-LISDA Tanah Bumbu</title>
+<title>@yield('title', $tab['label'] ?? 'SI-LISDA') · SI-LISDA Tanah Bumbu</title>
 <script nonce="{{ $cspNonce ?? '' }}">try{const t=localStorage.getItem('silisda-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="{{ asset('silisda.css') }}?v={{ config('silisda.version') }}"><link rel="manifest" href="{{ asset('silisda.webmanifest') }}"><link rel="icon" href="{{ asset('silisda-icon.svg') }}">
+<link rel="stylesheet" href="{{ asset('silisda.css') }}?v={{ config('silisda.version') }}"><link rel="stylesheet" href="{{ asset('kta.css') }}?v={{ config('silisda.version') }}"><link rel="manifest" href="{{ asset('silisda.webmanifest') }}"><link rel="icon" href="{{ asset('silisda-icon.svg') }}">
 <script defer src="{{ asset('silisda-pwa.js') }}?v={{ config('silisda.version') }}"></script><script defer src="{{ asset('silisda-app.js') }}?v={{ config('silisda.version') }}"></script>
 @stack('head')
 </head>
@@ -17,16 +18,19 @@
 @auth
 <aside class="side" id="menu" aria-label="Menu utama">
 <a class="brand" href="{{ route('home') }}"><img src="{{ asset('silisda-icon.svg') }}" alt="" width="44" height="44"><span><strong>SI-LISDA</strong><small>Sistem Informasi Linmas<br>Satu Data</small></span></a>
-<nav>@foreach($nav as $g)<details @if(($current['group'] ?? 'Utama') === $g['title'] || $loop->first) open @endif><summary>{{ $g['title'] }}</summary>
-@foreach($g['items'] as $i)<a href="{{ $i['url'] }}" @if($i['active']) class="active" aria-current="page" @endif>@include('partials.icon',['name'=>$i['icon']])<span>{{ $i['label'] }}</span></a>
-@endforeach</details>
-@endforeach</nav>
+<label class="find"><span>Cari menu</span><input type="search" data-menu-find placeholder="Cari menu, misalnya patroli" autocomplete="off"></label>
+<nav data-menu-main>@foreach($nav as $g)<p class="sec">{{ $g['title'] }}</p>
+@foreach($g['items'] as $i)<a href="{{ $i['url'] }}" @if($i['active']) class="active" @if(count($i['tabs']) === 1) aria-current="page" @endif @endif>@include('partials.icon',['name'=>$i['icon']])<span>{{ $i['label'] }}</span></a>
+@endforeach @endforeach
+<a href="{{ route('menu') }}" @if(request()->routeIs('menu')) class="active" aria-current="page" @endif>@include('partials.icon',['name'=>'menu'])<span>Semua menu</span></a></nav>
+<nav data-menu-all hidden aria-label="Hasil pencarian menu">@foreach($nav as $g)@foreach($g['items'] as $i)@foreach($i['tabs'] as $t)<a href="{{ $t['url'] }}" data-words="{{ mb_strtolower($t['label'].' '.$i['label'].' '.$g['title'].' '.(\App\Http\Controllers\MenuController::WORDS[$t['label']] ?? '')) }}">@include('partials.icon',['name'=>$t['icon']])<span>{{ $t['label'] }}</span></a>
+@endforeach @endforeach @endforeach<p class="sec" data-menu-none hidden>Menu tidak ditemukan.</p></nav>
 </aside>
 <div class="veil" data-menu-close></div>
 <div class="page-wrap">
 <header class="top">
 <button class="ghost menu-btn" type="button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Buka menu">@include('partials.icon',['name'=>'menu'])</button>
-<nav class="crumb" aria-label="Jejak navigasi"><a href="{{ route('home') }}">Beranda</a>@if($current)<span>{{ $current['group'] }}</span><a href="{{ $current['url'] }}">{{ $current['label'] }}</a>@endif
+<nav class="crumb" aria-label="Jejak navigasi"><a href="{{ route('home') }}">Beranda</a>@if($current)@if(count($current['tabs']) > 1 && ! in_array($current['label'], ['Beranda', $tab['label']], true))<span>{{ $current['label'] }}</span>@endif<a href="{{ $tab['url'] }}">{{ $tab['label'] }}</a>@endif
 @hasSection('crumb')<span aria-current="page">@yield('crumb')</span>@endif</nav>
 <span class="net" data-net role="status" hidden></span>
 <button class="ghost" type="button" data-theme-toggle aria-label="Ganti mode gelap atau terang">@include('partials.icon',['name'=>'moon'])</button>
@@ -35,6 +39,7 @@
 <form method="post" action="{{ route('logout') }}" data-logout>@csrf<button class="ghost" aria-label="Keluar">@include('partials.icon',['name'=>'out'])</button></form>
 </header>
 <main id="isi">
+@if($current && count($current['tabs']) > 1)<nav class="subtabs no-print" aria-label="{{ $current['label'] }}">@foreach($current['tabs'] as $t)<a href="{{ $t['url'] }}" @if($t['active']) aria-current="page" @endif>{{ $t['label'] }}</a>@endforeach</nav>@endif
 @else
 <div class="hero"><h2>Layanan Trantibum dan Linmas Tanah Bumbu</h2><p>Laporan, anggota, dan kegiatan Linmas dalam satu data.</p>@include('partials.hero-image')</div>
 <main id="isi" class="login">

@@ -48,7 +48,7 @@ Belum dijalankan. Kerjakan di staging dengan data sintetis. Hasil diisi **Lulus*
 
 | No | Skenario dan hasil yang diharapkan | Hasil | Penguji dan tanggal |
 |---|---|---|---|
-| 18 | Terbitkan, cetak, dan cabut KTA | | |
+| 18 | Terbitkan, cetak (ukuran kartu dan A4), dan cabut e-KTA; tampilan serta nomor registrasi sesuai contoh | | |
 | 19 | Buat penugasan, unduh surat tugas, tutup dengan bukti | | |
 | 20 | Angka dashboard, rekap layar, PDF, dan Excel sama | | |
 | 21 | Usulkan bobot indeks; tidak dapat menyetujui sendiri | | |
@@ -94,6 +94,8 @@ Belum dijalankan. Kerjakan di staging dengan data sintetis. Hasil diisi **Lulus*
 | 41 | Setelah diperiksa orang lain, angka muncul pada rekap bulanan serta unduhan PDF dan Excel | | |
 | 42 | Pilihan bulan dan tahun menyaring daftar, rekap, dan unduhan | | |
 | 43 | Usulan perubahan data anggota baru berlaku setelah disetujui operator desa | | |
+| 44 | Petugas desa mencatat kegiatan lewat *Buat laporan* tanpa bantuan | | |
+| 45 | Petugas menemukan menu yang dicari lewat tab atau *Cari menu* | | |
 
 ## Peta (setelah batas resmi aktif)
 

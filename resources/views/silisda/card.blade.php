@@ -1,2 +1,8 @@
 @extends('silisda.layout')
-@section('content')<div class="notice no-print">Pratinjau kartu internal, bukan KTA bernomor. Terbitkan KTA resmi dari menu <a href="{{ route('cards') }}">KTA digital</a>.</div><button type="button" class="no-print" data-print>Cetak</button><div class="kta"><div class="kta-head"><strong>PEMERINTAH KABUPATEN TANAH BUMBU</strong><h1>KARTU ANGGOTA SATLINMAS</h1></div><div class="kta-content"><div><strong>{{ $item->name }}</strong><p>{{ $village->name }} · {{ $village->district_name }}</p><p>{{ $item->position ?? 'Anggota' }}</p><small>ID internal {{ $item->id }} · Draf</small></div><div><img alt="QR verifikasi status" width="120" height="120" src="data:image/svg+xml;base64,{{ base64_encode($qr) }}"></div></div><small>QR memeriksa status keanggotaan tanpa membuka NIK.</small></div><p class="no-print"><a href="{{ route('members') }}">Kembali ke anggota</a></p>@endsection
+@section('title','e-KTA '.$item->name)
+@section('content')
+<div class="head"><div><h1>e-KTA Satlinmas</h1><p class="muted">{{ $item->name }} · {{ $item->reg_no }}</p></div><a class="btn secondary" href="{{ route('members.show',$item->id) }}">Kembali ke anggota</a></div>
+@if($c->card)<div class="notice">Kartu berlaku sampai {{ \App\Support\Tgl::d($c->card->valid_until) }}. NIK disamarkan di layar dan tertulis lengkap pada PDF.</div>@else<div class="notice">Ini pratinjau, e-KTA belum diterbitkan. @can('issue-cards')Terbitkan dari menu <a href="{{ route('cards',['village'=>$item->village_id]) }}">e-KTA Satlinmas</a>.@endcan</div>@endif
+<section>@include('cards.pasangan')
+@can('issue-cards')@if($c->card)<form method="post" action="{{ route('cards.pdf') }}" data-download>@csrf<input type="hidden" name="cards[]" value="{{ $c->card->id }}"><input type="hidden" name="format" value="kartu"><button>Unduh PDF e-KTA</button></form>@endif @endcan</section>
+@endsection
